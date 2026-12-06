@@ -3,20 +3,19 @@ show:
   name: "Your Daily Me"
   description: "A personal morning podcast for an audience of one."
   listener: "you"
-  words: [1700, 2250]
+  words: [1100, 2250]
   open: "Good morning. It's {weekday}, {month} {day_ordinal}. This is {show_name}, the news about the world, curated for an audience of one. Here's what happened while you were asleep."
   sign_off: "That's {show_name} for today. Go be you."
 
 adapters:
   writer:
     name: cloud-api
-    provider: openai
-    model: gpt-4.1-mini
+    provider: gemini
+    model: gemini-3.5-flash-lite
     max_passes: 3
   voice:
-    name: openai-tts
-    model: gpt-4o-mini-tts
-    voice: onyx
+    name: kokoro-onnx
+    voice: am_michael
     music: intro_outro
   publish:
     name: gh-pages-rss

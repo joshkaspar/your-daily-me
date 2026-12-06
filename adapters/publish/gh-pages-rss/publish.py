@@ -188,12 +188,17 @@ def main() -> int:
 
         # Create a single-commit orphan branch and force-push
         remote_url = run_git(["remote", "get-url", "origin"], repo_root).stdout.strip()
+        gh_token = os.environ.get("GITHUB_TOKEN", "")
+        if gh_token and remote_url.startswith("https://github.com/"):
+            push_url = remote_url.replace("https://github.com/", f"https://x-access-token:{gh_token}@github.com/", 1)
+        else:
+            push_url = remote_url
         run_git(["init", "-b", branch], site)
         run_git(["config", "user.name", "Your Daily Me Bot"], site)
         run_git(["config", "user.email", "ydm-bot@users.noreply.github.com"], site)
         run_git(["add", "-A"], site)
         run_git(["commit", "-m", f"Publish episode {ep['date']} ({len(kept)} episodes in feed)"], site)
-        run_git(["remote", "add", "origin", remote_url], site)
+        run_git(["remote", "add", "origin", push_url], site)
         run_git(["push", "--force", "origin", branch], site)
         print(f"Published {ep_filename} to {branch} ({base_url}/feed.xml)")
     return 0
