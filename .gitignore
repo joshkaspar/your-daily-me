@@ -3,6 +3,9 @@ __pycache__/
 .venv/
 venv/
 .DS_Store
+.env
+.env.*
+models/
 
 # Never commit rendered audio or runtime logs to the main branch
 my/episodes/*.mp3

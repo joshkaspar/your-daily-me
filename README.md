@@ -51,6 +51,7 @@ python3 core/run.py --config my.example/show.yaml --dry-run
 | Role | Adapter | Description | Hardware / Notes | Author |
 |---|---|---|---|---|
 | `writer` | [`cloud-api`](adapters/writer/cloud-api/) | Writes episodes via OpenAI, Anthropic, Gemini, or any OpenAI-compatible HTTP API (zero extra SDKs). | Cloud API (~$0.05–$0.20/day) or any OpenAI-compatible local server | @joshkaspar |
+| `voice` | [`kokoro-onnx`](adapters/voice/kokoro-onnx/) | Free local CPU/ONNX TTS using Kokoro-82M (native 24 kHz WAV, no API key, works on GitHub Actions, Mac mini, and Linux). | CPU-only (~2–4 min on GitHub Actions runner; faster on Mac mini / desktop); requires espeak-ng and ~310 MB cached weights | @joshkaspar |
 | `voice` | [`openai-tts`](adapters/voice/openai-tts/) | Synthesizes speech via OpenAI's /v1/audio/speech API (or any OpenAI-compatible TTS server like Kokoro-FastAPI). | Cloud API (~$0.15–$0.30/day) or local OpenAI-compatible TTS server | @joshkaspar |
 | `publish` | [`gh-pages-rss`](adapters/publish/gh-pages-rss/) | Publishes a rolling podcast RSS feed (feed.xml + MP3s) to an orphan gh-pages branch (zero git history bloat). | Free on GitHub Pages (note: public on free GitHub accounts) | @joshkaspar |
 | `schedule` | [`github-actions`](adapters/schedule/github-actions/) | Runs your daily podcast on a cron schedule in GitHub Actions — zero local hardware required. | GitHub Actions free tier (Ubuntu runner) | @joshkaspar |

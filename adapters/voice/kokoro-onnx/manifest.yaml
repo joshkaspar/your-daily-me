@@ -1,0 +1,6 @@
+name: kokoro-onnx
+role: voice
+description: "Free local CPU/ONNX TTS using Kokoro-82M (native 24 kHz WAV, no API key, works on GitHub Actions, Mac mini, and Linux)."
+author: "@joshkaspar"
+hardware: "CPU-only (~2–4 min on GitHub Actions runner; faster on Mac mini / desktop); requires espeak-ng and ~310 MB cached weights"
+env_vars: []

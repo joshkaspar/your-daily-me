@@ -1,0 +1,7 @@
+# Example config for `adapters.voice` in my/show.yaml (100% free, CPU-only)
+voice:
+  name: kokoro-onnx
+  voice: am_michael   # Popular voices: am_michael, am_adam, af_heart, af_bella, bf_emma, bm_george
+  speed: 1.0
+  lang: en-us
+  music: intro_outro  # intro_outro | none
