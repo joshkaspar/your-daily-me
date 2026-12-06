@@ -68,14 +68,14 @@ def call_anthropic(system: str, user: str, model: str, api_key: str, base_url: s
 
 
 def call_gemini(system: str, user: str, model: str, api_key: str, base_url: str) -> str:
-    url = f"{base_url.rstrip('/')}/v1beta/models/{model}:generateContent?key={api_key}"
+    url = f"{base_url.rstrip('/')}/v1beta/models/{model}:generateContent"
     res = post_json(
         url,
         {
             "systemInstruction": {"parts": [{"text": system}]},
             "contents": [{"role": "user", "parts": [{"text": user}]}],
         },
-        {},
+        {"x-goog-api-key": api_key},
     )
     parts = res["candidates"][0]["content"]["parts"]
     return "".join(p.get("text", "") for p in parts)
