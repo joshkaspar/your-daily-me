@@ -1,0 +1,63 @@
+# Your Daily Me
+
+```python
+#Your
+Daily(
+"Me" )
+```
+
+A modular, agent-customizable morning podcast for an audience of one.
+
+Fork the repo, point your coding agent at it, and build a daily 8–10 minute podcast tailored to your beats, weather, interests, hardware, and hosting — then contribute your new segments or hardware setups back so everyone benefits.
+
+## How It Works
+
+1. **`my/show.yaml`** defines your show: which **segments** to include and which **adapters** (writer LLM, voice TTS, publisher) to use.
+2. **`core/run.py`** fetches deterministic data for each segment, composes a single writing brief, runs your writer adapter with automatic `check.py` quality passes, renders the MP3 via `core/render.py`, and publishes it via your publish adapter.
+3. **Zero core edits for extensions:** Every show segment (`segments/<name>/`) and every infra setup (`adapters/<role>/<name>/`) is a self-contained folder with a strict manifest contract validated by `core/validate.py`.
+
+## Quick Start (Zero-Hardware Cloud + GitHub Pages)
+
+1. Fork this repository.
+2. Copy `my.example/` to `my/` and edit `my/show.yaml`, `my/watchlist.md`, and `my/sayings.md` (or ask your coding agent to customize them for you).
+3. Copy `adapters/schedule/github-actions/daily.yml` to `.github/workflows/daily.yml`.
+4. Add `OPENAI_API_KEY` (or `LLM_API_KEY` + `TTS_API_KEY`) in **Settings → Secrets → Actions**.
+5. Enable **Settings → Pages** from the `gh-pages` branch, then run the **Daily Podcast** workflow.
+6. Subscribe in any podcast app to `https://<your-username>.github.io/<your-repo>/feed.xml`.
+
+To test locally without spending API credits:
+
+```bash
+pip install -r requirements.txt
+python3 core/validate.py
+python3 core/run.py --config my.example/show.yaml --dry-run
+```
+
+## Catalog
+
+<!-- CATALOG:START -->
+### Available Segments
+
+| Segment | Description | Words | Optional | Author |
+|---|---|---|---|---|
+| [`almanac`](segments/almanac/) | Daily historical story: defaults to Wikipedia On This Day, with The Writer's Almanac as a second choice. | 200–300 | No | @joshkaspar |
+| [`news`](segments/news/) | Daily news roundup from configurable RSS/Atom feeds (tech, AI, economics, science, or your own beats). | 1000–1300 | No | @joshkaspar |
+| [`sayings`](segments/sayings/) | Closing section: picks one saying from your queue that fits today's news, quotes it verbatim, and tracks used sayings. | 40–120 | No | @joshkaspar |
+| [`watchlist`](segments/watchlist/) | Optional 'your corner' segment tracking news about your favorite games, books, films, shows, and artists. | 0–300 | Yes | @joshkaspar |
+| [`weather`](segments/weather/) | Today's forecast and the week ahead via Open-Meteo (free, no API key). | 100–150 | No | @joshkaspar |
+
+### Available Adapters
+
+| Role | Adapter | Description | Hardware / Notes | Author |
+|---|---|---|---|---|
+| `writer` | [`cloud-api`](adapters/writer/cloud-api/) | Writes episodes via OpenAI, Anthropic, Gemini, or any OpenAI-compatible HTTP API (zero extra SDKs). | Cloud API (~$0.05–$0.20/day) or any OpenAI-compatible local server | @joshkaspar |
+| `voice` | [`openai-tts`](adapters/voice/openai-tts/) | Synthesizes speech via OpenAI's /v1/audio/speech API (or any OpenAI-compatible TTS server like Kokoro-FastAPI). | Cloud API (~$0.15–$0.30/day) or local OpenAI-compatible TTS server | @joshkaspar |
+| `publish` | [`gh-pages-rss`](adapters/publish/gh-pages-rss/) | Publishes a rolling podcast RSS feed (feed.xml + MP3s) to an orphan gh-pages branch (zero git history bloat). | Free on GitHub Pages (note: public on free GitHub accounts) | @joshkaspar |
+| `schedule` | [`github-actions`](adapters/schedule/github-actions/) | Runs your daily podcast on a cron schedule in GitHub Actions — zero local hardware required. | GitHub Actions free tier (Ubuntu runner) | @joshkaspar |
+<!-- CATALOG:END -->
+
+## Contributing Segments & Setups
+
+Built a new segment (sports, gardening, deals, horoscopes) or got Your Daily Me running on new hardware (Mac mini, 8–12GB GPU, self-hosted TTS, Cloudflare R2)?
+
+See [AGENTS.md](AGENTS.md), [segments/AGENTS.md](segments/AGENTS.md), and [adapters/AGENTS.md](adapters/AGENTS.md), run `python3 core/validate.py`, and open a PR — no edits to `core/` required.

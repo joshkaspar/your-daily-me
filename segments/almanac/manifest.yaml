@@ -1,0 +1,13 @@
+name: almanac
+description: "Daily historical story: defaults to Wikipedia On This Day, with The Writer's Almanac as a second choice."
+author: "@joshkaspar"
+default_words: [200, 300]
+optional: false
+merge_with_previous: false
+requires_web: true
+config_schema:
+  source:
+    type: string
+    default: wikipedia
+    enum: [wikipedia, writers_almanac]
+    description: "Primary source: 'wikipedia' (default) or 'writers_almanac'. Automatically falls back to the other if unavailable."

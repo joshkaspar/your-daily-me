@@ -1,0 +1,19 @@
+# Example config for the `news` segment in my/show.yaml
+use: news
+words: [1000, 1300]
+config:
+  max_items_per_feed: 5
+  feeds:
+    Technology:
+      - https://feeds.arstechnica.com/arstechnica/index
+      - https://feeds.bbci.co.uk/news/technology/rss.xml
+      - https://hnrss.org/frontpage
+    AI:
+      - https://simonwillison.net/atom/everything/
+      - https://www.technologyreview.com/feed/
+    Economics:
+      - https://feeds.npr.org/1006/rss.xml
+      - https://feeds.bbci.co.uk/news/business/rss.xml
+    Science:
+      - https://www.quantamagazine.org/feed/
+      - https://feeds.npr.org/1007/rss.xml

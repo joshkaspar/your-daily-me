@@ -1,0 +1,7 @@
+name: cloud-api
+role: writer
+description: "Writes episodes via OpenAI, Anthropic, Gemini, or any OpenAI-compatible HTTP API (zero extra SDKs)."
+author: "@joshkaspar"
+hardware: "Cloud API (~$0.05–$0.20/day) or any OpenAI-compatible local server"
+env_vars:
+  - LLM_API_KEY (or OPENAI_API_KEY / ANTHROPIC_API_KEY / GEMINI_API_KEY)

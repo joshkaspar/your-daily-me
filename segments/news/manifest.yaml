@@ -1,0 +1,17 @@
+name: news
+description: "Daily news roundup from configurable RSS/Atom feeds (tech, AI, economics, science, or your own beats)."
+author: "@joshkaspar"
+default_words: [1000, 1300]
+optional: false
+merge_with_previous: false
+requires_web: true
+config_schema:
+  feeds:
+    type: mapping
+    description: "Map of beat name -> list of RSS/Atom feed URLs."
+  max_items_per_feed:
+    type: integer
+    default: 6
+  lookback_hours:
+    type: integer
+    default: 24

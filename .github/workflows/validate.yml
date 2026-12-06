@@ -1,0 +1,38 @@
+name: Validate Contracts
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install PyYAML
+        run: pip install PyYAML
+
+      - name: Run conformance validator
+        run: python3 core/validate.py
+
+      - name: Check PR boundaries (no personal my/ files; flag core/ changes)
+        if: github.event_name == 'pull_request'
+        run: |
+          CHANGED=$(git diff --name-only origin/${{ github.base_ref }}...HEAD)
+          echo "Changed files:"
+          echo "$CHANGED"
+          if echo "$CHANGED" | grep -q '^my/'; then
+            echo "::error::PRs must not include personal files under my/. Keep personal config in your fork."
+            exit 1
+          fi
+          if echo "$CHANGED" | grep -q '^core/'; then
+            echo "::warning::This PR modifies core/. Segment and adapter PRs should not touch core/."
+          fi

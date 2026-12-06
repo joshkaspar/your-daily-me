@@ -1,0 +1,128 @@
+"""Pre-fetch configured RSS/Atom feeds into a clean digest for the writer."""
+from __future__ import annotations
+
+import datetime
+import email.utils
+import html
+import json
+import re
+import sys
+import urllib.request
+import xml.etree.ElementTree as ET
+from typing import Any
+
+USER_AGENT = "YourDailyMe/1.0 (+https://github.com/joshkaspar/ydm-public)"
+TAG_RE = re.compile(r"<[^>]+>")
+
+
+def strip_html(text: str) -> str:
+    text = TAG_RE.sub(" ", text or "")
+    text = html.unescape(text)
+    return " ".join(text.split())
+
+
+def parse_date(raw: str | None) -> datetime.datetime | None:
+    if not raw:
+        return None
+    raw = raw.strip()
+    try:
+        dt = email.utils.parsedate_to_datetime(raw)
+        return dt if dt.tzinfo else dt.replace(tzinfo=datetime.timezone.utc)
+    except Exception:
+        pass
+    try:
+        dt = datetime.datetime.fromisoformat(raw.replace("Z", "+00:00"))
+        return dt if dt.tzinfo else dt.replace(tzinfo=datetime.timezone.utc)
+    except Exception:
+        return None
+
+
+def fetch_feed(url: str, cutoff: datetime.datetime, max_items: int) -> list[dict[str, str]]:
+    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    with urllib.request.urlopen(req, timeout=20) as r:
+        data = r.read()
+    root = ET.fromstring(data)
+    items: list[dict[str, str]] = []
+
+    # RSS <item> or Atom <entry>
+    ns_atom = "{http://www.w3.org/2005/Atom}"
+    entries = root.findall(".//item")
+    is_atom = False
+    if not entries:
+        entries = root.findall(f".//{ns_atom}entry")
+        is_atom = True
+
+    feed_title = (
+        root.findtext("./channel/title")
+        or root.findtext(f"./{ns_atom}title")
+        or url
+    ).strip()
+
+    for el in entries:
+        if len(items) >= max_items:
+            break
+        if is_atom:
+            title = strip_html(el.findtext(f"{ns_atom}title") or "")
+            summary = strip_html(
+                el.findtext(f"{ns_atom}summary")
+                or el.findtext(f"{ns_atom}content")
+                or ""
+            )
+            pub_raw = el.findtext(f"{ns_atom}published") or el.findtext(f"{ns_atom}updated")
+        else:
+            title = strip_html(el.findtext("title") or "")
+            summary = strip_html(el.findtext("description") or "")
+            pub_raw = el.findtext("pubDate") or el.findtext("{http://purl.org/dc/elements/1.1/}date")
+
+        if not title:
+            continue
+        dt = parse_date(pub_raw)
+        if dt is not None and dt < cutoff:
+            continue
+        items.append({
+            "source": strip_html(feed_title),
+            "title": title,
+            "summary": summary[:420] + ("..." if len(summary) > 420 else ""),
+            "published": dt.strftime("%Y-%m-%d %H:%M UTC") if dt else "recent",
+        })
+    return items
+
+
+def main() -> None:
+    payload: dict[str, Any] = json.loads(sys.stdin.read())
+    day = datetime.date.fromisoformat(payload["day"])
+    cfg = payload.get("config", {})
+
+    # Mondays default to a 48-hour window to catch weekend stories
+    default_hours = 48 if day.weekday() == 0 else 24
+    lookback_hours = int(cfg.get("lookback_hours", default_hours))
+    max_per_feed = int(cfg.get("max_items_per_feed", 6))
+    feeds: dict[str, list[str]] = cfg.get("feeds", {})
+
+    now = datetime.datetime.now(datetime.timezone.utc)
+    cutoff = now - datetime.timedelta(hours=lookback_hours)
+
+    lines: list[str] = []
+    counts: dict[str, int] = {}
+    for beat, urls in feeds.items():
+        beat_items: list[dict[str, str]] = []
+        for url in urls:
+            try:
+                beat_items.extend(fetch_feed(url, cutoff, max_per_feed))
+            except Exception as e:
+                print(f"news: failed to fetch {url}: {e}", file=sys.stderr)
+        counts[beat] = len(beat_items)
+        if beat_items:
+            lines.append(f"#### {beat}")
+            for it in beat_items:
+                line = f"- [{it['source']}] {it['title']} ({it['published']})"
+                if it["summary"]:
+                    line += f" — {it['summary']}"
+                lines.append(line)
+
+    prompt_data = "\n".join(lines) if lines else "No feed stories fetched today."
+    print(json.dumps({"prompt_data": prompt_data, "meta": {"counts": counts}}))
+
+
+if __name__ == "__main__":
+    main()

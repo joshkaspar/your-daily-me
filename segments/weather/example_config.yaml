@@ -1,0 +1,10 @@
+# Example config for the `weather` segment in my/show.yaml
+use: weather
+words: [100, 150]
+merge_with_previous: true
+config:
+  location_name: "Seattle"
+  lat: 47.61
+  lon: -122.33
+  units: fahrenheit
+  timezone: America/Los_Angeles

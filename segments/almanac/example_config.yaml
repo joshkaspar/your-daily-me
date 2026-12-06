@@ -1,0 +1,5 @@
+# Example config for the `almanac` segment in my/show.yaml
+use: almanac
+words: [200, 300]
+config:
+  source: wikipedia   # "wikipedia" (default) or "writers_almanac"

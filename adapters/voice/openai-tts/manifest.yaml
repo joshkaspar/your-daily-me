@@ -1,0 +1,7 @@
+name: openai-tts
+role: voice
+description: "Synthesizes speech via OpenAI's /v1/audio/speech API (or any OpenAI-compatible TTS server like Kokoro-FastAPI)."
+author: "@joshkaspar"
+hardware: "Cloud API (~$0.15–$0.30/day) or local OpenAI-compatible TTS server"
+env_vars:
+  - TTS_API_KEY (or OPENAI_API_KEY)

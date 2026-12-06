@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.DS_Store
+
+# Never commit rendered audio or runtime logs to the main branch
+my/episodes/*.mp3
+my/episodes/*.wav
+my/state/*.log
+*.part

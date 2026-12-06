@@ -1,0 +1,6 @@
+# Example config for `adapters.publish` in my/show.yaml
+publish:
+  name: gh-pages-rss
+  branch: gh-pages
+  keep_days: 21
+  # base_url: https://your-username.github.io/your-repo  # optional; auto-detected from git remote

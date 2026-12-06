@@ -1,0 +1,13 @@
+# Example config for the `watchlist` segment in my/show.yaml
+use: watchlist
+optional: true
+words: [0, 300]
+config:
+  file: my/watchlist.md
+  lookback_hours: 48
+  feeds:
+    - https://www.rockpapershotgun.com/feed
+    - https://www.pcgamer.com/rss/
+    - https://reactormag.com/feed/
+    - https://deadline.com/feed/
+    - https://pitchfork.com/feed/feed-news/rss

@@ -1,0 +1,78 @@
+# Copy this folder to `my/` and customize it (or ask your coding agent to run the setup skill).
+show:
+  name: "Your Daily Me"
+  description: "A personal morning podcast for an audience of one."
+  listener: "you"
+  words: [1700, 2250]
+  open: "Good morning. It's {weekday}, {month} {day_ordinal}. This is {show_name}, the news about the world, curated for an audience of one. Here's what happened while you were asleep."
+  sign_off: "That's {show_name} for today. Go be you."
+
+adapters:
+  writer:
+    name: cloud-api
+    provider: openai
+    model: gpt-4.1-mini
+    max_passes: 3
+  voice:
+    name: openai-tts
+    model: gpt-4o-mini-tts
+    voice: onyx
+    music: intro_outro
+  publish:
+    name: gh-pages-rss
+    branch: gh-pages
+    keep_days: 21
+
+segments:
+  - use: news
+    words: [1000, 1300]
+    config:
+      max_items_per_feed: 5
+      feeds:
+        Technology:
+          - https://feeds.arstechnica.com/arstechnica/index
+          - https://feeds.bbci.co.uk/news/technology/rss.xml
+          - https://hnrss.org/frontpage
+        AI:
+          - https://simonwillison.net/atom/everything/
+          - https://www.technologyreview.com/feed/
+        Economics:
+          - https://feeds.npr.org/1006/rss.xml
+          - https://feeds.bbci.co.uk/news/business/rss.xml
+        Science:
+          - https://www.quantamagazine.org/feed/
+          - https://feeds.npr.org/1007/rss.xml
+
+  - use: weather
+    words: [100, 150]
+    merge_with_previous: true
+    config:
+      location_name: "Seattle"
+      lat: 47.61
+      lon: -122.33
+      units: fahrenheit
+      timezone: America/Los_Angeles
+
+  - use: watchlist
+    optional: true
+    words: [0, 300]
+    config:
+      file: my/watchlist.md
+      lookback_hours: 48
+      feeds:
+        - https://www.rockpapershotgun.com/feed
+        - https://www.pcgamer.com/rss/
+        - https://reactormag.com/feed/
+        - https://deadline.com/feed/
+        - https://pitchfork.com/feed/feed-news/rss
+
+  - use: almanac
+    words: [200, 300]
+    config:
+      source: wikipedia
+
+  - use: sayings
+    words: [40, 120]
+    config:
+      file: my/sayings.md
+      offer: 12

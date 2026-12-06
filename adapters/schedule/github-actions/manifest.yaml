@@ -1,0 +1,7 @@
+name: github-actions
+role: schedule
+description: "Runs your daily podcast on a cron schedule in GitHub Actions — zero local hardware required."
+author: "@joshkaspar"
+hardware: "GitHub Actions free tier (Ubuntu runner)"
+env_vars:
+  - OPENAI_API_KEY (or LLM_API_KEY + TTS_API_KEY)

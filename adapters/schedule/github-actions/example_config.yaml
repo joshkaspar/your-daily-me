@@ -1,0 +1,4 @@
+# Example schedule reference (copy daily.yml to .github/workflows/daily.yml)
+schedule:
+  name: github-actions
+  cron: "0 10 * * *"

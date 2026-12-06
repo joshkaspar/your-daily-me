@@ -1,0 +1,8 @@
+# Example config for `adapters.voice` in my/show.yaml
+voice:
+  name: openai-tts
+  model: gpt-4o-mini-tts   # or tts-1, tts-1-hd, or kokoro (with base_url)
+  voice: onyx              # alloy | ash | ballad | coral | echo | fable | onyx | nova | sage | shimmer
+  speed: 1.0
+  music: intro_outro       # intro_outro | none
+  # base_url: http://localhost:8880/v1  # optional: Kokoro-FastAPI or other OpenAI-compatible server

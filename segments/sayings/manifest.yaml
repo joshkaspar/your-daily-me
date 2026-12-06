@@ -1,0 +1,16 @@
+name: sayings
+description: "Closing section: picks one saying from your queue that fits today's news, quotes it verbatim, and tracks used sayings."
+author: "@joshkaspar"
+default_words: [40, 120]
+optional: false
+merge_with_previous: false
+requires_web: false
+config_schema:
+  file:
+    type: string
+    default: my/sayings.md
+    description: "Markdown file with '## Queue' and '## Used' sections containing '- quote | source' lines."
+  offer:
+    type: integer
+    default: 12
+    description: "How many sayings from the front of the queue to offer the writer each day."

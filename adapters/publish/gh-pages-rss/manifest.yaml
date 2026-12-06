@@ -1,0 +1,7 @@
+name: gh-pages-rss
+role: publish
+description: "Publishes a rolling podcast RSS feed (feed.xml + MP3s) to an orphan gh-pages branch (zero git history bloat)."
+author: "@joshkaspar"
+hardware: "Free on GitHub Pages (note: public on free GitHub accounts)"
+env_vars:
+  - GITHUB_TOKEN (automatic in GitHub Actions)

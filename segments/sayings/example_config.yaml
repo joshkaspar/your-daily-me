@@ -1,0 +1,6 @@
+# Example config for the `sayings` segment in my/show.yaml
+use: sayings
+words: [40, 120]
+config:
+  file: my/sayings.md
+  offer: 12
