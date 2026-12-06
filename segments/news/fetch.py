@@ -69,10 +69,13 @@ def fetch_feed(url: str, cutoff: datetime.datetime, max_items: int) -> list[dict
                 or ""
             )
             pub_raw = el.findtext(f"{ns_atom}published") or el.findtext(f"{ns_atom}updated")
+            link_el = el.find(f"{ns_atom}link[@rel='alternate']") or el.find(f"{ns_atom}link")
+            link = (link_el.get("href") if link_el is not None else "") or ""
         else:
             title = strip_html(el.findtext("title") or "")
             summary = strip_html(el.findtext("description") or "")
             pub_raw = el.findtext("pubDate") or el.findtext("{http://purl.org/dc/elements/1.1/}date")
+            link = (el.findtext("link") or "").strip()
 
         if not title:
             continue
@@ -82,6 +85,7 @@ def fetch_feed(url: str, cutoff: datetime.datetime, max_items: int) -> list[dict
         items.append({
             "source": strip_html(feed_title),
             "title": title,
+            "url": link.strip(),
             "summary": summary[:420] + ("..." if len(summary) > 420 else ""),
             "published": dt.strftime("%Y-%m-%d %H:%M UTC") if dt else "recent",
         })
@@ -116,6 +120,8 @@ def main() -> None:
             lines.append(f"#### {beat}")
             for it in beat_items:
                 line = f"- [{it['source']}] {it['title']} ({it['published']})"
+                if it.get("url"):
+                    line += f" | URL: {it['url']}"
                 if it["summary"]:
                     line += f" — {it['summary']}"
                 lines.append(line)
