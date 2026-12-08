@@ -1,4 +1,5 @@
 """Move the chosen saying to Used (in sayings.md or pack state) and rotate skipped sayings."""
+
 from __future__ import annotations
 
 import json

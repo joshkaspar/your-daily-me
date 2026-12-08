@@ -1,9 +1,10 @@
 """Load and resolve Your Daily Me configuration, manifests, and paths."""
+
 from __future__ import annotations
 
 import datetime
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 
 import yaml
 
@@ -12,23 +13,46 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 VALID_ADAPTER_ROLES = ("writer", "voice", "publish", "schedule")
 
 ORDINAL_WORDS = {
-    1: "first", 2: "second", 3: "third", 4: "fourth", 5: "fifth",
-    6: "sixth", 7: "seventh", 8: "eighth", 9: "ninth", 10: "tenth",
-    11: "eleventh", 12: "twelfth", 13: "thirteenth", 14: "fourteenth",
-    15: "fifteenth", 16: "sixteenth", 17: "seventeenth", 18: "eighteenth",
-    19: "nineteenth", 20: "twentieth", 21: "twenty-first", 22: "twenty-second",
-    23: "twenty-third", 24: "twenty-fourth", 25: "twenty-fifth",
-    26: "twenty-sixth", 27: "twenty-seventh", 28: "twenty-eighth",
-    29: "twenty-ninth", 30: "thirtieth", 31: "thirty-first",
+    1: "first",
+    2: "second",
+    3: "third",
+    4: "fourth",
+    5: "fifth",
+    6: "sixth",
+    7: "seventh",
+    8: "eighth",
+    9: "ninth",
+    10: "tenth",
+    11: "eleventh",
+    12: "twelfth",
+    13: "thirteenth",
+    14: "fourteenth",
+    15: "fifteenth",
+    16: "sixteenth",
+    17: "seventeenth",
+    18: "eighteenth",
+    19: "nineteenth",
+    20: "twentieth",
+    21: "twenty-first",
+    22: "twenty-second",
+    23: "twenty-third",
+    24: "twenty-fourth",
+    25: "twenty-fifth",
+    26: "twenty-sixth",
+    27: "twenty-seventh",
+    28: "twenty-eighth",
+    29: "twenty-ninth",
+    30: "thirtieth",
+    31: "thirty-first",
 }
 
 
 def load_yaml(path: Path) -> dict[str, Any]:
     with open(path, encoding="utf-8") as f:
-        data = yaml.safe_load(f) or {}
+        data: Any = yaml.safe_load(f) or {}
     if not isinstance(data, dict):
         raise ValueError(f"{path} must be a YAML mapping")
-    return data
+    return cast(dict[str, Any], data)
 
 
 def load_show_config(config_path: str | Path = "my/show.yaml") -> dict[str, Any]:
@@ -36,9 +60,7 @@ def load_show_config(config_path: str | Path = "my/show.yaml") -> dict[str, Any]
     if not p.is_absolute():
         p = REPO_ROOT / p
     if not p.exists():
-        raise FileNotFoundError(
-            f"Show config not found at {p}. Copy my.example/ to my/ or run the setup skill."
-        )
+        raise FileNotFoundError(f"Show config not found at {p}. Copy my.example/ to my/ or run the setup skill.")
     cfg = load_yaml(p)
     for key in ("show", "adapters", "segments"):
         if key not in cfg:
@@ -83,7 +105,7 @@ def discover_segments() -> list[dict[str, Any]]:
     seg_root = REPO_ROOT / "segments"
     if not seg_root.exists():
         return []
-    out = []
+    out: list[dict[str, Any]] = []
     for p in sorted(seg_root.iterdir()):
         if p.is_dir() and (p / "manifest.yaml").exists():
             out.append(load_segment_manifest(p.name))

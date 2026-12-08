@@ -4,3 +4,4 @@ description: "Free local CPU TTS using Gradium Phonon 31M via ptts (Apache 2.0, 
 author: "@joshkaspar"
 hardware: "CPU-only (~1.5–3 min on GitHub Actions runner; faster on desktop/Mac); ~65 MB cached weights, no espeak-ng"
 env_vars: []
+allowed_imports: [numpy, ptts, soundfile]

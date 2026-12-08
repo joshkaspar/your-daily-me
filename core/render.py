@@ -15,6 +15,7 @@ Voice adapter contract:
     automatically, adds pauses/music/stings, optionally checks drift via Whisper,
     and encodes to MP3 with ID3 tags.
 """
+
 from __future__ import annotations
 
 import argparse
@@ -34,7 +35,7 @@ from pathlib import Path
 from typing import Any
 
 import numpy as np
-import soundfile as sf
+import soundfile as sf  # pyright: ignore[reportMissingTypeStubs]
 
 from config import REPO_ROOT, load_show_config
 
@@ -56,9 +57,9 @@ def _load_wav_24k_mono(wav_path: Path) -> np.ndarray:
         a = a.mean(axis=1)
     if sr != SR:
         raw = subprocess.run(
-            ["ffmpeg", "-loglevel", "error", "-i", str(wav_path),
-             "-ac", "1", "-ar", str(SR), "-f", "f32le", "pipe:1"],
-            capture_output=True, check=True,
+            ["ffmpeg", "-loglevel", "error", "-i", str(wav_path), "-ac", "1", "-ar", str(SR), "-f", "f32le", "pipe:1"],
+            capture_output=True,
+            check=True,
         ).stdout
         a = np.frombuffer(raw, dtype=np.float32).astype(np.float64)
     return a / max(1e-9, np.max(np.abs(a))) * 0.9
@@ -129,12 +130,15 @@ def _transcribe(a: np.ndarray, whisper_url: str) -> dict[str, Any]:
     wav = io.BytesIO()
     sf.write(wav, a16, 16000, format="WAV", subtype="PCM_16")
     b = uuid.uuid4().hex
-    field = lambda k, v: f'--{b}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode()
+
+    def field(k: str, v: str) -> bytes:
+        return f'--{b}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode()
+
     body = (
         field("model", "whisper")
         + field("response_format", "verbose_json")
         + f'--{b}\r\nContent-Disposition: form-data; name="file"; filename="act.wav"\r\n'
-          f"Content-Type: audio/wav\r\n\r\n".encode()
+        f"Content-Type: audio/wav\r\n\r\n".encode()
         + wav.getvalue()
         + f"\r\n--{b}--\r\n".encode()
     )
@@ -142,10 +146,7 @@ def _transcribe(a: np.ndarray, whisper_url: str) -> dict[str, Any]:
 
 
 def _speech_span(segments: list[dict[str, Any]]) -> tuple[float, float] | None:
-    spoken = [
-        g for g in segments
-        if re.search(r"[a-z0-9]", re.sub(r"\[.*?\]|\(.*?\)", "", g["text"].lower()))
-    ]
+    spoken = [g for g in segments if re.search(r"[a-z0-9]", re.sub(r"\[.*?\]|\(.*?\)", "", g["text"].lower()))]
     if not spoken:
         return None
     first = spoken[0].get("words") or [spoken[0]]
@@ -158,7 +159,7 @@ def _trim(a: np.ndarray, margin: float = 0.08) -> np.ndarray:
     if not len(loud):
         return a
     m = int(margin * SR)
-    return a[max(0, loud[0] - m):loud[-1] + m]
+    return a[max(0, loud[0] - m) : loud[-1] + m]
 
 
 def _fade(x: np.ndarray, sec: float = 0.02) -> np.ndarray:
@@ -166,11 +167,13 @@ def _fade(x: np.ndarray, sec: float = 0.02) -> np.ndarray:
     if n > 0:
         x = x.copy()
         x[:n] *= np.linspace(0, 1, n)
-        x[len(x) - n:] *= np.linspace(1, 0, n)
+        x[len(x) - n :] *= np.linspace(1, 0, n)
     return x
 
 
-def _cut(a: np.ndarray, span: tuple[float, float] | None, lead: float = 0.1, tail: float = 0.15, keep: float = 1.0) -> np.ndarray:
+def _cut(
+    a: np.ndarray, span: tuple[float, float] | None, lead: float = 0.1, tail: float = 0.15, keep: float = 1.0
+) -> np.ndarray:
     env = np.convolve(np.abs(a), np.ones(240) / 240, mode="same")
     loud = np.nonzero(env > env.max() * 10 ** (-40 / 20))[0]
     if not len(loud):
@@ -184,15 +187,17 @@ def _cut(a: np.ndarray, span: tuple[float, float] | None, lead: float = 0.1, tai
     return _fade(a[i:j])
 
 
-def _check_drift(act: str, a: np.ndarray, whisper_url: str, max_drift: int) -> tuple[list[str], float, tuple[float, float] | None]:
+def _check_drift(
+    act: str, a: np.ndarray, whisper_url: str, max_drift: int
+) -> tuple[list[str], float, tuple[float, float] | None]:
     ref = _words("\n".join(SPEAKER_LINE.sub("", l) for l in act.splitlines()))
     w = _transcribe(a, whisper_url)
     hyp = _words(w["text"])
     sm = difflib.SequenceMatcher(None, ref, hyp, autojunk=False)
     limit = min(max_drift, max(2, len(ref) // 3))
-    problems = []
-    tail = a[-int(0.06 * SR):]
-    if len(tail) and np.sqrt(np.mean(tail ** 2)) > 0.9 * 10 ** (-30 / 20):
+    problems: list[str] = []
+    tail = a[-int(0.06 * SR) :]
+    if len(tail) and np.sqrt(np.mean(tail**2)) > 0.9 * 10 ** (-30 / 20):
         problems.append("take ends mid-word (the voice model stopped early)")
     for op, i1, i2, j1, j2 in sm.get_opcodes():
         if op == "equal" or any(c.isdigit() for tok in hyp[j1:j2] for c in tok):
@@ -213,7 +218,7 @@ def _best_take(
     if not whisper_url:
         return _fade(_trim(speak_with_adapter(act, voice_cfg, voices)))
 
-    takes = []
+    takes: list[tuple[int, float, int, np.ndarray[Any, Any]]] = []
     extra = 2 if len(_words(act)) < 40 else 0
     for attempt in range(retries + extra + 1):
         a = speak_with_adapter(act, voice_cfg, voices)
@@ -227,7 +232,7 @@ def _best_take(
         takes.append((len(problems), -ratio, attempt, a))
         if not problems:
             return a
-    n, _, attempt, a = min(takes, key=lambda t: t[:3])
+    n, _, attempt, a = min(takes, key=lambda t: (t[0], t[1], t[2]))
     print(f"  WARNING: no clean take; keeping take {attempt + 1} ({n} drift run(s))", flush=True)
     return a
 
@@ -237,8 +242,7 @@ def _pad(sec: float) -> np.ndarray:
     env = np.sin(np.pi * t / t[-1]) ** 2
     freqs = [146.83, 220.0, 293.66, 369.99]
     x = sum(
-        np.sin(2 * np.pi * f * t + 0.3 * np.sin(2 * np.pi * 0.2 * t)) * (0.6 if i else 1)
-        for i, f in enumerate(freqs)
+        np.sin(2 * np.pi * f * t + 0.3 * np.sin(2 * np.pi * 0.2 * t)) * (0.6 if i else 1) for i, f in enumerate(freqs)
     )
     return env * x / len(freqs)
 
@@ -246,9 +250,24 @@ def _pad(sec: float) -> np.ndarray:
 def _theme(sec: float, fade_in: float, fade_out: float, theme_path: Path | None) -> np.ndarray:
     if theme_path and theme_path.exists():
         raw = subprocess.run(
-            ["ffmpeg", "-loglevel", "error", "-i", str(theme_path), "-t", str(sec),
-             "-ac", "1", "-ar", str(SR), "-f", "f32le", "pipe:1"],
-            capture_output=True, check=True,
+            [
+                "ffmpeg",
+                "-loglevel",
+                "error",
+                "-i",
+                str(theme_path),
+                "-t",
+                str(sec),
+                "-ac",
+                "1",
+                "-ar",
+                str(SR),
+                "-f",
+                "f32le",
+                "pipe:1",
+            ],
+            capture_output=True,
+            check=True,
         ).stdout
         x = np.frombuffer(raw, dtype=np.float32).astype(np.float64)
         t = np.arange(len(x)) / SR
@@ -305,7 +324,9 @@ def render_episode(src: Path, out: Path, cfg: dict[str, Any]) -> dict[str, Any]:
                 part_clips.append(np.zeros(int(pause * SR)))
         takes.append(np.concatenate(part_clips))
 
-    S = lambda sec: int(sec * SR)
+    def S(sec: float) -> int:
+        return int(sec * SR)
+
     if music == "intro_outro":
         clips: list[tuple[int, np.ndarray]] = [(0, _theme(7.0, 0.5, 3.0, theme_path))]
         pos = S(4.5)
@@ -318,7 +339,7 @@ def render_episode(src: Path, out: Path, cfg: dict[str, Any]) -> dict[str, Any]:
         clips.append((pos + S(0.8), _theme(9.0, 1.0, 5.0, theme_path)))
         mix = np.zeros(max(s + len(c) for s, c in clips))
         for s, c in clips:
-            mix[s:s + len(c)] += c
+            mix[s : s + len(c)] += c
     else:
         gap = np.zeros(S(section_pause))
         vo = np.concatenate([x for i, a in enumerate(takes) for x in ([a, gap] if i < len(takes) - 1 else [a])])
@@ -338,14 +359,32 @@ def render_episode(src: Path, out: Path, cfg: dict[str, Any]) -> dict[str, Any]:
     sf.write(wav, mix, SR, format="WAV", subtype="PCM_16")
     subprocess.run(
         [
-            "ffmpeg", "-loglevel", "error", "-y", "-f", "wav", "-i", "pipe:0",
+            "ffmpeg",
+            "-loglevel",
+            "error",
+            "-y",
+            "-f",
+            "wav",
+            "-i",
+            "pipe:0",
             *af_args,
-            "-ac", "1", "-b:a", "96k", "-id3v2_version", "4",
-            "-metadata", f"title={title}",
-            "-metadata", f"artist={show_name}",
-            "-metadata", f"album={show_name}",
-            "-metadata", f"date={ep_date}",
-            "-f", "mp3", str(out),
+            "-ac",
+            "1",
+            "-b:a",
+            "96k",
+            "-id3v2_version",
+            "4",
+            "-metadata",
+            f"title={title}",
+            "-metadata",
+            f"artist={show_name}",
+            "-metadata",
+            f"album={show_name}",
+            "-metadata",
+            f"date={ep_date}",
+            "-f",
+            "mp3",
+            str(out),
         ],
         input=wav.getvalue(),
         check=True,

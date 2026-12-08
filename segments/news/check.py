@@ -1,4 +1,5 @@
 """Check that the news section uses `...` pauses between stories."""
+
 from __future__ import annotations
 
 import json

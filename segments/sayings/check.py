@@ -1,4 +1,5 @@
 """Verify that the closing section quotes exactly one offered saying verbatim, framed by `...`."""
+
 from __future__ import annotations
 
 import json
@@ -37,7 +38,9 @@ def main() -> int:
         for p in PAUSE_RE.split(target_section)
     )
     if not framed:
-        print('The saying must be in double quotation marks on its own line, with a line containing only ... before and after it.')
+        print(
+            "The saying must be in double quotation marks on its own line, with a line containing only ... before and after it."
+        )
         return 1
     return 0
 

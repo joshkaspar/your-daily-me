@@ -1,4 +1,5 @@
 """Fetch today's almanac story: Wikipedia On This Day (default) or The Writer's Almanac."""
+
 from __future__ import annotations
 
 import datetime

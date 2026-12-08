@@ -1,4 +1,5 @@
 """Pre-fetch configured RSS/Atom feeds into a clean digest for the writer."""
+
 from __future__ import annotations
 
 import datetime
@@ -25,16 +26,16 @@ def parse_date(raw: str | None) -> datetime.datetime | None:
     if not raw:
         return None
     raw = raw.strip()
-    try:
-        dt = email.utils.parsedate_to_datetime(raw)
-        return dt if dt.tzinfo else dt.replace(tzinfo=datetime.timezone.utc)
-    except Exception:
-        pass
-    try:
-        dt = datetime.datetime.fromisoformat(raw.replace("Z", "+00:00"))
-        return dt if dt.tzinfo else dt.replace(tzinfo=datetime.timezone.utc)
-    except Exception:
-        return None
+    for parser in (
+        email.utils.parsedate_to_datetime,
+        lambda s: datetime.datetime.fromisoformat(s.replace("Z", "+00:00")),
+    ):
+        try:
+            dt = parser(raw)
+            return dt if dt.tzinfo else dt.replace(tzinfo=datetime.timezone.utc)
+        except (TypeError, ValueError):
+            continue
+    return None
 
 
 def fetch_feed(url: str, cutoff: datetime.datetime, max_items: int) -> list[dict[str, str]]:
@@ -52,22 +53,14 @@ def fetch_feed(url: str, cutoff: datetime.datetime, max_items: int) -> list[dict
         entries = root.findall(f".//{ns_atom}entry")
         is_atom = True
 
-    feed_title = (
-        root.findtext("./channel/title")
-        or root.findtext(f"./{ns_atom}title")
-        or url
-    ).strip()
+    feed_title = (root.findtext("./channel/title") or root.findtext(f"./{ns_atom}title") or url).strip()
 
     for el in entries:
         if len(items) >= max_items:
             break
         if is_atom:
             title = strip_html(el.findtext(f"{ns_atom}title") or "")
-            summary = strip_html(
-                el.findtext(f"{ns_atom}summary")
-                or el.findtext(f"{ns_atom}content")
-                or ""
-            )
+            summary = strip_html(el.findtext(f"{ns_atom}summary") or el.findtext(f"{ns_atom}content") or "")
             pub_raw = el.findtext(f"{ns_atom}published") or el.findtext(f"{ns_atom}updated")
             link_el = el.find(f"{ns_atom}link[@rel='alternate']") or el.find(f"{ns_atom}link")
             link = (link_el.get("href") if link_el is not None else "") or ""
@@ -82,13 +75,15 @@ def fetch_feed(url: str, cutoff: datetime.datetime, max_items: int) -> list[dict
         dt = parse_date(pub_raw)
         if dt is not None and dt < cutoff:
             continue
-        items.append({
-            "source": strip_html(feed_title),
-            "title": title,
-            "url": link.strip(),
-            "summary": summary[:420] + ("..." if len(summary) > 420 else ""),
-            "published": dt.strftime("%Y-%m-%d %H:%M UTC") if dt else "recent",
-        })
+        items.append(
+            {
+                "source": strip_html(feed_title),
+                "title": title,
+                "url": link.strip(),
+                "summary": summary[:420] + ("..." if len(summary) > 420 else ""),
+                "published": dt.strftime("%Y-%m-%d %H:%M UTC") if dt else "recent",
+            }
+        )
     return items
 
 

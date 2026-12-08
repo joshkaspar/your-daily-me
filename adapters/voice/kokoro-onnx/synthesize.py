@@ -5,6 +5,7 @@ Downloads kokoro-v1.0.onnx and voices-v1.0.bin once into `cache_dir` (default:
 Splits long inputs cleanly on sentence boundaries so Kokoro stays within its
 phoneme window.
 """
+
 from __future__ import annotations
 
 import json
@@ -64,14 +65,10 @@ def main() -> int:
     try:
         from kokoro_onnx import Kokoro
     except ImportError as e:
-        raise SystemExit(
-            "kokoro-onnx is not installed. Run: pip install kokoro-onnx (and install espeak-ng)."
-        ) from e
+        raise SystemExit("kokoro-onnx is not installed. Run: pip install kokoro-onnx (and install espeak-ng).") from e
 
     cache_dir = Path(
-        cfg.get("cache_dir")
-        or os.environ.get("YDM_KOKORO_CACHE")
-        or (Path.home() / ".cache" / "ydm-kokoro")
+        cfg.get("cache_dir") or os.environ.get("YDM_KOKORO_CACHE") or (Path.home() / ".cache" / "ydm-kokoro")
     )
     model_path = ensure_file(cfg.get("model_url", MODEL_URL), cache_dir / "kokoro-v1.0.onnx")
     voices_path = ensure_file(cfg.get("voices_url", VOICES_URL), cache_dir / "voices-v1.0.bin")

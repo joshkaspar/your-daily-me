@@ -5,6 +5,7 @@ existing episodes from the current gh-pages branch, adds today's MP3, prunes
 episodes older than `keep_days`, regenerates `feed.xml` and `index.html`, and
 force-pushes a fresh single-commit orphan `gh-pages` branch.
 """
+
 from __future__ import annotations
 
 import datetime
@@ -70,9 +71,9 @@ def build_feed_xml(
         items_xml.append(
             "    <item>\n"
             f"      <title>{ep_title}</title>\n"
-            f"      <guid isPermaLink=\"false\">{escape(guid)}</guid>\n"
+            f'      <guid isPermaLink="false">{escape(guid)}</guid>\n'
             f"      <pubDate>{pub_date}</pubDate>\n"
-            f"      <enclosure url=\"{escape(mp3_url)}\" length=\"{size}\" type=\"audio/mpeg\"/>\n"
+            f'      <enclosure url="{escape(mp3_url)}" length="{size}" type="audio/mpeg"/>\n'
             f"      <itunes:duration>{dur}</itunes:duration>\n"
             "    </item>"
         )
@@ -87,9 +88,7 @@ def build_feed_xml(
         "    <language>en-us</language>\n"
         f"    <itunes:author>{author}</itunes:author>\n"
         "    <itunes:explicit>false</itunes:explicit>\n"
-        f"{cover_tag}"
-        + "\n".join(items_xml)
-        + "\n  </channel>\n</rss>\n"
+        f"{cover_tag}" + "\n".join(items_xml) + "\n  </channel>\n</rss>\n"
     )
 
 
@@ -101,11 +100,11 @@ def build_index_html(show: dict[str, Any], base_url: str, episodes: list[dict[st
         for e in sorted(episodes, key=lambda x: x["date"], reverse=True)
     )
     return (
-        "<!doctype html>\n<html lang=\"en\"><head><meta charset=\"utf-8\">"
+        '<!doctype html>\n<html lang="en"><head><meta charset="utf-8">'
         f"<title>{title}</title>"
         "<style>body{font-family:system-ui,sans-serif;max-width:640px;margin:3rem auto;padding:0 1rem;line-height:1.6;}</style>"
         f"</head><body><h1>{title}</h1>"
-        f"<p>Podcast RSS feed: <a href=\"feed.xml\"><code>{feed_url}</code></a></p>"
+        f'<p>Podcast RSS feed: <a href="feed.xml"><code>{feed_url}</code></a></p>'
         f"<h2>Recent Episodes</h2><ul>{rows}</ul></body></html>\n"
     )
 

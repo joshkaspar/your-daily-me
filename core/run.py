@@ -13,6 +13,7 @@ Usage:
     python3 core/run.py [--config my/show.yaml] [--day YYYY-MM-DD]
                         [--dry-run] [--skip-write] [--skip-render] [--skip-publish]
 """
+
 from __future__ import annotations
 
 import argparse
@@ -39,7 +40,11 @@ PAUSE_RE = re.compile(r"^\s*\.\.\.\s*$", re.M)
 
 def gather_recent(episodes_dir: Path, day_iso: str, lookback_days: int = 7) -> str:
     day = datetime.date.fromisoformat(day_iso)
-    clip = lambda t, n: " ".join((w := t.split())[:n]) + (" ..." if len(w) > n else "")
+
+    def clip(t: str, n: int) -> str:
+        w = t.split()
+        return " ".join(w[:n]) + (" ..." if len(w) > n else "")
+
     out: list[str] = []
     for back in range(1, lookback_days + 1):
         d = day - datetime.timedelta(days=back)
@@ -141,7 +146,7 @@ def compose_brief(cfg: dict[str, Any], day: str) -> str:
         merge = entry.get("merge_with_previous", m.get("merge_with_previous", False))
         opt = entry.get("optional", m.get("optional", False))
 
-        flags = []
+        flags: list[str] = []
         if merge and idx > 1:
             flags.append("closes the previous section — do NOT put `===` before it; put `...` before it")
         else:
@@ -173,7 +178,9 @@ def compose_prompt(
     if show.get("open"):
         lines.append(f"Required opening words (use verbatim): {render_ritual(show['open'], day, show_name)}")
     if show.get("sign_off"):
-        lines.append(f"Required sign-off (use verbatim at the very end): {render_ritual(show['sign_off'], day, show_name)}")
+        lines.append(
+            f"Required sign-off (use verbatim at the very end): {render_ritual(show['sign_off'], day, show_name)}"
+        )
 
     lines.append("\n## Segment inputs for today")
     for entry in cfg["segments"]:
@@ -289,7 +296,9 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="Run the Your Daily Me daily pipeline.")
     ap.add_argument("--config", default="my/show.yaml")
     ap.add_argument("--day", default=datetime.date.today().isoformat())
-    ap.add_argument("--dry-run", action="store_true", help="Fetch segments and print brief/prompt without writing or rendering")
+    ap.add_argument(
+        "--dry-run", action="store_true", help="Fetch segments and print brief/prompt without writing or rendering"
+    )
     ap.add_argument("--skip-write", action="store_true")
     ap.add_argument("--skip-render", action="store_true")
     ap.add_argument("--skip-publish", action="store_true")
@@ -348,6 +357,7 @@ def main() -> int:
     }
     if not args.skip_render:
         from render import render_episode
+
         episode_meta = render_episode(episode_txt, episode_mp3, cfg)
 
     if not args.skip_publish:

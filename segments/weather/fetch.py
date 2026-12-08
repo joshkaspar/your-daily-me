@@ -1,4 +1,5 @@
 """Fetch today's forecast and the next 6 days from Open-Meteo (free, no key)."""
+
 from __future__ import annotations
 
 import datetime
@@ -9,14 +10,29 @@ import urllib.request
 from typing import Any
 
 WMO = {
-    0: "clear", 1: "mostly clear", 2: "partly cloudy", 3: "overcast",
-    45: "fog", 48: "freezing fog",
-    51: "light drizzle", 53: "drizzle", 55: "heavy drizzle",
-    61: "light rain", 63: "rain", 65: "heavy rain",
-    66: "freezing rain", 67: "freezing rain",
-    71: "light snow", 73: "snow", 75: "heavy snow",
-    80: "light showers", 81: "showers", 82: "heavy showers",
-    95: "thunderstorms", 96: "thunderstorms with hail", 99: "thunderstorms with hail",
+    0: "clear",
+    1: "mostly clear",
+    2: "partly cloudy",
+    3: "overcast",
+    45: "fog",
+    48: "freezing fog",
+    51: "light drizzle",
+    53: "drizzle",
+    55: "heavy drizzle",
+    61: "light rain",
+    63: "rain",
+    65: "heavy rain",
+    66: "freezing rain",
+    67: "freezing rain",
+    71: "light snow",
+    73: "snow",
+    75: "heavy snow",
+    80: "light showers",
+    81: "showers",
+    82: "heavy showers",
+    95: "thunderstorms",
+    96: "thunderstorms with hail",
+    99: "thunderstorms with hail",
 }
 
 
@@ -36,18 +52,20 @@ def main() -> None:
     tz = cfg.get("timezone", "auto")
     end_day = (datetime.date.fromisoformat(day) + datetime.timedelta(days=6)).isoformat()
 
-    params = urllib.parse.urlencode({
-        "latitude": lat,
-        "longitude": lon,
-        "daily": "weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,"
-                 "wind_speed_10m_max,wind_gusts_10m_max,uv_index_max,sunrise,sunset",
-        "hourly": "weather_code,precipitation_probability",
-        "temperature_unit": units,
-        "wind_speed_unit": wind_unit,
-        "timezone": tz,
-        "start_date": day,
-        "end_date": end_day,
-    })
+    params = urllib.parse.urlencode(
+        {
+            "latitude": lat,
+            "longitude": lon,
+            "daily": "weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,"
+            "wind_speed_10m_max,wind_gusts_10m_max,uv_index_max,sunrise,sunset",
+            "hourly": "weather_code,precipitation_probability",
+            "temperature_unit": units,
+            "wind_speed_unit": wind_unit,
+            "timezone": tz,
+            "start_date": day,
+            "end_date": end_day,
+        }
+    )
     url = f"https://api.open-meteo.com/v1/forecast?{params}"
     try:
         with urllib.request.urlopen(url, timeout=30) as r:

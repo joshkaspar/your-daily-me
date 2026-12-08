@@ -3,6 +3,7 @@
 Automatically splits inputs longer than `max_chars` (default 3800) on sentence
 boundaries so long sections never hit OpenAI's 4096-character limit.
 """
+
 from __future__ import annotations
 
 import json
@@ -39,13 +40,15 @@ def fetch_wav(url: str, api_key: str, model: str, voice: str, text: str, speed: 
     headers = {"Content-Type": "application/json"}
     if api_key:
         headers["Authorization"] = f"Bearer {api_key}"
-    body = json.dumps({
-        "model": model,
-        "voice": voice,
-        "input": text,
-        "response_format": "wav",
-        "speed": speed,
-    }).encode("utf-8")
+    body = json.dumps(
+        {
+            "model": model,
+            "voice": voice,
+            "input": text,
+            "response_format": "wav",
+            "speed": speed,
+        }
+    ).encode("utf-8")
     req = urllib.request.Request(url, data=body, headers=headers)
     try:
         with urllib.request.urlopen(req, timeout=300) as r:
@@ -84,8 +87,21 @@ def main() -> int:
             entries.append(f"file '{p}'")
         list_file.write_text("\n".join(entries) + "\n", encoding="utf-8")
         subprocess.run(
-            ["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0",
-             "-i", str(list_file), "-c", "copy", str(out_wav)],
+            [
+                "ffmpeg",
+                "-loglevel",
+                "error",
+                "-y",
+                "-f",
+                "concat",
+                "-safe",
+                "0",
+                "-i",
+                str(list_file),
+                "-c",
+                "copy",
+                str(out_wav),
+            ],
             check=True,
         )
     return 0

@@ -4,6 +4,7 @@ Uses prebuilt Rust wheels (`pip install ptts`, no PyTorch or espeak-ng required)
 and downloads the Apache 2.0 Phonon 31M English checkpoint (~65 MB) once into
 ~/.cache/huggingface/hub. Synthesizes native 24 kHz WAV.
 """
+
 from __future__ import annotations
 
 import json

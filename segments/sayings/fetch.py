@@ -1,4 +1,5 @@
 """Offer the next N sayings from Queue in sayings.md and/or built-in starter packs."""
+
 from __future__ import annotations
 
 import json
@@ -104,15 +105,19 @@ def main() -> None:
         else:
             lines.append(f'{idx}. "{line}"')
 
-    print(json.dumps({
-        "prompt_data": "\n".join(lines),
-        "meta": {
-            "choices": offered,
-            "file": str(path) if path is not None else "",
-            "pack_state_file": str(pack_state_file) if packs else "",
-            "packs": packs,
-        },
-    }))
+    print(
+        json.dumps(
+            {
+                "prompt_data": "\n".join(lines),
+                "meta": {
+                    "choices": offered,
+                    "file": str(path) if path is not None else "",
+                    "pack_state_file": str(pack_state_file) if packs else "",
+                    "packs": packs,
+                },
+            }
+        )
+    )
 
 
 if __name__ == "__main__":

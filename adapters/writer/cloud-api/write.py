@@ -11,6 +11,7 @@ entries, Pass 1 runs a fast two-step flow:
   2. Fetch readable article text for only those allowlisted URLs in Python.
   3. Draft the episode with full article context (so stories have real depth).
 """
+
 from __future__ import annotations
 
 import html
@@ -188,7 +189,7 @@ def pick_and_fetch_articles(
         "indicator story with an interesting cause-and-effect 'why', and one or two science stories). "
         "Skip anything already covered in the last seven episodes. Pick a couple of backups in case one "
         "site blocks fetching.\n\n"
-        "Output ONLY a raw JSON array of URLs, e.g. [\"https://...\", \"https://...\"].\n\n"
+        'Output ONLY a raw JSON array of URLs, e.g. ["https://...", "https://..."].\n\n'
         f"{prompt}"
     )
 
@@ -219,8 +220,7 @@ def pick_and_fetch_articles(
     return (
         "\n\n## Full article texts for your selected stories\n"
         "Use these full articles for concrete numbers, names, methods, and cause-and-effect depth. "
-        "Only report facts present here or in the segment inputs above.\n\n"
-        + "\n\n".join(blocks)
+        "Only report facts present here or in the segment inputs above.\n\n" + "\n\n".join(blocks)
     )
 
 
@@ -248,7 +248,9 @@ def main() -> int:
         "anthropic": "https://api.anthropic.com",
         "gemini": "https://generativelanguage.googleapis.com",
     }
-    base_url = cfg.get("base_url") or os.environ.get("LLM_BASE_URL") or default_urls.get(provider, default_urls["openai"])
+    base_url = (
+        cfg.get("base_url") or os.environ.get("LLM_BASE_URL") or default_urls.get(provider, default_urls["openai"])
+    )
 
     system = payload["brief"]
     articles_cache = Path(tempfile.gettempdir()) / f"ydm-articles-{episode_path.stem}.txt"
@@ -284,8 +286,7 @@ def main() -> int:
             "If the script is too short, expand the stories using concrete details from the full articles below. "
             "Output ONLY the complete revised script starting with `Title: ...`.\n\n"
             "--- PREVIOUS DRAFT ---\n"
-            f"{payload.get('previous_script', '')}"
-            + cached_articles
+            f"{payload.get('previous_script', '')}" + cached_articles
         )
 
     script = call_llm(provider, system, user, model, api_key, base_url).strip()

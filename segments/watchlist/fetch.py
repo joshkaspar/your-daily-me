@@ -1,4 +1,5 @@
 """Rotate watchlist items (1/7th per day) and scan configured RSS feeds for matches."""
+
 from __future__ import annotations
 
 import datetime
@@ -96,10 +97,14 @@ def main() -> None:
     else:
         lines.append("No direct RSS feed matches found today (if you have no confirmed news, omit this section).")
 
-    print(json.dumps({
-        "prompt_data": "\n".join(lines),
-        "meta": {"rotation_count": len(rotation), "feed_hits": len(feed_hits)},
-    }))
+    print(
+        json.dumps(
+            {
+                "prompt_data": "\n".join(lines),
+                "meta": {"rotation_count": len(rotation), "feed_hits": len(feed_hits)},
+            }
+        )
+    )
 
 
 if __name__ == "__main__":
