@@ -1,10 +1,6 @@
-# Your Daily Me
+![Your Daily Me](icons/banner/banner-wide.png)
 
-```python
-#Your
-Daily(
-"Me" )
-```
+# Your Daily Me
 
 A modular, agent-customizable morning podcast for an audience of one.
 
