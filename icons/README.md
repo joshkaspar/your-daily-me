@@ -46,6 +46,24 @@ Other palettes will come as presets: add one to `PALETTES` in `ydm_icon.py`, or
 pass a JSON file with the same keys to `--palette` (`bg`, `sun` and `accents`
 are required; the rest fall back to sensible values).
 
+### Palette import rules (for terminal themes & custom presets)
+
+When porting an existing theme (e.g. Dracula, Nord, Catppuccin, Gruvbox) into a
+palette preset:
+
+1. **Lead with the theme's signature accent in slot 0 (`news`).** Because `news`
+   is typically the widest wave, slot 0 sets the whole icon's visual identity.
+   Do not force every theme into Dawn's warm-red-first order (e.g. Nord should
+   lead with Frost blue `#81A1C1`, Dracula with purple `#BD93F9`, Catppuccin
+   Mocha with mauve `#CBA6F7`).
+2. **Order the remaining 5 slots for neighbor separation and recognizability.**
+   Every pair of wave colours (and every wave vs. `sun`) must stay **≥ 15 CIE76
+   ΔE** apart so bands stay distinct at 64 px.
+3. **Hold contrast ≥ 3:1** for every accent against both `bg` and `tile`
+   (prefer native theme colours that pass without nudging).
+4. **Keep `sun` the brightest colour in the palette** (higher luminance than
+   every wave accent). Verify every new preset with `ydm_icon.py report`.
+
 ## Use it
 
 ```bash
