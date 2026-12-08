@@ -18,14 +18,13 @@
 - [x] Add more generic / starter sources of quotes for `segments/sayings/`
 
 ## Agent Skills (`.agents/skills/`)
-- [ ] Build `setup` skill (interview user → generate `my/show.yaml`, watchlist, sayings, and adapters)
-  - *Open design question:* Keep a single strong default tone, or offer tone/persona choices (e.g. addressing the listener directly by name, dry vs. warm, brief vs. deep)?
+- [x] Build `setup` skill (interview user → generate `my/show.yaml`, watchlist, sayings, personalized cover, and adapters)
 - [x] Build `contribute` skill (strip personal data → conform to `segments/` or `adapters/` contract → run `core/validate.py` → open PR)
 - [x] Build `update` skill (pull upstream → show newly contributed segments & setups)
 
 ## Branding & Launch Prep
 - [x] Make a new cover logo (`cover.jpg`)
 - [x] Add terminal palette themes to icon generator
-- [ ] Integrate icon generating script into the onboarding process (`setup` skill)
+- [x] Integrate icon generating script into the onboarding process (`setup` skill)
 - [ ] Upload `icons/banner/banner.png` as GitHub Social Preview (Settings → General → Social preview) when making the repo public
 - [ ] Remove test `my/` config and `.github/workflows/daily.yml` before making the repo public and migrating/archiving the private `your-daily-me`
