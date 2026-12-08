@@ -23,4 +23,5 @@
 - [x] Make a new cover logo (`cover.jpg`)
 - [x] Add terminal palette themes to icon generator
 - [ ] Integrate icon generating script into the onboarding process (`setup` skill)
+- [ ] Upload `icons/banner/banner.png` as GitHub Social Preview (Settings → General → Social preview) when making the repo public
 - [ ] Remove test `my/` config and `.github/workflows/daily.yml` before making the repo public and migrating/archiving the private `your-daily-me`
