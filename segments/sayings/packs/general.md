@@ -1,0 +1,22 @@
+# General Wisdom Starter Pack
+
+- The best time to plant a tree was twenty years ago. The second best time is now. | Chinese proverb
+- Well begun is half done. | Aristotle
+- We are what we repeatedly do. Excellence, then, is not an act, but a habit. | Will Durant
+- Simplicity is about subtracting the obvious and adding the meaningful. | John Maeda
+- Attention is the rarest and purest form of generosity. | Simone Weil
+- In the middle of difficulty lies opportunity. | Albert Einstein
+- Do not wait to strike till the iron is hot, but make it hot by striking. | William Butler Yeats
+- A ship in harbor is safe, but that is not what ships are built for. | John A. Shedd
+- How we spend our days is, of course, how we spend our lives. | Annie Dillard
+- It is not that we have a short time to live, but that we waste a lot of it. | Seneca
+- Knowing is not enough; we must apply. Willing is not enough; we must do. | Johann Wolfgang von Goethe
+- The real voyage of discovery consists not in seeking new landscapes, but in having new eyes. | Marcel Proust
+- What you do speaks so loudly that I cannot hear what you say. | Ralph Waldo Emerson
+- A smooth sea never made a skilled sailor. | English proverb
+- Luck is what happens when preparation meets opportunity. | Seneca
+- Measure twice, cut once. | Traditional proverb
+- The only way out is through. | Robert Frost
+- Small deeds done are better than great deeds planned. | Peter Marshall
+- Perfection is achieved, not when there is nothing more to add, but when there is nothing left to take away. | Antoine de Saint-Exupery
+- To pay attention, this is our endless and proper work. | Mary Oliver

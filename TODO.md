@@ -9,9 +9,9 @@
 - [ ] Add **`wopr`** setup (local Qwen + VibeVoice-7B + Whisper drift check + XML/RSS feed publishing)
 
 ## Editorial & Segment Flexibility
-- [ ] Generalize default opening and closing text in `my.example/show.yaml` (less tied to one person's taste)
-- [ ] Make most segments optional so users can compose any subset of segments
-- [ ] Add more generic / starter sources of quotes for `segments/sayings/`
+- [x] Generalize default opening and closing text in `my.example/show.yaml` (less tied to one person's taste)
+- [x] Make most segments optional so users can compose any subset of segments
+- [x] Add more generic / starter sources of quotes for `segments/sayings/`
 
 ## Agent Skills (`.agents/skills/`)
 - [ ] Build `setup` skill (interview user → generate `my/show.yaml`, watchlist, sayings, and adapters)
@@ -20,5 +20,7 @@
 - [ ] Build `update` skill (pull upstream → show newly contributed segments & setups)
 
 ## Branding & Launch Prep
-- [ ] Make a new cover logo (`cover.jpg`)
+- [x] Make a new cover logo (`cover.jpg`)
+- [ ] Add terminal palette themes to icon generator
+- [ ] Integrate icon generating script into the onboarding process (`setup` skill)
 - [ ] Remove test `my/` config and `.github/workflows/daily.yml` before making the repo public and migrating/archiving the private `your-daily-me`

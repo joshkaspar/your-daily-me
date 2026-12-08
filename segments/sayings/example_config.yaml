@@ -3,4 +3,6 @@ use: sayings
 words: [40, 120]
 config:
   file: my/sayings.md
+  # Optional built-in starter packs: general, science, stoics, literature
+  packs: [general, science]
   offer: 12

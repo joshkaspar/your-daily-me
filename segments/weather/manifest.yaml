@@ -2,7 +2,7 @@ name: weather
 description: "Today's forecast and the week ahead via Open-Meteo (free, no API key)."
 author: "@joshkaspar"
 default_words: [100, 150]
-optional: false
+optional: true
 merge_with_previous: true
 requires_web: true
 config_schema:

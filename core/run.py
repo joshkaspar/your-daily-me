@@ -122,6 +122,12 @@ def compose_brief(cfg: dict[str, Any], day: str) -> str:
         "- **No symbols or markdown:** no `$`, `%`, `&`, `#`, `/`, `@`, `*`, `_`, URLs, headings, bullets, or emoji.",
         "- No `Speaker` labels and no stage directions like `(pause)` or `[laughs]`.",
         "- Report only facts from the provided source material. Never invent stories to fill time.",
+    ]
+    if show.get("open"):
+        parts.append("- Begin the very first section with the required opening words from the prompt, verbatim.")
+    if show.get("sign_off"):
+        parts.append("- End the very last section with the required sign-off from the prompt, verbatim.")
+    parts += [
         "",
         "## Segments (in order)",
     ]
@@ -136,7 +142,7 @@ def compose_brief(cfg: dict[str, Any], day: str) -> str:
         opt = entry.get("optional", m.get("optional", False))
 
         flags = []
-        if merge:
+        if merge and idx > 1:
             flags.append("closes the previous section — do NOT put `===` before it; put `...` before it")
         else:
             flags.append("own section separated by `===`" if idx > 1 else "starts the episode")

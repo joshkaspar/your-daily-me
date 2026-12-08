@@ -4,3 +4,4 @@ Choose the single most interesting historical event or birthday from today's alm
 - If the entry came from Wikipedia On This Day, start with "On this day in..." (with the year spelled out in words).
 - If the entry came from The Writer's Almanac, start with "From The Writer's Almanac:" and then "It was on this day in..." or "It's the birthday of...".
 - Stick strictly to the facts provided; do not invent historical details.
+- If no almanac entries are available today, omit this section.

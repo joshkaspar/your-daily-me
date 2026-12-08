@@ -3,6 +3,7 @@
 Lines under `## Queue` are offered to the writer (in batches) to close each episode.
 Format: `- Exact quote text | Attribution`
 When used, the `sayings` segment automatically moves the chosen line to `## Used`.
+You can also enable built-in starter packs (`general`, `science`, `stoics`, `literature`) via `packs:` in `my/show.yaml`.
 
 ## Queue
 

@@ -40,11 +40,11 @@ python3 core/run.py --config my.example/show.yaml --dry-run
 
 | Segment | Description | Words | Optional | Author |
 |---|---|---|---|---|
-| [`almanac`](segments/almanac/) | Daily historical story: defaults to Wikipedia On This Day, with The Writer's Almanac as a second choice. | 200–300 | No | @joshkaspar |
+| [`almanac`](segments/almanac/) | Daily historical story: defaults to Wikipedia On This Day, with The Writer's Almanac as a second choice. | 200–300 | Yes | @joshkaspar |
 | [`news`](segments/news/) | Daily news roundup from configurable RSS/Atom feeds (tech, AI, economics, science, or your own beats). | 1000–1300 | No | @joshkaspar |
-| [`sayings`](segments/sayings/) | Closing section: picks one saying from your queue that fits today's news, quotes it verbatim, and tracks used sayings. | 40–120 | No | @joshkaspar |
+| [`sayings`](segments/sayings/) | Closing section: picks one saying from your queue that fits today's news, quotes it verbatim, and tracks used sayings. | 40–120 | Yes | @joshkaspar |
 | [`watchlist`](segments/watchlist/) | Optional 'your corner' segment tracking news about your favorite games, books, films, shows, and artists. | 0–300 | Yes | @joshkaspar |
-| [`weather`](segments/weather/) | Today's forecast and the week ahead via Open-Meteo (free, no API key). | 100–150 | No | @joshkaspar |
+| [`weather`](segments/weather/) | Today's forecast and the week ahead via Open-Meteo (free, no API key). | 100–150 | Yes | @joshkaspar |
 
 ### Available Adapters
 
@@ -62,3 +62,7 @@ python3 core/run.py --config my.example/show.yaml --dry-run
 Built a new segment (sports, gardening, deals, horoscopes) or got Your Daily Me running on new hardware (Mac mini, 8–12GB GPU, self-hosted TTS, Cloudflare R2)?
 
 See [AGENTS.md](AGENTS.md), [segments/AGENTS.md](segments/AGENTS.md), and [adapters/AGENTS.md](adapters/AGENTS.md), run `python3 core/validate.py`, and open a PR — no edits to `core/` required.
+
+## License
+
+Licensed under the [GNU Affero General Public License v3.0](LICENSE) (AGPL-3.0). Personal use and forks are completely free; if you modify and run Your Daily Me as a hosted service for others, you must make your modified source code available under the same license.

@@ -2,14 +2,18 @@ name: sayings
 description: "Closing section: picks one saying from your queue that fits today's news, quotes it verbatim, and tracks used sayings."
 author: "@joshkaspar"
 default_words: [40, 120]
-optional: false
+optional: true
 merge_with_previous: false
 requires_web: false
 config_schema:
   file:
     type: string
     default: my/sayings.md
-    description: "Markdown file with '## Queue' and '## Used' sections containing '- quote | source' lines."
+    description: "Optional Markdown file with '## Queue' and '## Used' sections containing '- quote | source' lines."
+  packs:
+    type: list
+    default: []
+    description: "Optional list of built-in starter quote packs (general, science, stoics, literature)."
   offer:
     type: integer
     default: 12

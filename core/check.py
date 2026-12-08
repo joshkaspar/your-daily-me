@@ -65,9 +65,9 @@ def check_episode(
     seg_entries = cfg.get("segments", [])
     min_sections = 0
     max_sections = 0
-    for entry in seg_entries:
+    for idx, entry in enumerate(seg_entries):
         m = load_segment_manifest(entry["use"])
-        if entry.get("merge_with_previous", m.get("merge_with_previous", False)):
+        if idx > 0 and entry.get("merge_with_previous", m.get("merge_with_previous", False)):
             continue
         is_opt = entry.get("optional", m.get("optional", False))
         max_sections += 1

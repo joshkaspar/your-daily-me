@@ -1,0 +1,26 @@
+== typical (news,weather,almanac,sayings) ==
+news      slot 0  #F28B82   6.1:1 bg   5.3:1 tile  weight 1150  
+weather   slot 1  #8EC5E8   7.8:1 bg   6.8:1 tile  weight 125   
+almanac   slot 2  #B9A3E3   6.5:1 bg   5.6:1 tile  weight 250   
+sayings   slot 4  #E9B949   7.9:1 bg   6.9:1 tile  weight 50    
+sun               #FFE6A8  11.8:1 bg  (fixed sun, L* 92)
+closest pair: weather / almanac, dE 31.1 (minimum 15)
+checks: all pass
+
+== story-only (almanac,almanac,sayings) ==
+almanac   slot 2  #B9A3E3   6.5:1 bg   5.6:1 tile  weight 250   
+almanac   slot 2  #8376AB   3.6:1 bg   3.1:1 tile  weight 250     (nudged)
+sayings   slot 4  #E9B949   7.9:1 bg   6.9:1 tile  weight 50    
+sun               #FFE6A8  11.8:1 bg  (fixed sun, L* 92)
+closest pair: almanac / almanac, dE 19.0 (minimum 15)
+checks: all pass
+
+== overloaded-8 (news,weather,almanac,watchlist,watchlist,sayings,almanac,watchlist) ==
+news      slot 0  #F28B82   6.1:1 bg   5.3:1 tile  weight 1150  
+weather   slot 1  #8EC5E8   7.8:1 bg   6.8:1 tile  weight 125   
+almanac   slot 2  #B9A3E3   6.5:1 bg   5.6:1 tile  weight 250   
+watchlist slot 3  #F6A65B   7.3:1 bg   6.3:1 tile  weight 150   
+other     slot 5  #7FD1AE   8.0:1 bg   7.0:1 tile  weight 600     (merged rest)
+sun               #FFE6A8  11.8:1 bg  (fixed sun, L* 92)
+closest pair: weather / almanac, dE 31.1 (minimum 15)
+checks: all pass
