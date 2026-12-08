@@ -2,6 +2,7 @@ name: Validate Contracts
 
 on:
   pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
   push:
     branches: [main]
 
@@ -23,16 +24,18 @@ jobs:
       - name: Run conformance validator
         run: python3 core/validate.py
 
-      - name: Check PR boundaries (no personal my/ files; flag core/ changes)
+      - name: Check PR boundaries (protected paths require core-approved label)
         if: github.event_name == 'pull_request'
+        env:
+          HAS_CORE_APPROVED: ${{ contains(github.event.pull_request.labels.*.name, 'core-approved') }}
         run: |
           CHANGED=$(git diff --name-only origin/${{ github.base_ref }}...HEAD)
           echo "Changed files:"
           echo "$CHANGED"
-          if echo "$CHANGED" | grep -q '^my/'; then
-            echo "::error::PRs must not include personal files under my/. Keep personal config in your fork."
+
+          PROTECTED=$(echo "$CHANGED" | grep -E '^(core/|my/|\.env(\.|$)|\.github/workflows/)' || true)
+          if [ -n "$PROTECTED" ] && [ "$HAS_CORE_APPROVED" != "true" ]; then
+            echo "::error::PR modifies protected path(s) without the 'core-approved' maintainer label:"
+            echo "$PROTECTED"
             exit 1
-          fi
-          if echo "$CHANGED" | grep -q '^core/'; then
-            echo "::warning::This PR modifies core/. Segment and adapter PRs should not touch core/."
           fi

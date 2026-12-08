@@ -23,7 +23,7 @@ Each segment is a self-contained folder under `segments/<name>/`. Adding a segme
 - **`fetch.py`**: Deterministic data gathering before writing.
   - **stdin JSON**: `{"day": "YYYY-MM-DD", "config": {...}, "state_dir": "...", "my_dir": "...", "repo_root": "..."}`
   - **stdout JSON**: `{"prompt_data": "text included in the writer prompt", "meta": {...}}`
-  - Keep it resilient: if an external API fails, log to stderr and return a graceful `prompt_data` fallback.
+  - **Fail fast:** raise a clear error and exit non-zero on missing config or failed I/O; `core/run.py` handles episode-level degradation automatically.
 - **`check.py`**: Segment-specific script validation.
   - **stdin JSON**: `{"day", "episode_path", "text", "body", "sections", "config", "words", "meta", "state_dir", "my_dir", "repo_root"}`
   - **stdout**: One problem description per line.

@@ -26,3 +26,12 @@ python3 core/run.py --config my.example/show.yaml --dry-run
 2. **Never commit personal files (`my/`) in an upstream PR.** Keep personal configs, watchlists, locations, and episodes in the user's own fork.
 3. **Never hardcode personal paths (`/home/...`, `/Users/...`), API keys, or personal locations** inside `segments/` or `adapters/`. Always accept configuration via `my/show.yaml` and secrets via environment variables.
 4. **Never add heavy third-party dependencies** unless strictly necessary — prefer Python stdlib and `ffmpeg`.
+
+## Code Standards (Minimal & High-Signal)
+
+Write boring, flat, minimal-diff code. Optimize for deletion and clarity over extensibility.
+
+- **Flat over abstract:** Prefer direct procedural code over classes, factories, or single-use helpers. Duplicate 10 lines rather than inventing an abstraction.
+- **Fail fast:** Never swallow exceptions (`except Exception: pass`) or silently fall back to mock/empty data. Raise a clear error and exit non-zero on missing config or failed I/O.
+- **Zero narration:** Omit comments that describe *what* the code does. Only comment *why* when a constraint or workaround is non-obvious.
+- **Strict scope:** Touch only the files required for the task. Do not reformat, rename, or refactor unrelated code.
