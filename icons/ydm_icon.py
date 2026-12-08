@@ -17,8 +17,10 @@ show is one wave, in the module's colour. See icons/README.md for the rules.
     # the banner (SVG); the PNG is rendered from it by a browser
     python3 icons/ydm_icon.py banner --svg banner.svg [--wide] [--glow]
 
---palette takes a preset name (only "dawn" for now) or a JSON file with the
-same keys as PALETTES["dawn"]. Standard library only; Pillow only for --png.
+--palette takes a preset name (dawn, dracula, nord, catppuccin-mocha, gruvbox,
+tokyo-night, solarized, dark-modern, risograph, tomorrow-night, chinese-colors,
+rose-pine-dawn, one-dark) or a JSON file with the same keys as PALETTES["dawn"].
+Standard library only; Pillow only for --png.
 """
 import argparse
 import colorsys
@@ -41,6 +43,150 @@ PALETTES = {
         "glow": ["#1B1D3A", "#3A2F55"],   # optional banner gradient: top -> horizon
         # slots: news, weather, almanac, interests, quote, spare (other / merged)
         "accents": ["#F28B82", "#8EC5E8", "#B9A3E3", "#F6A65B", "#E9B949", "#7FD1AE"],
+    },
+    "dracula": {
+        "bg": "#282A36",
+        "page": "#1E1F29",
+        "tile": "#343746",
+        "gap": "#282A36",
+        "sun": "#F8F8F2",
+        "text": "#F8F8F2",
+        "label": "#BFBFBF",
+        "box_edge": "#6272A4",
+        "shadow": "#14151C",
+        "accents": ["#BD93F9", "#FF79C6", "#8BE9FD", "#50FA7B", "#F1FA8C", "#FFB86C"],
+    },
+    "nord": {
+        "bg": "#2E3440",
+        "page": "#242933",
+        "tile": "#3B4252",
+        "gap": "#2E3440",
+        "sun": "#ECEFF4",
+        "text": "#ECEFF4",
+        "label": "#D8DEE9",
+        "box_edge": "#4C566A",
+        "shadow": "#1A1E26",
+        "accents": ["#81A1C1", "#88C0D0", "#B48EAD", "#A3BE8C", "#EBCB8B", "#BF616A"],
+    },
+    "catppuccin-mocha": {
+        "bg": "#1E1E2E",
+        "page": "#181825",
+        "tile": "#313244",
+        "gap": "#1E1E2E",
+        "sun": "#FAF4ED",
+        "text": "#CDD6F4",
+        "label": "#BAC2DE",
+        "box_edge": "#585B70",
+        "shadow": "#11111B",
+        "accents": ["#CBA6F7", "#94E2D5", "#F5C2E7", "#FAB387", "#F9E2AF", "#89B4FA"],
+    },
+    "gruvbox": {
+        "bg": "#282828",
+        "page": "#1D2021",
+        "tile": "#3C3836",
+        "gap": "#282828",
+        "sun": "#FBF1C7",
+        "text": "#EBDBB2",
+        "label": "#BDAE93",
+        "box_edge": "#665C54",
+        "shadow": "#141617",
+        "accents": ["#FE8019", "#FABD2F", "#B8BB26", "#8EC07C", "#D3869B", "#FB4934"],
+    },
+    "tokyo-night": {
+        "bg": "#1A1B26",
+        "page": "#16161E",
+        "tile": "#24283B",
+        "gap": "#1A1B26",
+        "sun": "#ECEFF4",
+        "text": "#C0CAF5",
+        "label": "#A9B1D6",
+        "box_edge": "#414868",
+        "shadow": "#0F1016",
+        "accents": ["#7AA2F7", "#BB9AF7", "#7DCFFF", "#9ECE6A", "#FF9E64", "#F7768E"],
+    },
+    "solarized": {
+        "bg": "#002B36",
+        "page": "#00212B",
+        "tile": "#073642",
+        "gap": "#002B36",
+        "sun": "#FDF6E3",
+        "text": "#EEE8D5",
+        "label": "#93A1A1",
+        "box_edge": "#586E75",
+        "shadow": "#00141A",
+        "accents": ["#2AA198", "#268BD2", "#B58900", "#CB4B16", "#D33682", "#859900"],
+    },
+    "dark-modern": {
+        "bg": "#1F1F1F",
+        "page": "#181818",
+        "tile": "#2B2B2B",
+        "gap": "#1F1F1F",
+        "sun": "#F3F3F3",
+        "text": "#CCCCCC",
+        "label": "#9D9D9D",
+        "box_edge": "#474747",
+        "shadow": "#111111",
+        "accents": ["#569CD6", "#4EC9B0", "#C586C0", "#CE9178", "#DCDCAA", "#6A9955"],
+    },
+    "risograph": {
+        "bg": "#1D2230",
+        "page": "#151924",
+        "tile": "#293044",
+        "gap": "#1D2230",
+        "sun": "#FFF7D6",
+        "text": "#F7F3E9",
+        "label": "#C4C0B8",
+        "box_edge": "#4D556E",
+        "shadow": "#0E1118",
+        "accents": ["#FF48B0", "#3CA4FF", "#3AD29F", "#FF6C2F", "#FFE838", "#9D7BFF"],
+    },
+    "tomorrow-night": {
+        "bg": "#1D1F21",
+        "page": "#161719",
+        "tile": "#282A2E",
+        "gap": "#1D1F21",
+        "sun": "#F2F4F6",
+        "text": "#C5C8C6",
+        "label": "#969896",
+        "box_edge": "#373B41",
+        "shadow": "#0E0F10",
+        "accents": ["#81A2BE", "#B294BB", "#8ABEB7", "#B5BD68", "#F0C674", "#DE935F"],
+    },
+    "chinese-colors": {
+        "bg": "#1B242E",
+        "page": "#141B23",
+        "tile": "#263340",
+        "gap": "#1B242E",
+        "sun": "#F0F5F9",
+        "text": "#EAE7DF",
+        "label": "#B5BCC2",
+        "box_edge": "#48596B",
+        "shadow": "#0E1319",
+        "accents": ["#ED5736", "#5CB3CC", "#CCA4E3", "#F9A633", "#F0C239", "#42B883"],
+    },
+    "rose-pine-dawn": {
+        "bg": "#FAF4ED",
+        "page": "#F2E9E1",
+        "tile": "#EAE0D5",
+        "gap": "#FAF4ED",
+        "sun": "#EA9D34",
+        "text": "#575279",
+        "label": "#797593",
+        "box_edge": "#9893A5",
+        "shadow": "#CECACD",
+        "accents": ["#B4637A", "#286983", "#907AA9", "#D7827E", "#575279", "#56949F"],
+    },
+    "one-dark": {
+        "bg": "#282C34",
+        "page": "#21252B",
+        "tile": "#333842",
+        "gap": "#282C34",
+        "sun": "#F0F4F8",
+        "text": "#ABB2BF",
+        "label": "#9DA5B4",
+        "box_edge": "#4B5263",
+        "shadow": "#181A1F",
+        "accents": ["#61AFEF", "#C678DD", "#56B6C2", "#98C379", "#E5C07B", "#E06C75"],
     },
 }
 DEFAULT_PALETTE = "dawn"
@@ -258,11 +404,15 @@ STEP = 3.0
 BOTTOM_FAR = 280          # below the container: clipped away
 
 
-def band_heights(weights, minfrac):
-    """Shares of the wave area, proportional to weights, none below minfrac."""
+WEIGHT_POWER = 0.4        # sublinear scaling (w**0.4) so long segments don't crush short ones
+
+
+def band_heights(weights, minfrac, power=WEIGHT_POWER):
+    """Shares of the wave area, scaled by w**power, none below minfrac."""
     n = len(weights)
-    tot = float(sum(weights))
-    share = [w / tot for w in weights]
+    scaled = [float(w) ** power for w in weights]
+    tot = float(sum(scaled))
+    share = [w / tot for w in scaled]
     fixed = set()
     while True:
         free = [i for i in range(n) if i not in fixed]

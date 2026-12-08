@@ -19,7 +19,7 @@ morning.
 | One wave per module | In episode order, **first module nearest the sun**, last at the bottom. Thin gaps in the gap colour separate the waves. |
 | Colour | Each module kind has a fixed palette slot: **news, weather, almanac (story), your interests (watchlist), quote (sayings)**, plus a spare slot for any other kind and for the merged wave. The banner uses the same slots, so it works as a key. |
 | Repeated kind | The first keeps the slot colour; the 2nd is toned darker (toward the background), the 3rd lighter (toward the sun), then smaller steps each way. Up to three of a kind stay distinct (except three quotes); `report` flags anything closer. |
-| Thickness | Proportional to the module's share of the episode's runtime (words), with a **minimum of 13%** of the wave area so short modules stay visible. Give a weight as `kind:words` (`news:1150`); without one, the midpoint of the segment's `default_words` is used. |
+| Thickness | Scaled sublinearly (`words^0.4`) from each module's runtime share so long segments don't crowd short ones, with a **minimum of 13%** of the wave area. Give a weight as `kind:words` (`news:1150`); without one, the midpoint of the segment's `default_words` is used. |
 | Maximum | **Five waves.** With more modules, the first four stay and all the rest merge into ONE last wave (their weights add, spare colour). |
 | Sun | The palette's `sun` colour, never varies. It sits low, **rising from behind the top wave**: about its bottom third is hidden by the wave (in the full icon, the small variant and the banner tile alike). It must be the brightest colour in the image. |
 | Checks | Every wave holds **at least 3:1** against the background and the banner tile (lightness moves if needed, hue kept); every pair of wave colours and the sun stay **at least 15 apart (CIE76 ΔE)**, so they stay distinct at 64 px; the sun is the brightest. `report` prints all of it and exits 1 on a problem. |
@@ -42,8 +42,11 @@ morning.
 | `glow` | `#1B1D3A` -> `#3A2F55` | optional banner gradient (`--glow`), not used |
 | `accents` | news `#F28B82` rose, weather `#8EC5E8` sky, almanac `#B9A3E3` lavender, interests `#F6A65B` apricot, quote `#E9B949` gold, spare `#7FD1AE` mint | the waves and ribbons |
 
-Other palettes will come as presets: add one to `PALETTES` in `ydm_icon.py`, or
-pass a JSON file with the same keys to `--palette` (`bg`, `sun` and `accents`
+Built-in presets in `PALETTES` (`icons/ydm_icon.py`):
+`dawn` (default), `dracula`, `nord`, `catppuccin-mocha`, `gruvbox`,
+`tokyo-night`, `solarized`, `dark-modern`, `risograph`, `tomorrow-night`,
+`chinese-colors`, `rose-pine-dawn` (light), and `one-dark`. You can also pass a
+custom JSON file with the same keys to `--palette` (`bg`, `sun` and `accents`
 are required; the rest fall back to sensible values).
 
 ### Palette import rules (for terminal themes & custom presets)

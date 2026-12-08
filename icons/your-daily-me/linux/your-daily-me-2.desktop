@@ -2,6 +2,6 @@
 Type=Application
 Name=Your Daily Me
 Comment=Install the hicolor folder into ~/.local/share/icons; Icon= is the icon name, not a path
-Icon=your-daily-me
-Exec=your-daily-me
+Icon=your-daily-me-2
+Exec=your-daily-me-2
 Categories=AudioVideo;Audio;

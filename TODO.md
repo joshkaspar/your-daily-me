@@ -21,6 +21,6 @@
 
 ## Branding & Launch Prep
 - [x] Make a new cover logo (`cover.jpg`)
-- [ ] Add terminal palette themes to icon generator
+- [x] Add terminal palette themes to icon generator
 - [ ] Integrate icon generating script into the onboarding process (`setup` skill)
 - [ ] Remove test `my/` config and `.github/workflows/daily.yml` before making the repo public and migrating/archiving the private `your-daily-me`
