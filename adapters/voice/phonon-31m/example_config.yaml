@@ -1,0 +1,9 @@
+# Example config for `adapters.voice` in my/show.yaml (100% free, CPU-only, Apache 2.0)
+voice:
+  name: phonon-31m
+  voice: Juniper       # Try: Juniper, Miles, Hadley, Everly, Preston, Harper, Maeve
+  lang: en
+  # duration_delta: 0.0  # Optional speaking-rate tweak (negative = faster, positive = slower)
+  # quant: f32           # Optional quantization (e.g. f32, q8)
+  # threads: 2           # Optional CPU thread count
+  music: intro_outro   # intro_outro | none

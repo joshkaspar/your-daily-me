@@ -14,8 +14,8 @@ adapters:
     model: gemini-3.5-flash-lite
     max_passes: 3
   voice:
-    name: kokoro-onnx
-    voice: am_michael
+    name: phonon-31m
+    voice: Juniper
     music: intro_outro
   publish:
     name: gh-pages-rss

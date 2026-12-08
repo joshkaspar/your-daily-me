@@ -326,12 +326,20 @@ def render_episode(src: Path, out: Path, cfg: dict[str, Any]) -> dict[str, Any]:
 
     mix /= max(1e-9, np.max(np.abs(mix))) / 0.89
 
+    mastering = voice_cfg.get("mastering", "broadcast")
+    af_args = (
+        ["-af", "highpass=f=85,equalizer=f=200:t=q:w=1.2:g=2.0,lowpass=f=9500,loudnorm=I=-16:TP=-1.5:LRA=11"]
+        if mastering == "broadcast"
+        else []
+    )
+
     out.parent.mkdir(parents=True, exist_ok=True)
     wav = io.BytesIO()
     sf.write(wav, mix, SR, format="WAV", subtype="PCM_16")
     subprocess.run(
         [
             "ffmpeg", "-loglevel", "error", "-y", "-f", "wav", "-i", "pipe:0",
+            *af_args,
             "-ac", "1", "-b:a", "96k", "-id3v2_version", "4",
             "-metadata", f"title={title}",
             "-metadata", f"artist={show_name}",
