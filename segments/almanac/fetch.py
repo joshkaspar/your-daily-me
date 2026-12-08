@@ -5,10 +5,12 @@ from __future__ import annotations
 import datetime
 import html
 import json
+import os
 import re
 import sys
 import urllib.request
 import xml.etree.ElementTree as ET
+from pathlib import Path
 from typing import Any
 
 USER_AGENT = "YourDailyMe/1.0 (+https://github.com/joshkaspar/ydm-public)"
@@ -19,11 +21,22 @@ def strip_html(text: str) -> str:
     return " ".join(html.unescape(TAG_RE.sub(" ", text or "")).split())
 
 
+def _fixture_upstream() -> dict[str, Any] | None:
+    path = os.environ.get("YDM_FIXTURE")
+    if not path:
+        return None
+    return json.loads(Path(path).read_text(encoding="utf-8")).get("upstream")
+
+
 def fetch_wikipedia(day: datetime.date) -> str | None:
-    url = f"https://api.wikimedia.org/feed/v1/wikipedia/en/onthisday/selected/{day.month:02d}/{day.day:02d}"
-    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-    with urllib.request.urlopen(req, timeout=20) as r:
-        data = json.load(r)
+    upstream = _fixture_upstream()
+    if upstream is not None:
+        data = upstream["wikipedia"]
+    else:
+        url = f"https://api.wikimedia.org/feed/v1/wikipedia/en/onthisday/selected/{day.month:02d}/{day.day:02d}"
+        req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+        with urllib.request.urlopen(req, timeout=20) as r:
+            data = json.load(r)
     selected = data.get("selected", [])
     if not selected:
         return None
@@ -40,10 +53,14 @@ def fetch_wikipedia(day: datetime.date) -> str | None:
 
 
 def fetch_writers_almanac(day: datetime.date) -> str | None:
-    url = "https://www.garrisonkeillor.com/radio-categories/twa-2018/feed/"
-    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-    with urllib.request.urlopen(req, timeout=20) as r:
-        root = ET.fromstring(r.read())
+    upstream = _fixture_upstream()
+    if upstream is not None:
+        root = ET.fromstring(upstream["writers_almanac"])
+    else:
+        url = "https://www.garrisonkeillor.com/radio-categories/twa-2018/feed/"
+        req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+        with urllib.request.urlopen(req, timeout=20) as r:
+            root = ET.fromstring(r.read())
     target = f"{day:%B} {day.day}"
     content_ns = "{http://purl.org/rss/1.0/modules/content/}encoded"
     for item in root.findall(".//item"):

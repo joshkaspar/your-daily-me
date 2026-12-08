@@ -1,0 +1,20 @@
+{
+  "stdin": {
+    "day": "2026-07-20",
+    "config": {
+      "file": "my.example/watchlist.md",
+      "lookback_hours": 48,
+      "feeds": [
+        "https://example.test/games.xml"
+      ]
+    }
+  },
+  "upstream": {
+    "https://example.test/games.xml": "<rss version=\"2.0\"><channel><title>Example Games</title><item><title>Factorio Expansion Gets Major Balance Update</title><pubDate>Mon, 20 Jul 2026 10:00:00 GMT</pubDate><description>Wube released a new update tuning logistics and late-game space platforms.</description></item></channel></rss>"
+  },
+  "expect_contains": [
+    "Today's watchlist rotation",
+    "[match: factorio]",
+    "Factorio Expansion Gets Major Balance Update"
+  ]
+}

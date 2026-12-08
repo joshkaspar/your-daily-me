@@ -1,0 +1,14 @@
+{
+  "stdin": {
+    "day": "2026-07-20",
+    "config": {
+      "file": "my.example/sayings.md",
+      "packs": ["general"],
+      "offer": 5
+    }
+  },
+  "expect_contains": [
+    "Choose ONE of these sayings",
+    "Carl Sagan, Pale Blue Dot"
+  ]
+}

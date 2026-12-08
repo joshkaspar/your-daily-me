@@ -1,0 +1,28 @@
+{
+  "stdin": {
+    "day": "2026-07-20",
+    "config": {
+      "source": "wikipedia"
+    }
+  },
+  "upstream": {
+    "wikipedia": {
+      "selected": [
+        {
+          "year": 1969,
+          "text": "Apollo 11 landed the first humans on the Moon.",
+          "pages": [
+            {
+              "extract": "Neil Armstrong and Buzz Aldrin landed the Apollo Lunar Module Eagle on July 20, 1969."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "expect_contains": [
+    "Wikipedia On This Day (July 20)",
+    "1969",
+    "Apollo 11"
+  ]
+}

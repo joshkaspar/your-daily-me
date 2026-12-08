@@ -24,6 +24,17 @@ Each segment is a self-contained folder under `segments/<name>/`. Adding a segme
   - **stdin JSON**: `{"day": "YYYY-MM-DD", "config": {...}, "state_dir": "...", "my_dir": "...", "repo_root": "..."}`
   - **stdout JSON**: `{"prompt_data": "text included in the writer prompt", "meta": {...}}`
   - **Fail fast:** raise a clear error and exit non-zero on missing config or failed I/O; `core/run.py` handles episode-level degradation automatically.
+  - **Deterministic fixture (`fixture.json`):** Every segment with a `fetch.py` must include a `fixture.json` in the same folder so `core/validate.py` can run its real parser offline:
+    ```json
+    {
+      "stdin": {"day": "2026-07-20", "config": {...}},
+      "upstream": {},
+      "expect_contains": ["expected substring in prompt_data"]
+    }
+    ```
+    - `core/validate.py` auto-injects `repo_root`, `my_dir` (`my.example/`), and a temporary `state_dir` into `stdin` when omitted (never hardcode local paths in `fixture.json`).
+    - When `YDM_FIXTURE` is set in the environment, `fetch.py` must read `upstream` from that file instead of making network calls, and anchor any relative date/time cutoffs to `payload["day"]` (instead of `datetime.now()`) so fixtures stay deterministic forever.
+    - `core/validate.py` verifies exit code `0`, valid JSON stdout with non-empty `prompt_data: str` and optional `meta: dict`, and all `expect_contains` substrings.
 - **`check.py`**: Segment-specific script validation.
   - **stdin JSON**: `{"day", "episode_path", "text", "body", "sections", "config", "words", "meta", "state_dir", "my_dir", "repo_root"}`
   - **stdout**: One problem description per line.

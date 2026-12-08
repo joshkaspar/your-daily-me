@@ -6,10 +6,12 @@ import datetime
 import email.utils
 import html
 import json
+import os
 import re
 import sys
 import urllib.request
 import xml.etree.ElementTree as ET
+from pathlib import Path
 from typing import Any
 
 USER_AGENT = "YourDailyMe/1.0 (+https://github.com/joshkaspar/ydm-public)"
@@ -38,10 +40,18 @@ def parse_date(raw: str | None) -> datetime.datetime | None:
     return None
 
 
-def fetch_feed(url: str, cutoff: datetime.datetime, max_items: int) -> list[dict[str, str]]:
-    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-    with urllib.request.urlopen(req, timeout=20) as r:
-        data = r.read()
+def fetch_feed(
+    url: str,
+    cutoff: datetime.datetime,
+    max_items: int,
+    upstream: dict[str, str] | None = None,
+) -> list[dict[str, str]]:
+    if upstream is not None:
+        data = upstream[url].encode("utf-8")
+    else:
+        req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+        with urllib.request.urlopen(req, timeout=20) as r:
+            data = r.read()
     root = ET.fromstring(data)
     items: list[dict[str, str]] = []
 
@@ -98,7 +108,15 @@ def main() -> None:
     max_per_feed = int(cfg.get("max_items_per_feed", 6))
     feeds: dict[str, list[str]] = cfg.get("feeds", {})
 
-    now = datetime.datetime.now(datetime.timezone.utc)
+    fixture_path = os.environ.get("YDM_FIXTURE")
+    upstream: dict[str, str] | None = (
+        json.loads(Path(fixture_path).read_text(encoding="utf-8")).get("upstream") if fixture_path else None
+    )
+    now = (
+        datetime.datetime.combine(day, datetime.time(23, 59, 59), tzinfo=datetime.timezone.utc)
+        if fixture_path
+        else datetime.datetime.now(datetime.timezone.utc)
+    )
     cutoff = now - datetime.timedelta(hours=lookback_hours)
 
     lines: list[str] = []
@@ -107,7 +125,7 @@ def main() -> None:
         beat_items: list[dict[str, str]] = []
         for url in urls:
             try:
-                beat_items.extend(fetch_feed(url, cutoff, max_per_feed))
+                beat_items.extend(fetch_feed(url, cutoff, max_per_feed, upstream))
             except Exception as e:
                 print(f"news: failed to fetch {url}: {e}", file=sys.stderr)
         counts[beat] = len(beat_items)

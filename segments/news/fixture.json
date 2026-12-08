@@ -1,0 +1,22 @@
+{
+  "stdin": {
+    "day": "2026-07-20",
+    "config": {
+      "max_items_per_feed": 5,
+      "lookback_hours": 24,
+      "feeds": {
+        "Technology": [
+          "https://example.test/tech.xml"
+        ]
+      }
+    }
+  },
+  "upstream": {
+    "https://example.test/tech.xml": "<rss version=\"2.0\"><channel><title>Example Tech</title><item><title>Compact Speech Model Hits New CPU Milestone</title><link>https://example.test/story-1</link><pubDate>Mon, 20 Jul 2026 12:00:00 GMT</pubDate><description>A small open-weights voice model now runs faster than real time on two CPU cores.</description></item><item><title>Stale Story From Last Month</title><link>https://example.test/old</link><pubDate>Mon, 01 Jun 2026 12:00:00 GMT</pubDate><description>Should be filtered out by cutoff.</description></item></channel></rss>"
+  },
+  "expect_contains": [
+    "#### Technology",
+    "[Example Tech] Compact Speech Model Hits New CPU Milestone",
+    "2026-07-20 12:00 UTC"
+  ]
+}

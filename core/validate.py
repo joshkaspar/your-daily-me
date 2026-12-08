@@ -9,9 +9,13 @@ from __future__ import annotations
 
 import argparse
 import ast
+import json
+import os
 import py_compile
 import re
+import subprocess
 import sys
+import tempfile
 from pathlib import Path
 from typing import Any, cast
 
@@ -96,6 +100,62 @@ def _allowed_imports_from(manifest: dict[str, Any]) -> set[str]:
     return {str(item) for item in cast(list[Any], raw)}
 
 
+def _validate_segment_fixture(d: Path, fetch_py: Path, errors: list[str]) -> None:
+    fixture_path = d / "fixture.json"
+    if not fixture_path.exists():
+        errors.append(f"segments/{d.name}: fetch.py requires a deterministic fixture.json")
+        return
+    try:
+        fixture_raw: Any = json.loads(fixture_path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as e:
+        errors.append(f"segments/{d.name}/fixture.json: invalid JSON: {e}")
+        return
+    if not isinstance(fixture_raw, dict):
+        errors.append(f"segments/{d.name}/fixture.json: must be a JSON object with a 'stdin' mapping")
+        return
+    fixture = cast(dict[str, Any], fixture_raw)
+    if not isinstance(fixture.get("stdin"), dict):
+        errors.append(f"segments/{d.name}/fixture.json: must be a JSON object with a 'stdin' mapping")
+        return
+    stdin_payload = dict(cast(dict[str, Any], fixture["stdin"]))
+    with tempfile.TemporaryDirectory() as tmp_dir:
+        stdin_payload.setdefault("repo_root", str(REPO_ROOT))
+        stdin_payload.setdefault("my_dir", str(REPO_ROOT / "my.example"))
+        stdin_payload.setdefault("state_dir", tmp_dir)
+        env = {**os.environ, "YDM_FIXTURE": str(fixture_path)}
+        proc = subprocess.run(
+            [sys.executable, str(fetch_py)],
+            input=json.dumps(stdin_payload),
+            text=True,
+            capture_output=True,
+            env=env,
+            timeout=15,
+        )
+    if proc.returncode != 0:
+        errors.append(f"segments/{d.name}/fetch.py: fixture run exited {proc.returncode}: {proc.stderr.strip()[:200]}")
+        return
+    try:
+        out_raw: Any = json.loads(proc.stdout)
+    except json.JSONDecodeError as e:
+        errors.append(f"segments/{d.name}/fetch.py: fixture stdout is not valid JSON: {e}")
+        return
+    if not isinstance(out_raw, dict):
+        errors.append(f"segments/{d.name}/fetch.py: fixture output must be a JSON object")
+        return
+    out = cast(dict[str, Any], out_raw)
+    prompt_data: Any = out.get("prompt_data")
+    if not isinstance(prompt_data, str) or not prompt_data.strip():
+        errors.append(f"segments/{d.name}/fetch.py: fixture output requires non-empty string 'prompt_data'")
+        return
+    if "meta" in out and not isinstance(out["meta"], dict):
+        errors.append(f"segments/{d.name}/fetch.py: fixture output 'meta' must be a JSON object")
+    expect: Any = fixture.get("expect_contains") or []
+    if isinstance(expect, list):
+        for needle in cast(list[Any], expect):
+            if str(needle) not in prompt_data:
+                errors.append(f"segments/{d.name}/fetch.py: fixture prompt_data missing expected substring {needle!r}")
+
+
 def _validate_segment_dir(d: Path, errors: list[str]) -> None:
     manifest_path = d / "manifest.yaml"
     if not manifest_path.exists():
@@ -131,6 +191,7 @@ def _validate_segment_dir(d: Path, errors: list[str]) -> None:
         line_count = len(fetch_py.read_text(encoding="utf-8").splitlines())
         if line_count > FETCH_MAX_LINES:
             errors.append(f"segments/{d.name}/fetch.py: {line_count} lines exceeds {FETCH_MAX_LINES}-line ceiling")
+        _validate_segment_fixture(d, fetch_py, errors)
 
     allowed = _allowed_imports_from(m)
     for f in sorted(d.rglob("*")):

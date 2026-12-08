@@ -4,9 +4,11 @@ from __future__ import annotations
 
 import datetime
 import json
+import os
 import sys
 import urllib.parse
 import urllib.request
+from pathlib import Path
 from typing import Any
 
 WMO = {
@@ -66,14 +68,18 @@ def main() -> None:
             "end_date": end_day,
         }
     )
-    url = f"https://api.open-meteo.com/v1/forecast?{params}"
-    try:
-        with urllib.request.urlopen(url, timeout=30) as r:
-            w = json.load(r)
-    except Exception as e:
-        print(f"weather: Open-Meteo fetch failed: {e}", file=sys.stderr)
-        print(json.dumps({"prompt_data": "Weather unavailable today, so leave the weather out.", "meta": {}}))
-        return
+    fixture_path = os.environ.get("YDM_FIXTURE")
+    if fixture_path:
+        w = json.loads(Path(fixture_path).read_text(encoding="utf-8"))["upstream"]
+    else:
+        url = f"https://api.open-meteo.com/v1/forecast?{params}"
+        try:
+            with urllib.request.urlopen(url, timeout=30) as r:
+                w = json.load(r)
+        except Exception as e:
+            print(f"weather: Open-Meteo fetch failed: {e}", file=sys.stderr)
+            print(json.dumps({"prompt_data": "Weather unavailable today, so leave the weather out.", "meta": {}}))
+            return
 
     wx = lambda c: WMO.get(c, "mixed")
     d, h = w["daily"], w["hourly"]

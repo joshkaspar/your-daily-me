@@ -6,6 +6,7 @@ import datetime
 import email.utils
 import html
 import json
+import os
 import re
 import sys
 import urllib.request
@@ -39,16 +40,24 @@ def load_watchlist(path: Path) -> list[str]:
     return [l[2:].strip() for l in body.splitlines() if l.startswith("- ") and l[2:].strip()]
 
 
-def scan_feeds(urls: list[str], terms: list[str], cutoff: datetime.datetime) -> list[str]:
+def scan_feeds(
+    urls: list[str],
+    terms: list[str],
+    cutoff: datetime.datetime,
+    upstream: dict[str, str] | None = None,
+) -> list[str]:
     matches: list[str] = []
     # Match on the short name before any " (" or " — " annotation
     clean_terms = [re.split(r"\s*[\(—\-–:]", t)[0].strip().lower() for t in terms]
     clean_terms = [t for t in clean_terms if len(t) >= 3]
     for url in urls:
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-            with urllib.request.urlopen(req, timeout=15) as r:
-                root = ET.fromstring(r.read())
+            if upstream is not None:
+                root = ET.fromstring(upstream[url].encode("utf-8"))
+            else:
+                req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+                with urllib.request.urlopen(req, timeout=15) as r:
+                    root = ET.fromstring(r.read())
         except Exception as e:
             print(f"watchlist: failed to fetch {url}: {e}", file=sys.stderr)
             continue
@@ -87,8 +96,17 @@ def main() -> None:
     rotation = [x for i, x in enumerate(items) if i % 7 == slot]
     feeds = cfg.get("feeds", [])
     lookback = int(cfg.get("lookback_hours", 48))
-    cutoff = datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(hours=lookback)
-    feed_hits = scan_feeds(feeds, items, cutoff) if feeds else []
+    fixture_path = os.environ.get("YDM_FIXTURE")
+    upstream: dict[str, str] | None = (
+        json.loads(Path(fixture_path).read_text(encoding="utf-8")).get("upstream") if fixture_path else None
+    )
+    now = (
+        datetime.datetime.combine(day, datetime.time(23, 59, 59), tzinfo=datetime.timezone.utc)
+        if fixture_path
+        else datetime.datetime.now(datetime.timezone.utc)
+    )
+    cutoff = now - datetime.timedelta(hours=lookback)
+    feed_hits = scan_feeds(feeds, items, cutoff, upstream) if feeds else []
 
     lines = [f"Today's watchlist rotation ({len(rotation)} items): " + "; ".join(rotation)]
     if feed_hits:
