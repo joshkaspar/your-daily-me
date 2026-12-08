@@ -50,13 +50,13 @@ def build_feed_xml(
     show: dict[str, Any],
     base_url: str,
     episodes: list[dict[str, Any]],
-    has_cover: bool,
+    cover_filename: str | None,
 ) -> str:
     base_url = base_url.rstrip("/")
     title = escape(show.get("name", "Your Daily Me"))
     desc = escape(show.get("description", "A personal morning podcast for an audience of one."))
     author = escape(show.get("listener", title))
-    cover_tag = f'    <itunes:image href="{escape(base_url)}/cover.jpg"/>\n' if has_cover else ""
+    cover_tag = f'    <itunes:image href="{escape(base_url)}/{escape(cover_filename)}"/>\n' if cover_filename else ""
 
     items_xml: list[str] = []
     for ep in sorted(episodes, key=lambda e: e["date"], reverse=True):
@@ -172,13 +172,22 @@ def main() -> int:
             elif mp3_file.exists():
                 kept.append(item)
 
-        cover_src = my_dir / "cover.jpg"
-        has_cover = cover_src.exists()
-        if has_cover:
-            shutil.copy2(cover_src, site / "cover.jpg")
+        cover_candidates = [
+            (my_dir / "cover.png", "cover.png"),
+            (my_dir / "cover.jpg", "cover.jpg"),
+            (repo_root / "icons" / "your-daily-me" / "cover" / "cover-3000.png", "cover.png"),
+        ]
+        cover_filename: str | None = None
+        for old_cover in ("cover.png", "cover.jpg"):
+            (site / old_cover).unlink(missing_ok=True)
+        for src, dest_name in cover_candidates:
+            if src.exists():
+                shutil.copy2(src, site / dest_name)
+                cover_filename = dest_name
+                break
 
         meta_path.write_text(json.dumps(kept, indent=2) + "\n", encoding="utf-8")
-        (site / "feed.xml").write_text(build_feed_xml(show, base_url, kept, has_cover), encoding="utf-8")
+        (site / "feed.xml").write_text(build_feed_xml(show, base_url, kept, cover_filename), encoding="utf-8")
         (site / "index.html").write_text(build_index_html(show, base_url, kept), encoding="utf-8")
         (site / ".nojekyll").write_text("", encoding="utf-8")
 

@@ -16,8 +16,8 @@
 ## Agent Skills (`.agents/skills/`)
 - [ ] Build `setup` skill (interview user → generate `my/show.yaml`, watchlist, sayings, and adapters)
   - *Open design question:* Keep a single strong default tone, or offer tone/persona choices (e.g. addressing the listener directly by name, dry vs. warm, brief vs. deep)?
-- [ ] Build `contribute` skill (strip personal data → conform to `segments/` or `adapters/` contract → run `core/validate.py` → open PR)
-- [ ] Build `update` skill (pull upstream → show newly contributed segments & setups)
+- [x] Build `contribute` skill (strip personal data → conform to `segments/` or `adapters/` contract → run `core/validate.py` → open PR)
+- [x] Build `update` skill (pull upstream → show newly contributed segments & setups)
 
 ## Branding & Launch Prep
 - [x] Make a new cover logo (`cover.jpg`)
