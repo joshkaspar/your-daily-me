@@ -3,9 +3,9 @@
 ## Step A: Target Setup & Voice Selection
 
 Help the user hear the real quality difference between zero-key local CPU TTS and API voices before committing:
-- **Zero-hardware (GitHub Actions):** Default local voice is `phonon-31m` (`Juniper` — Apache 2.0, no API key). Cloud alternatives (`openai-tts`, etc.) require an API key.
+- **Zero-hardware (GitHub Actions):** Default local voice is `phonon-31m` (`Juniper`, Apache 2.0, no API key). Curated news-ready voice samples live in `adapters/voice/phonon-31m/samples/` (`juniper.mp3` US F, `miles.mp3` US M, `bryony.mp3` UK F, `edwin.mp3` UK M; table in `adapters/voice/phonon-31m/README.md`). Cloud alternatives (`openai-tts`, etc.) require an API key.
 - **Local hardware:** Show any local voice adapters discovered under `adapters/voice/`.
-- **Auditioning:** If voice sample clips exist in the repo or README, play them for the user if your environment supports audio playback, or link directly to the samples on GitHub so they can listen before picking.
+- **Auditioning:** Play the sample MP3s locally if your environment supports audio playback, or direct the user to `adapters/voice/phonon-31m/README.md` on GitHub so they can listen before choosing.
 
 ## Step B: Segment-Specific Prompts
 

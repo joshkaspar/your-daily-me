@@ -54,6 +54,8 @@ python3 core/run.py --config my.example/show.yaml --dry-run
 | `schedule` | [`github-actions`](adapters/schedule/github-actions/) | Runs your daily podcast on a cron schedule in GitHub Actions — zero local hardware required. | GitHub Actions free tier (Ubuntu runner) | @joshkaspar |
 <!-- CATALOG:END -->
 
+> **Hear the default free voices:** Listen to curated `phonon-31m` samples (`Juniper`, `Miles`, `Bryony`, `Edwin`) in [adapters/voice/phonon-31m/README.md](adapters/voice/phonon-31m/README.md).
+
 ## Contributing Segments & Setups
 
 Built a new segment (sports, gardening, deals, horoscopes) or got Your Daily Me running on new hardware (Mac mini, 8–12GB GPU, self-hosted TTS, Cloudflare R2)?

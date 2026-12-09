@@ -4,7 +4,7 @@
 - [x] Research free CPU-only & free-tier cloud TTS options for GitHub Actions (skip `edge-tts` due to GHA IP 403s; top local: Gradium Phonon 31M `ptts` + tuned `kokoro-onnx`; top card-free cloud: Deepgram Aura-2 & Gemini TTS)
 - [x] Benchmark Gradium Phonon 31M (`ptts`) vs. tuned `kokoro-onnx` (Phonon 31M `Juniper` won on both quality and speed at ~4.6× RT on 2 threads)
 - [x] Build `adapters/voice/phonon-31m/` and make it the new zero-key default + add broadcast warmth EQ & `-16 LUFS` mastering to `core/render.py`
-- [ ] Curate a set of Phonon 31M voice samples for users to audition and pick from during onboarding
+- [x] Curate a set of Phonon 31M voice samples for users to audition and pick from during onboarding (`Juniper`, `Miles`, `Bryony`, `Edwin`)
 - [ ] Optionally add card-free cloud voice adapters (`deepgram-aura`, `gemini-tts` with local fallback)
 
 ## Reference Setups (Adapters)
