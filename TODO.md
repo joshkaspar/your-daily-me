@@ -8,9 +8,13 @@
 - [ ] Optionally add card-free cloud voice adapters (`deepgram-aura`, `gemini-tts` with local fallback)
 
 ## Reference Setups (Adapters)
-- [ ] Add **Mac mini** (Apple Silicon) setup (`launchd` + Ollama/MLX writer + local voice adapter)
-- [ ] Add **8–12GB local GPU** setup (Ollama/llama.cpp + local TTS)
 - [ ] Add **`wopr`** setup (local Qwen + VibeVoice-7B + Whisper drift check + XML/RSS feed publishing)
+
+## Post-Launch / Wanted Community Adapters (Seed as GitHub Issues)
+- [ ] **Mac mini (Apple Silicon):** `launchd` schedule + Ollama/MLX writer + larger MLX voice adapter (`help wanted`, `adapter`)
+- [ ] **Raspberry Pi 4/5 (ARM64):** `systemd`/`cron` schedule + `phonon-31m` local voice + `cloud-api` writer (`good first issue`, `adapter`)
+- [ ] **8–12GB local GPU:** Ollama/llama.cpp writer + local GPU TTS adapter (`help wanted`, `adapter`)
+- [ ] **Card-free cloud voice:** Deepgram Aura-2 (`DEEPGRAM_API_KEY`, $200 no-card credit) or Gemini TTS with local fallback (`good first issue`, `adapter`)
 
 ## Editorial & Segment Flexibility
 - [x] Generalize default opening and closing text in `my.example/show.yaml` (less tied to one person's taste)
