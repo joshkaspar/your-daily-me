@@ -26,6 +26,7 @@ python3 core/run.py --config my.example/show.yaml --dry-run
 2. **Never commit personal files (`my/`) in an upstream PR.** Keep personal configs, watchlists, locations, and episodes in the user's own fork.
 3. **Never hardcode personal paths (`/home/...`, `/Users/...`), API keys, or personal locations** inside `segments/` or `adapters/`. Always accept configuration via `my/show.yaml` and secrets via environment variables.
 4. **Never add heavy third-party dependencies** unless strictly necessary — prefer Python stdlib and `ffmpeg`.
+5. **Never publish human-facing documentation without maintainer review.** Any documentation intended for humans (`README.md`, adapter setup guides, user-facing docs) must be reviewed by the maintainer before going public.
 
 ## Code Standards (Minimal & High-Signal)
 

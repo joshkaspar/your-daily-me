@@ -26,5 +26,6 @@
 - [x] Make a new cover logo (`cover.jpg`)
 - [x] Add terminal palette themes to icon generator
 - [x] Integrate icon generating script into the onboarding process (`setup` skill)
+- [ ] Human review & edit pass on `README.md` and all human-facing docs (adapter READMEs, setup guides) before going public
 - [ ] Upload `icons/banner/banner.png` as GitHub Social Preview (Settings → General → Social preview) when making the repo public
 - [ ] Remove test `my/` config and `.github/workflows/daily.yml` before making the repo public and migrating/archiving the private `your-daily-me`
