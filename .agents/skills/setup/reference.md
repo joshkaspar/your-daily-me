@@ -7,7 +7,22 @@ Help the user hear the real quality difference between zero-key local CPU TTS an
 - **Local hardware:** Show any local voice adapters discovered under `adapters/voice/`.
 - **Auditioning:** Play the sample MP3s locally if your environment supports audio playback, or direct the user to `adapters/voice/phonon-31m/README.md` on GitHub so they can listen before choosing.
 
-## Step B: Segment-Specific Prompts
+## Step B: Target Length, Free-Tier Budget & Segment Prompts
+
+Ask for the user's **target episode length** (~155 words/min, ~6.5 chars/word) and scale `show.words` (and segment word ranges) to match:
+
+| Preset | Runtime | `show.words` | ~Chars / Month (30 eps) | Notes |
+|---|---|---|---|---|
+| Brief | ~5–6 min | `[750, 1200]` | ~150k–235k | Tight news or 2–3 segments |
+| Standard (default) | ~8–10 min | `[1100, 2250]` | ~215k–440k | Default 4–5 segments |
+| Deep | ~12–15 min | `[1800, 2600]` | ~350k–510k | Longer news + full lineup |
+
+**Free-tier budget check (warn before writing config):**
+- **GitHub Actions private repo (Free = 2,000 min/mo):** Local `phonon-31m` takes ~3–4 min/day (~90–120 min/mo, well under limit); warn if a custom/slower local setup + long episode would approach 2,000 min/mo.
+- **Cloud TTS free tiers:** Warn if `max_words * 6.5 * 30` exceeds the provider's free monthly cap (e.g. Azure F0 = 500k chars/mo, Google Cloud Chirp 3 / Neural2 = 1M chars/mo, ElevenLabs/Cartesia = 10k–20k chars/mo — won't cover daily episodes; Deepgram $200 starter credit covers ~6.67M chars on Aura-2).
+- **Cloud LLM writers:** Note approximate token usage (input digest + up to `max_passes` drafts) if using a rate-limited free tier.
+
+Segment prompts:
 
 - **`news`**: Offer starter beats from `my.example/show.yaml` (Technology, AI, Economics, Science) or swap in user-chosen beats and RSS/Atom URLs.
 - **`weather`**: Ask for city/region, look up `lat`/`lon`/`timezone`, and confirm `fahrenheit` or `celsius`.
@@ -34,13 +49,7 @@ python3 icons/ydm_icon.py icon \
 
 ## Step D: Optional Tweaks (`show.*`)
 
-Keep the repo's strong default radio-host tone; only customize what the user asks for:
-
-| Preset | Runtime | `show.words` | Notes |
-|---|---|---|---|
-| Brief | ~5–6 min | `[750, 1200]` | Tight news or 2–3 segments |
-| Standard (default) | ~8–10 min | `[1100, 2250]` | Default 4–5 segments |
-| Deep | ~12–15 min | `[1800, 2600]` | Longer news + full lineup |
+Keep the repo's strong default radio-host tone; only customize `show.name`, `show.listener`, `show.open`, or `show.sign_off` if the user asks.
 
 Default opening & sign-off templates (`{weekday}`, `{month}`, `{day_ordinal}`, `{day}`, `{year}`, `{show_name}`):
 

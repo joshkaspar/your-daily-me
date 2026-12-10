@@ -23,7 +23,7 @@
 
 ## Agent Skills (`.agents/skills/`)
 - [x] Build `setup` skill (interview user → generate `my/show.yaml`, watchlist, sayings, personalized cover, and adapters)
-- [ ] Update `setup` skill to ask about episode length and warn if the chosen length exceeds the user's predicted free API/runner limit (e.g. cloud TTS monthly char caps or GitHub Actions private minutes)
+- [x] Update `setup` skill to ask about episode length and warn if the chosen length exceeds the user's predicted free API/runner limit (e.g. cloud TTS monthly char caps or GitHub Actions private minutes)
 - [x] Build `contribute` skill (strip personal data → conform to `segments/` or `adapters/` contract → run `core/validate.py` → open PR)
 - [x] Build `update` skill (pull upstream → show newly contributed segments & setups)
 

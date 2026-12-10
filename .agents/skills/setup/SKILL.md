@@ -17,9 +17,9 @@ Complete the **discovery interview** before creating or editing any files.
 2. **Run the discovery interview (in order)**
    Follow the batches in [reference.md](reference.md):
    - **Step A — Target setup & voice first:** Ask how they plan to run the show (GitHub Actions vs. local) and nudge them to **listen to the voice samples** for their target setup before choosing (play locally if supported, or link them to the voice samples in the repo/README). Lock in voice, writer, publish, and schedule adapters so any required API keys are clear upfront.
-   - **Step B — Segments & personal content:** Pick which segments to include and gather their `watchlist` items (plus `news` beats/feeds, `weather` city/units, and `sayings` packs/quotes for whichever segments they enabled).
+   - **Step B — Target length, segments & personal content:** Ask for their **target episode length** (brief ~5–6 min, standard ~8–10 min, deep ~12–15 min, or custom minutes), pick which segments to include, and gather `watchlist` items (plus `news` beats/feeds, `weather` city/units, and `sayings` packs/quotes). Check the **free-tier budget** in [reference.md](reference.md) and warn the user if their target length exceeds their chosen API or runner's predicted free limit.
    - **Step C — Procedural cover & palette:** Explain that their show icon/cover is **procedurally generated** from their chosen segments (one wave per segment, sized by runtime), and ask if they want to keep `dawn` or pick another palette from `PALETTES` (point them to `icons/preview/terminal-palettes.png`).
-   - **Step D — Optional tweaks or dry-run:** Ask if they want to customize show name, listener name, opening/sign-off, or episode length (`brief` / `standard` / `deep`), or jump straight to generating files and running a dry-run.
+   - **Step D — Optional tweaks or dry-run:** Ask if they want to customize show name, listener name, or opening/sign-off, or jump straight to generating files and running a dry-run.
 
 3. **Generate `my/` files & personalized cover**
    - Write `my/show.yaml` (adjusting `show.words` to match chosen length and segments).

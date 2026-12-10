@@ -8,7 +8,8 @@ disable-model-invocation: true
 
 ## Steps
 
-1. **Confirm target & contract conformance**
+1. **Confirm target, check duplicates & contract conformance**
+   - Check open upstream PRs/issues (`gh pr list --repo <upstream> --state open`, `gh issue list --repo <upstream> --state open`) and warn the user if an overlapping PR already exists.
    - Read `AGENTS.md` (Never-List), plus the matching **external reference** below.
    - Run a **personal-data scrub** on the target files: strip personal paths, secrets, locations, and personal names; move user config to `show.yaml` / env vars.
 
