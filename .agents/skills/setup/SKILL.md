@@ -28,8 +28,8 @@ Complete the **discovery interview** before creating or editing any files.
    - If using `github-actions`, copy `adapters/schedule/github-actions/daily.yml` to `.github/workflows/daily.yml` and set the cron time for their timezone.
 
 4. **Dry-run verification & handoff**
-   - Run `python3 core/validate.py` and `python3 core/run.py --config my/show.yaml --dry-run`.
-   - Share the exact next steps for secrets, GitHub Pages, and subscribing to `feed.xml` (see [reference.md](reference.md)).
+   - Run `python3 core/validate.py` and `python3 core/run.py --config my/show.yaml --dry-run` (in network-isolated web sandboxes like Codex Web, verify offline with `python3 core/validate.py` and `load_show_config('my/show.yaml')` instead).
+   - Share the exact next steps for merging/committing to their fork, adding secrets, enabling GitHub Pages, and subscribing to `feed.xml` (see [reference.md](reference.md)).
 
 ## Reference
 

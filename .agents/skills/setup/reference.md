@@ -62,8 +62,8 @@ sign_off: "That's {show_name}. Until next time."
 
 ## GitHub Actions Handoff Checklist
 
-After `python3 core/run.py --config my/show.yaml --dry-run` passes:
-1. Commit `my/` and `.github/workflows/daily.yml` to the user's fork (never open an upstream PR with `my/`).
+After verification passes (`python3 core/run.py --config my/show.yaml --dry-run`, or offline in a web sandbox via `python3 core/validate.py` + `python3 -c "import sys; sys.path.insert(0, 'core'); from config import load_show_config; load_show_config('my/show.yaml')"`):
+1. Commit `my/` and `.github/workflows/daily.yml` to the user's fork (if using a web agent like Claude Code Web or Codex Web, **merge the PR your agent opened on your fork** — never open an upstream PR with `my/`).
 2. Add the required API key(s) (e.g. `GEMINI_API_KEY`, `OPENAI_API_KEY`, or `ANTHROPIC_API_KEY`) in **GitHub → Settings → Secrets and variables → Actions**.
 3. Enable **Settings → Pages → Deploy from a branch → `gh-pages` / `/ (root)`**.
 4. Run **Actions → Daily Podcast → Run workflow** to produce the first episode.

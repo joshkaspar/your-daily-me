@@ -10,6 +10,7 @@ This repository is designed to be customized and extended by AI coding agents on
 - `adapters/` — Self-contained infrastructure plugins grouped by role (`writer/`, `voice/`, `publish/`, `schedule/`). Read `adapters/AGENTS.md` before adding or editing an adapter.
 - `my/` — The user's personal show configuration, watchlist, sayings, and episode scripts.
 - `my.example/` — Generic starter template copied to `my/` during setup.
+- `.agents/skills/` — User-invoked agent skills (`setup`, `contribute`, `update`, `audit`).
 
 ## Validation Commands
 
