@@ -1,10 +1,12 @@
 # Setup Skill Reference
 
-## Step A: Target Setup & Voice Selection
+## Step A: Target Setup, Local Models & Voice Selection
 
-Help the user hear the real quality difference between zero-key local CPU TTS and API voices before committing:
+Check whether the user has an always-on machine capable of running **local models** (Apple Silicon Mac, Linux GPU box, or Raspberry Pi) before defaulting to cloud APIs — local models cut ongoing API costs to zero and keep personal feeds/scripts private:
+- **Local hardware (Mac / Linux GPU / homelab):**
+  - **Local LLM writer:** `adapters/writer/cloud-api` works directly with any local OpenAI-compatible server (e.g. Ollama `http://localhost:11434/v1`, `mlx_lm.server`, or `llama-server`) with no API key required.
+  - **Local voice:** Offer `phonon-31m` (runs natively on Apple Silicon, x86 Linux, ARM64 Pi, and Windows) plus any GPU/local voice adapters discovered under `adapters/voice/`.
 - **Zero-hardware (GitHub Actions):** Default local voice is `phonon-31m` (`Juniper`, Apache 2.0, no API key). Curated news-ready voice samples live in `adapters/voice/phonon-31m/samples/` (`juniper.mp3` US F, `miles.mp3` US M, `bryony.mp3` UK F, `edwin.mp3` UK M; table in `adapters/voice/phonon-31m/README.md`). Cloud alternatives (`openai-tts`, etc.) require an API key.
-- **Local hardware:** Show any local voice adapters discovered under `adapters/voice/`.
 - **Auditioning:** Play the sample MP3s locally if your environment supports audio playback, or direct the user to `adapters/voice/phonon-31m/README.md` on GitHub so they can listen before choosing.
 
 ## Step B: Target Length, Free-Tier Budget & Segment Prompts
