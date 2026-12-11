@@ -5,7 +5,8 @@
 - [x] Benchmark Gradium Phonon 31M (`ptts`) vs. tuned `kokoro-onnx` (Phonon 31M `Juniper` won on both quality and speed at ~4.6× RT on 2 threads)
 - [x] Build `adapters/voice/phonon-31m/` and make it the new zero-key default + add broadcast warmth EQ & `-16 LUFS` mastering to `core/render.py`
 - [x] Curate a set of Phonon 31M voice samples for users to audition and pick from during onboarding (`Juniper`, `Miles`, `Bryony`, `Edwin`)
-- [ ] Optionally add card-free cloud voice adapters (`deepgram-aura`, `gemini-tts` with local fallback)
+- [x] Add cloud voice adapters (`deepgram-aura`, `gemini-tts` with local fallback, `google-cloud-tts`)
+- [ ] Record short voice samples for `deepgram-aura`, `gemini-tts`, and `google-cloud-tts` once API keys are ready
 
 ## Reference Setups (Adapters)
 - [ ] Add **`wopr`** setup (local Qwen + VibeVoice-7B + Whisper drift check + XML/RSS feed publishing)

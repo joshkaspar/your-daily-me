@@ -1,0 +1,7 @@
+name: deepgram-aura
+role: voice
+description: "Cloud TTS via Deepgram Aura-2 / Aura-1 REST API (zero extra SDKs; $200 no-card starter credit covers ~15–31 months)."
+author: "@joshkaspar"
+hardware: "Cloud API ($200 non-expiring starter credit, no credit card; stops at $0)"
+env_vars:
+  - DEEPGRAM_API_KEY

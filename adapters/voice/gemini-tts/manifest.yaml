@@ -1,0 +1,7 @@
+name: gemini-tts
+role: voice
+description: "Cloud TTS via Google AI Studio Gemini TTS (reuses GEMINI_API_KEY; optional automatic local fallback on quota/429 errors)."
+author: "@joshkaspar"
+hardware: "Cloud API (Google AI Studio free tier, no credit card; configure fallback_adapter for cron reliability)"
+env_vars:
+  - GEMINI_API_KEY

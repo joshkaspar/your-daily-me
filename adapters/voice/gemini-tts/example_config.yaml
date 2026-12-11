@@ -1,0 +1,8 @@
+# Example config for `adapters.voice` in my/show.yaml (reuses GEMINI_API_KEY)
+voice:
+  name: gemini-tts
+  model: gemini-3.8-flash-tts
+  voice: Kore                  # Popular voices: Kore, Puck, Charon, Fenrir, Aoede, Zephyr
+  fallback_adapter: phonon-31m # Optional local fallback on HTTP 429 / quota / model errors
+  fallback_voice: Juniper
+  music: intro_outro           # intro_outro | none

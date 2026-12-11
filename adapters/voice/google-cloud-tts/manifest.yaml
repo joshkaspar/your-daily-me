@@ -1,0 +1,7 @@
+name: google-cloud-tts
+role: voice
+description: "Cloud TTS via Google Cloud Text-to-Speech (Chirp 3: HD & Neural2; 1M free chars/month ongoing with GCP billing)."
+author: "@joshkaspar"
+hardware: "Cloud API (1M free chars/month ongoing for Chirp 3: HD or Neural2; requires GCP billing account)"
+env_vars:
+  - GOOGLE_TTS_API_KEY

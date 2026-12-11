@@ -1,0 +1,5 @@
+# Example config for `adapters.voice` in my/show.yaml (requires DEEPGRAM_API_KEY)
+voice:
+  name: deepgram-aura
+  voice: aura-2-thalia-en   # Popular Aura-2 voices: aura-2-thalia-en, aura-2-apollo-en, aura-2-orion-en, aura-2-luna-en
+  music: intro_outro        # intro_outro | none
