@@ -6,28 +6,56 @@ A modular, agent-customizable morning podcast for an audience of one.
 
 Fork the repo, point your coding agent at it, and build a daily 8–10 minute podcast tailored to your beats, weather, interests, hardware, and hosting — then contribute your new segments or hardware setups back so everyone benefits.
 
-## How It Works
+## Quick Start
 
-1. **`my/show.yaml`** defines your show: which **segments** to include and which **adapters** (writer LLM, voice TTS, publisher) to use.
-2. **`core/run.py`** fetches deterministic data for each segment, composes a single writing brief, runs your writer adapter with automatic `check.py` quality passes, renders the MP3 via `core/render.py`, and publishes it via your publish adapter.
-3. **Zero core edits for extensions:** Every show segment (`segments/<name>/`) and every infra setup (`adapters/<role>/<name>/`) is a self-contained folder with a strict manifest contract validated by `core/validate.py`.
-
-## Quick Start (Zero-Hardware Cloud + GitHub Pages)
-
-1. Fork this repository.
-2. Copy `my.example/` to `my/` and edit `my/show.yaml`, `my/watchlist.md`, and `my/sayings.md` (or ask your coding agent to customize them for you).
-3. Copy `adapters/schedule/github-actions/daily.yml` to `.github/workflows/daily.yml`.
-4. Add `OPENAI_API_KEY` (or `LLM_API_KEY` + `TTS_API_KEY`) in **Settings → Secrets → Actions**.
-5. Enable **Settings → Pages** from the `gh-pages` branch, then run the **Daily Podcast** workflow.
+### Option A: No Terminal Required (Claude Code Web / Codex Web)
+1. **Fork** this repository on GitHub.
+2. Open your fork in **Claude Code on the web** or **Codex Web** and paste:
+   > `Read .agents/skills/setup/SKILL.md and help me set up my daily podcast.`
+3. Merge the PR your agent opens on your fork.
+4. In your fork's **Settings → Secrets and variables → Actions**, add your writer API key (default: `GEMINI_API_KEY`; also supports `OPENAI_API_KEY` or `ANTHROPIC_API_KEY`).
+5. Enable **Settings → Pages** → **Deploy from a branch** → `gh-pages` / `/ (root)`, then trigger **Actions → Daily Podcast → Run workflow**.
 6. Subscribe in any podcast app to `https://<your-username>.github.io/<your-repo>/feed.xml`.
 
-To test locally without spending API credits:
+### Option B: Local CLI / Coding Agent
+1. Fork and clone the repo.
+2. Run the **`setup` skill** (`.agents/skills/setup/SKILL.md`) with your coding agent — or manually copy `my.example/` to `my/` and `adapters/schedule/github-actions/daily.yml` to `.github/workflows/daily.yml`.
+3. Test locally without spending API credits:
+   ```bash
+   pip install -r requirements.txt
+   python3 core/validate.py
+   python3 core/run.py --config my.example/show.yaml --dry-run
+   ```
+4. Commit `my/` and `.github/workflows/daily.yml` to your fork, add your API key in GitHub Secrets, and enable GitHub Pages.
 
-```bash
-pip install -r requirements.txt
-python3 core/validate.py
-python3 core/run.py --config my.example/show.yaml --dry-run
-```
+> **Privacy note:** Free GitHub Pages sites are public. Keep personal details in your show config light, or swap in a private publish adapter.
+
+## Choosing a Voice & Cost Tier
+
+Listen to curated samples of the default free voice (`phonon-31m`: `Juniper`, `Miles`, `Bryony`, `Edwin`) in [adapters/voice/phonon-31m/README.md](adapters/voice/phonon-31m/README.md).
+
+| Tier | Writer + Voice | Cost & Setup |
+|---|---|---|
+| **Free local default (1 key, no card)** | `cloud-api` (`GEMINI_API_KEY`) + `phonon-31m` (`Juniper`) | Runs CPU-only on GitHub Actions (~1.5–3 min), Mac, Linux, or Raspberry Pi; no voice API key or credit card. |
+| **Card-free cloud voice (1–2 keys, no card)** | `cloud-api` + `gemini-tts` *(same key, auto-falls back to `phonon-31m`)* or `deepgram-aura` *(no-card $200 credit = ~15–31 months)* | Warmer cloud prosody with zero billing risk. |
+| **Permanent cloud free tier (billing card)** | `cloud-api` + `google-cloud-tts` | 1M free Chirp 3: HD / Neural2 chars/month ongoing (~2× a daily 14-min show). Requires a GCP billing account. |
+| **Fully local hardware** | `cloud-api` pointing at Ollama / `mlx_lm.server` / `llama-server` + `phonon-31m` (or local GPU TTS) | Zero ongoing API costs and full privacy. |
+
+## How It Works
+
+1. **`my/show.yaml`** defines your show: which **segments** to include (any subset, in any order) and which **adapters** (writer LLM, voice TTS, publisher) to use.
+2. **`core/run.py`** fetches deterministic data for each segment, composes a single writing brief, runs your writer adapter with automatic `check.py` ear-writing passes, renders a broadcast-mastered MP3 (`-16 LUFS`) via `core/render.py`, and publishes it via your publish adapter.
+3. **Procedural podcast cover:** Every show gets a unique cover icon generated from its segment lineup and word weights via [icons/ydm_icon.py](icons/ydm_icon.py), with 13 built-in palettes (`dawn`, `dracula`, `nord`, `catppuccin-mocha`, `gruvbox`, `tokyo-night`, `solarized`, `dark-modern`, `risograph`, `tomorrow-night`, `chinese-colors`, `rose-pine-dawn`, `one-dark` — preview in [icons/preview/terminal-palettes.png](icons/preview/terminal-palettes.png)).
+4. **Zero core edits for extensions:** Every segment (`segments/<name>/`) and adapter (`adapters/<role>/<name>/`) is a self-contained folder validated by `core/validate.py` (including offline `fixture.json` tests, AST stdlib import allowlists, `ruff`, and `pyright`).
+
+## Built-In Agent Skills
+
+Invoke these with your coding agent (`.agents/skills/`):
+
+- **`setup`** — Interviews you (voice samples first, then target length, segments, watchlist, and icon palette) and generates `my/` + your personalized cover.
+- **`update`** — Pulls upstream changes, previews newly contributed segments/adapters/palettes, and merges safely without touching `my/`.
+- **`contribute`** — Scrubs personal data, checks for duplicate PRs, verifies contracts/catalog, and opens a clean upstream PR.
+- **`audit`** — Runs a read-only, subtraction-focused code quality audit on a single directory against `AGENTS.md`.
 
 ## Catalog
 
@@ -57,13 +85,13 @@ python3 core/run.py --config my.example/show.yaml --dry-run
 | `schedule` | [`github-actions`](adapters/schedule/github-actions/) | Runs your daily podcast on a cron schedule in GitHub Actions — zero local hardware required. | GitHub Actions free tier (Ubuntu runner) | @joshkaspar |
 <!-- CATALOG:END -->
 
-> **Hear the default free voices:** Listen to curated `phonon-31m` samples (`Juniper`, `Miles`, `Bryony`, `Edwin`) in [adapters/voice/phonon-31m/README.md](adapters/voice/phonon-31m/README.md).
-
 ## Contributing Segments & Setups
 
-Built a new segment (sports, gardening, deals, horoscopes) or got Your Daily Me running on new hardware (Mac mini, 8–12GB GPU, self-hosted TTS, Cloudflare R2)?
+Built a new segment (sports, gardening, deals, horoscopes) or got Your Daily Me running on new hardware (Mac mini Apple Silicon MLX, Raspberry Pi, 8–12GB GPU, self-hosted TTS, Cloudflare R2)?
 
-See [AGENTS.md](AGENTS.md), [segments/AGENTS.md](segments/AGENTS.md), and [adapters/AGENTS.md](adapters/AGENTS.md), run `python3 core/validate.py`, and open a PR — no edits to `core/` required.
+1. Check open [`help wanted` issues](https://github.com/joshkaspar/ydm-public/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22) for wanted community adapters and segments.
+2. Follow [AGENTS.md](AGENTS.md), [segments/AGENTS.md](segments/AGENTS.md) (including a deterministic `fixture.json` for `fetch.py`), or [adapters/AGENTS.md](adapters/AGENTS.md) — no edits to `core/` required.
+3. Run the `contribute` skill (or `python3 core/validate.py --update-catalog`, `ruff`, and `pyright`) and open a PR with sanitized real output and human sign-off.
 
 ## License
 
