@@ -156,7 +156,4 @@ Wiring for this repo:
 
 ## Notes
 
-- `icon-work/` holds the earlier concept sketches (A fan, B ring, C ridgelines,
-  D proportional bands, all in the old palettes) and scratch helpers; delete it
-  when you no longer need them.
 - The renders and set can be regenerated at any time; nothing here is read by the show.
