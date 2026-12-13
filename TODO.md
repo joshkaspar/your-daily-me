@@ -6,7 +6,7 @@
 - [x] Build `adapters/voice/phonon-31m/` and make it the new zero-key default + add broadcast warmth EQ & `-16 LUFS` mastering to `core/render.py`
 - [x] Curate a set of Phonon 31M voice samples for users to audition and pick from during onboarding (`Juniper`, `Miles`, `Bryony`, `Edwin`)
 - [x] Add cloud voice adapters (`deepgram-aura`, `gemini-tts` with local fallback, `google-cloud-tts`)
-- [ ] Record short voice samples for `deepgram-aura`, `gemini-tts`, and `google-cloud-tts` once API keys are ready
+- [ ] Record short voice samples for `deepgram-aura`, `gemini-tts`, and `google-cloud-tts` (or a single multi-voice showcase demo featuring `phonon-31m`, cloud voices, and `wopr` VibeVoice back-to-back)
 
 ## Reference Setups (Adapters)
 - [ ] Add **`wopr`** setup (local Qwen + VibeVoice-7B + Whisper drift check + XML/RSS feed publishing)
@@ -21,6 +21,8 @@
 - [x] Generalize default opening and closing text in `my.example/show.yaml` (less tied to one person's taste)
 - [x] Make most segments optional so users can compose any subset of segments
 - [x] Add more generic / starter sources of quotes for `segments/sayings/`
+- [ ] Add `word-of-the-day` optional segment (e.g. Merriam-Webster RSS, ~80–120 words)
+- [ ] Add `fake-sponsor` optional segment (short NPR-underwriting style fake sponsor — e.g. everyday feelings like walking into a room and forgetting why — zero external APIs)
 
 ## Agent Skills (`.agents/skills/`)
 - [x] Build `setup` skill (interview user → generate `my/show.yaml`, watchlist, sayings, personalized cover, and adapters)
