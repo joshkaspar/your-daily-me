@@ -7,6 +7,7 @@ fallback to a local voice adapter (e.g. phonon-31m) on HTTP 429 / 5xx / 404.
 from __future__ import annotations
 
 import base64
+import io
 import json
 import os
 import re
@@ -40,11 +41,10 @@ def split_chunks(text: str, max_chars: int = 2400) -> list[str]:
     return chunks or [text.strip()]
 
 
-def synth_chunk(text: str, model: str, voice: str, api_key: str, style: str) -> bytes:
+def synth_chunk(text: str, model: str, voice: str, api_key: str) -> tuple[bytes, int]:
     url = f"{API_BASE}/{model}:generateContent?key={api_key}"
-    prompt_text = f"{style}\n\n{text}" if style else text
     body = {
-        "contents": [{"parts": [{"text": prompt_text}]}],
+        "contents": [{"parts": [{"text": text}]}],
         "generationConfig": {
             "responseModalities": ["AUDIO"],
             "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}},
@@ -63,7 +63,13 @@ def synth_chunk(text: str, model: str, voice: str, api_key: str, style: str) -> 
     for part in parts:
         inline = part.get("inlineData")
         if inline and inline.get("data"):
-            return base64.b64decode(inline["data"])
+            raw = base64.b64decode(inline["data"])
+            # Gemini 3.8+ returns a full WAV container with trailing C2PA metadata;
+            # unwrap via wave so metadata chunks are never played as audio static.
+            if raw.startswith(b"RIFF"):
+                with wave.open(io.BytesIO(raw), "rb") as wf:
+                    return wf.readframes(wf.getnframes()), wf.getframerate()
+            return raw, SAMPLE_RATE
     raise RuntimeError("Gemini TTS response contained no audio inlineData")
 
 
@@ -87,7 +93,6 @@ def main() -> int:
     text = payload["text"]
     model = cfg.get("model", "gemini-3.8-flash-tts")
     voice = payload["voice"] or cfg.get("voice", "Kore")
-    style = cfg.get("style", "Read aloud as a warm, clear morning radio host:")
     out_wav = Path(payload["out_wav"])
 
     api_key = os.environ.get("GEMINI_API_KEY") or os.environ.get("TTS_API_KEY")
@@ -95,7 +100,7 @@ def main() -> int:
         raise SystemExit("GEMINI_API_KEY (or TTS_API_KEY) environment variable is required")
 
     try:
-        pcm_parts = [synth_chunk(chunk, model, voice, api_key, style) for chunk in split_chunks(text)]
+        chunks = [synth_chunk(chunk, model, voice, api_key) for chunk in split_chunks(text)]
     except (urllib.error.HTTPError, urllib.error.URLError) as e:
         fallback = cfg.get("fallback_adapter")
         if fallback:
@@ -103,11 +108,13 @@ def main() -> int:
             return run_fallback(payload, str(fallback), str(cfg.get("fallback_voice", "Juniper")))
         raise
 
+    sr = chunks[0][1] if chunks else SAMPLE_RATE
+    pcm_parts = [pcm for pcm, _ in chunks]
     out_wav.parent.mkdir(parents=True, exist_ok=True)
     with wave.open(str(out_wav), "wb") as wf:
         wf.setnchannels(1)
         wf.setsampwidth(2)
-        wf.setframerate(SAMPLE_RATE)
+        wf.setframerate(sr)
         wf.writeframes(b"".join(pcm_parts))
     return 0
 
