@@ -5,4 +5,5 @@ voice:
   voice: onyx              # alloy | ash | ballad | coral | echo | fable | onyx | nova | sage | shimmer
   speed: 1.0
   music: intro_outro       # intro_outro | none
-  # base_url: http://localhost:8880/v1  # optional: Kokoro-FastAPI or other OpenAI-compatible server
+  # instructions: "A clear, warm, natural public-radio news host."  # optional: supported by gpt-4o-mini-tts & local servers like breeze-tts-2
+  # base_url: http://localhost:8880/v1  # optional: Kokoro-FastAPI, llama-swap, or other OpenAI-compatible server

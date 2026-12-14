@@ -36,19 +36,28 @@ def split_chunks(text: str, max_chars: int) -> list[str]:
     return chunks
 
 
-def fetch_wav(url: str, api_key: str, model: str, voice: str, text: str, speed: float) -> bytes:
+def fetch_wav(
+    url: str,
+    api_key: str,
+    model: str,
+    voice: str,
+    text: str,
+    speed: float,
+    instructions: str = "",
+) -> bytes:
     headers = {"Content-Type": "application/json"}
     if api_key:
         headers["Authorization"] = f"Bearer {api_key}"
-    body = json.dumps(
-        {
-            "model": model,
-            "voice": voice,
-            "input": text,
-            "response_format": "wav",
-            "speed": speed,
-        }
-    ).encode("utf-8")
+    payload_obj: dict[str, Any] = {
+        "model": model,
+        "voice": voice,
+        "input": text,
+        "response_format": "wav",
+        "speed": speed,
+    }
+    if instructions:
+        payload_obj["instructions"] = instructions
+    body = json.dumps(payload_obj).encode("utf-8")
     req = urllib.request.Request(url, data=body, headers=headers)
     try:
         with urllib.request.urlopen(req, timeout=300) as r:
@@ -70,11 +79,12 @@ def main() -> int:
     url = base_url if base_url.endswith("/audio/speech") else f"{base_url}/audio/speech"
     model = cfg.get("model", "gpt-4o-mini-tts")
     speed = float(cfg.get("speed", 1.0))
+    instructions = str(cfg.get("instructions") or "")
     max_chars = int(cfg.get("max_chars", 3800))
 
     chunks = split_chunks(text, max_chars)
     if len(chunks) == 1:
-        out_wav.write_bytes(fetch_wav(url, api_key, model, voice, chunks[0], speed))
+        out_wav.write_bytes(fetch_wav(url, api_key, model, voice, chunks[0], speed, instructions))
         return 0
 
     with tempfile.TemporaryDirectory() as td:
@@ -83,7 +93,7 @@ def main() -> int:
         entries = []
         for idx, chunk in enumerate(chunks):
             p = tmp_dir / f"c{idx:03d}.wav"
-            p.write_bytes(fetch_wav(url, api_key, model, voice, chunk, speed))
+            p.write_bytes(fetch_wav(url, api_key, model, voice, chunk, speed, instructions))
             entries.append(f"file '{p}'")
         list_file.write_text("\n".join(entries) + "\n", encoding="utf-8")
         subprocess.run(
