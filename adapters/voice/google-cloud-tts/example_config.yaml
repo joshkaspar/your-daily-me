@@ -1,7 +1,7 @@
 # Example config for `adapters.voice` in my/show.yaml (requires GOOGLE_TTS_API_KEY)
 voice:
   name: google-cloud-tts
-  voice: en-US-Chirp3-HD-Aoede  # Also try: en-US-Chirp3-HD-Charon, en-US-Chirp3-HD-Kore, en-US-Neural2-F
+  voice: en-US-Chirp3-HD-Kore   # Also try: en-US-Chirp3-HD-Charon, en-US-Chirp3-HD-Aoede, en-US-Neural2-F
   language_code: en-US
   speaking_rate: 1.0
   music: intro_outro            # intro_outro | none
