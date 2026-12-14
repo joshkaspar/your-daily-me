@@ -1,7 +1,9 @@
-"""Cloud TTS voice adapter using Google AI Studio Gemini TTS (stdlib only).
+"""Cloud TTS voice adapter using Google AI Studio Gemini TTS Interactions API (stdlib only).
 
-Reuses GEMINI_API_KEY from the default writer setup. Supports optional automatic
-fallback to a local voice adapter (e.g. phonon-31m) on HTTP 429 / 5xx / 404.
+Reuses GEMINI_API_KEY from the default writer setup and passes structured
+`speech_metadata.style` annotations so tone is controlled in code without ever
+reading instructions aloud. Supports optional automatic fallback to a local
+voice adapter (e.g. phonon-31m) on HTTP 429 / 5xx / 404.
 """
 
 from __future__ import annotations
@@ -19,7 +21,8 @@ import wave
 from pathlib import Path
 from typing import Any
 
-API_BASE = "https://generativelanguage.googleapis.com/v1beta/models"
+API_URL = "https://generativelanguage.googleapis.com/v1beta/interactions"
+DEFAULT_STYLE = "calm, understated, natural public-radio news host"
 SAMPLE_RATE = 24000
 
 
@@ -41,14 +44,28 @@ def split_chunks(text: str, max_chars: int = 2400) -> list[str]:
     return chunks or [text.strip()]
 
 
-def synth_chunk(text: str, model: str, voice: str, api_key: str) -> tuple[bytes, int]:
-    url = f"{API_BASE}/{model}:generateContent?key={api_key}"
+def _extract_audio_b64(data: dict[str, Any]) -> str:
+    for step in data.get("steps") or []:
+        for part in step.get("content") or []:
+            if isinstance(part, dict) and part.get("data"):
+                return str(part["data"])
+    out_audio = data.get("output_audio")
+    if isinstance(out_audio, dict) and out_audio.get("data"):
+        return str(out_audio["data"])
+    raise RuntimeError("Gemini TTS Interactions response contained no audio data")
+
+
+def synth_chunk(text: str, model: str, voice: str, style: str, api_key: str) -> tuple[bytes, int]:
+    url = f"{API_URL}?key={api_key}"
+    part: dict[str, Any] = {"type": "text", "text": text}
+    if style:
+        part["annotations"] = [{"type": "speech_metadata", "style": style}]
+
     body = {
-        "contents": [{"parts": [{"text": text}]}],
-        "generationConfig": {
-            "responseModalities": ["AUDIO"],
-            "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}},
-        },
+        "model": model,
+        "input": [{"type": "user_input", "content": [part]}],
+        "response_format": {"type": "audio"},
+        "generation_config": {"speech_config": [{"voice": voice}]},
     }
     req = urllib.request.Request(
         url,
@@ -59,18 +76,13 @@ def synth_chunk(text: str, model: str, voice: str, api_key: str) -> tuple[bytes,
     with urllib.request.urlopen(req, timeout=180) as resp:
         data = json.loads(resp.read().decode("utf-8"))
 
-    parts = data["candidates"][0]["content"]["parts"]
-    for part in parts:
-        inline = part.get("inlineData")
-        if inline and inline.get("data"):
-            raw = base64.b64decode(inline["data"])
-            # Gemini 3.8+ returns a full WAV container with trailing C2PA metadata;
-            # unwrap via wave so metadata chunks are never played as audio static.
-            if raw.startswith(b"RIFF"):
-                with wave.open(io.BytesIO(raw), "rb") as wf:
-                    return wf.readframes(wf.getnframes()), wf.getframerate()
-            return raw, SAMPLE_RATE
-    raise RuntimeError("Gemini TTS response contained no audio inlineData")
+    raw = base64.b64decode(_extract_audio_b64(data))
+    # Gemini 3.8+ returns a full WAV container with trailing C2PA metadata;
+    # unwrap via wave so metadata chunks are never played as audio static.
+    if raw.startswith(b"RIFF"):
+        with wave.open(io.BytesIO(raw), "rb") as wf:
+            return wf.readframes(wf.getnframes()), wf.getframerate()
+    return raw, SAMPLE_RATE
 
 
 def run_fallback(payload: dict[str, Any], adapter_name: str, fallback_voice: str) -> int:
@@ -92,7 +104,8 @@ def main() -> int:
     cfg = payload["config"]
     text = payload["text"]
     model = cfg.get("model", "gemini-3.8-flash-tts")
-    voice = payload["voice"] or cfg.get("voice", "Kore")
+    voice = payload["voice"] or cfg.get("voice", "Charon")
+    style = cfg.get("style", DEFAULT_STYLE)
     out_wav = Path(payload["out_wav"])
 
     api_key = os.environ.get("GEMINI_API_KEY") or os.environ.get("TTS_API_KEY")
@@ -100,7 +113,7 @@ def main() -> int:
         raise SystemExit("GEMINI_API_KEY (or TTS_API_KEY) environment variable is required")
 
     try:
-        chunks = [synth_chunk(chunk, model, voice, api_key) for chunk in split_chunks(text)]
+        chunks = [synth_chunk(chunk, model, voice, style, api_key) for chunk in split_chunks(text)]
     except (urllib.error.HTTPError, urllib.error.URLError) as e:
         fallback = cfg.get("fallback_adapter")
         if fallback:

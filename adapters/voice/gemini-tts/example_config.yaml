@@ -2,7 +2,8 @@
 voice:
   name: gemini-tts
   model: gemini-3.8-flash-tts
-  voice: Kore                  # Popular voices: Kore, Puck, Charon, Fenrir, Aoede, Zephyr
+  voice: Charon                # Popular voices: Charon, Kore, Puck, Fenrir, Aoede, Zephyr
+  style: "calm, understated, natural public-radio news host"
   fallback_adapter: phonon-31m # Optional local fallback on HTTP 429 / quota / model errors
   fallback_voice: Juniper
   music: intro_outro           # intro_outro | none
