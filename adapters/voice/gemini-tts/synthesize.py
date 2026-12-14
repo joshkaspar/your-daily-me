@@ -22,7 +22,7 @@ from pathlib import Path
 from typing import Any
 
 API_URL = "https://generativelanguage.googleapis.com/v1beta/interactions"
-DEFAULT_STYLE = "calm, understated, natural public-radio news host"
+DEFAULT_STYLE = "clear, warm, natural public-radio news host"
 SAMPLE_RATE = 24000
 
 
@@ -104,7 +104,7 @@ def main() -> int:
     cfg = payload["config"]
     text = payload["text"]
     model = cfg.get("model", "gemini-3.8-flash-tts")
-    voice = payload["voice"] or cfg.get("voice", "Charon")
+    voice = payload["voice"] or cfg.get("voice", "Kore")
     style = cfg.get("style", DEFAULT_STYLE)
     out_wav = Path(payload["out_wav"])
 
