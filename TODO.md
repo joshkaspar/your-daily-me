@@ -6,7 +6,8 @@
 - [x] Build `adapters/voice/phonon-31m/` and make it the new zero-key default + add broadcast warmth EQ & `-16 LUFS` mastering to `core/render.py`
 - [x] Curate a set of Phonon 31M voice samples for users to audition and pick from during onboarding (`Juniper`, `Miles`, `Bryony`, `Edwin`)
 - [x] Add cloud voice adapters (`deepgram-aura`, `gemini-tts` with local fallback, `google-cloud-tts`)
-- [ ] Record short voice samples for `deepgram-aura`, `gemini-tts`, and `google-cloud-tts` (or a single multi-voice showcase demo featuring `phonon-31m`, cloud voices, and `wopr` VibeVoice back-to-back)
+- [x] Record short voice samples for `deepgram-aura`, `gemini-tts`, and `google-cloud-tts` (all 4 tiers now have apples-to-apples samples on the same script!)
+- [ ] Optional: stitch a single multi-voice showcase demo featuring `phonon-31m`, cloud voices, and `wopr` VibeVoice back-to-back
 
 ## Reference Setups (Adapters)
 - [ ] Add **`wopr`** setup (local Qwen + VibeVoice-7B + Whisper drift check + XML/RSS feed publishing)

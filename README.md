@@ -32,7 +32,11 @@ Fork the repo, point your coding agent at it, and build a daily 8–10 minute po
 
 ## Choosing a Voice & Cost Tier
 
-Listen to curated samples of the default free voice (`phonon-31m`: `Juniper`, `Miles`, `Bryony`, `Edwin`) in [adapters/voice/phonon-31m/README.md](adapters/voice/phonon-31m/README.md).
+Compare apples-to-apples samples on the exact same script across every tier:
+- **Free local CPU:** [phonon-31m samples](adapters/voice/phonon-31m/README.md) (`Juniper`, `Miles`, `Bryony`, `Edwin`)
+- **Card-free cloud (same Gemini key):** [gemini-tts samples](adapters/voice/gemini-tts/README.md) (`Kore`, `Charon` with `speech_metadata.style`)
+- **Card-free cloud ($200 credit):** [deepgram-aura samples](adapters/voice/deepgram-aura/README.md) (`Thalia`, `Apollo`)
+- **Permanent 1M/mo cloud (GCP billing):** [google-cloud-tts samples](adapters/voice/google-cloud-tts/README.md) (`Chirp 3: HD Kore`, `Charon`)
 
 | Tier | Writer + Voice | Cost & Setup |
 |---|---|---|

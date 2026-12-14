@@ -7,7 +7,11 @@ Check whether the user has an always-on machine capable of running **local model
   - **Local LLM writer:** `adapters/writer/cloud-api` works directly with any local OpenAI-compatible server (e.g. Ollama `http://localhost:11434/v1`, `mlx_lm.server`, or `llama-server`) with no API key required.
   - **Local voice:** Offer `phonon-31m` (runs natively on Apple Silicon, x86 Linux, ARM64 Pi, and Windows) plus any GPU/local voice adapters discovered under `adapters/voice/`.
 - **Zero-hardware (GitHub Actions):** Default local voice is `phonon-31m` (`Juniper`, Apache 2.0, no API key). Curated news-ready voice samples live in `adapters/voice/phonon-31m/samples/` (`juniper.mp3` US F, `miles.mp3` US M, `bryony.mp3` UK F, `edwin.mp3` UK M; table in `adapters/voice/phonon-31m/README.md`). Cloud alternatives (`openai-tts`, etc.) require an API key.
-- **Auditioning:** Play the sample MP3s locally if your environment supports audio playback, or direct the user to `adapters/voice/phonon-31m/README.md` on GitHub so they can listen before choosing.
+- **Auditioning:** Play the sample MP3s locally if your environment supports audio playback, or direct the user to the sample tables on GitHub so they can compare every tier before choosing:
+  - Local CPU: `adapters/voice/phonon-31m/README.md` (`Juniper`, `Miles`, `Bryony`, `Edwin`)
+  - Card-free cloud (same Gemini key): `adapters/voice/gemini-tts/README.md` (`Kore`, `Charon`)
+  - Card-free cloud ($200 credit): `adapters/voice/deepgram-aura/README.md` (`Thalia`, `Apollo`)
+  - Permanent 1M/mo cloud (GCP billing): `adapters/voice/google-cloud-tts/README.md` (`Chirp 3: HD Kore`, `Charon`)
 
 ## Step B: Target Length, Free-Tier Budget & Segment Prompts
 

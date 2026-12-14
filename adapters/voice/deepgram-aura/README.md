@@ -1,0 +1,19 @@
+# Deepgram Aura Voice Adapter (`deepgram-aura`)
+
+> *Draft — pending maintainer review before public launch.*
+
+Cloud TTS via Deepgram Aura-2 / Aura-1 REST API (stdlib-only, zero extra SDKs). Deepgram's $200 non-expiring starter credit requires no credit card and covers roughly 15–31 months of daily Aura-2 episodes before stopping cleanly at $0.
+
+## Voice Samples (Aura-2)
+
+Rendered with the default `broadcast` mastering chain (`core/render.py`):
+
+| Voice | Accent / Style | Sample |
+|---|---|---|
+| **aura-2-thalia-en** *(default)* | US Female | [samples/thalia.mp3](samples/thalia.mp3) |
+| **aura-2-apollo-en** | US Male | [samples/apollo.mp3](samples/apollo.mp3) |
+
+## Setup
+
+1. Sign up at [console.deepgram.com](https://console.deepgram.com/signup) (no credit card required for the $200 starter credit).
+2. Create an API key under **Settings → API Keys** and add it as `DEEPGRAM_API_KEY` in `.env` or GitHub Actions secrets.
