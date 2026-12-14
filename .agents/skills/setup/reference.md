@@ -10,7 +10,7 @@ Check whether the user has an always-on machine capable of running **local model
 - **Auditioning:** Play the sample MP3s locally if your environment supports audio playback, or direct the user to the sample tables on GitHub so they can compare every tier before choosing:
   - Local CPU: `adapters/voice/phonon-31m/README.md` (`Juniper`, `Miles`, `Bryony`, `Edwin`)
   - Card-free cloud (same Gemini key): `adapters/voice/gemini-tts/README.md` (`Kore`, `Charon`)
-  - Card-free cloud ($200 credit): `adapters/voice/deepgram-aura/README.md` (`Thalia`, `Apollo`)
+  - Card-free cloud ($200 credit): `adapters/voice/deepgram-aura/README.md` (`Thalia`, `Neptune`)
   - Permanent 1M/mo cloud (GCP billing): `adapters/voice/google-cloud-tts/README.md` (`Chirp 3: HD Kore`, `Charon`)
 
 ## Step B: Target Length, Free-Tier Budget & Segment Prompts

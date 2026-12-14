@@ -11,7 +11,7 @@ Rendered with the default `broadcast` mastering chain (`core/render.py`):
 | Voice | Accent / Style | Sample |
 |---|---|---|
 | **aura-2-thalia-en** *(default)* | US Female | [samples/thalia.mp3](samples/thalia.mp3) |
-| **aura-2-apollo-en** | US Male | [samples/apollo.mp3](samples/apollo.mp3) |
+| **aura-2-neptune-en** | US Male | [samples/neptune.mp3](samples/neptune.mp3) |
 
 ## Setup
 
