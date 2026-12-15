@@ -31,6 +31,7 @@ segments:
       max_items_per_feed: 5
       feeds:
         Technology:
+          - https://news.kagi.com/tech.xml
           - https://feeds.arstechnica.com/arstechnica/index
           - https://feeds.bbci.co.uk/news/technology/rss.xml
           - https://hnrss.org/frontpage
@@ -38,9 +39,11 @@ segments:
           - https://simonwillison.net/atom/everything/
           - https://www.technologyreview.com/feed/
         Economics:
+          - https://news.kagi.com/business.xml
           - https://feeds.npr.org/1006/rss.xml
           - https://feeds.bbci.co.uk/news/business/rss.xml
         Science:
+          - https://news.kagi.com/science.xml
           - https://www.quantamagazine.org/feed/
           - https://feeds.npr.org/1007/rss.xml
 
@@ -61,6 +64,7 @@ segments:
       file: my/watchlist.md
       lookback_hours: 48
       feeds:
+        - https://news.kagi.com/gaming.xml
         - https://www.rockpapershotgun.com/feed
         - https://www.pcgamer.com/rss/
         - https://reactormag.com/feed/

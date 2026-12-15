@@ -1,5 +1,8 @@
 # Your Daily Me — Roadmap & TODO
 
+## Top Priority (Next Feature)
+- [ ] Build `segments/kagi-news/` (or JSON support in `segments/news/`) reading Kagi News structured JSON (`https://news.kagi.com/<category>.json`) for multi-source `short_summary`, `talking_points`, `quote`, and balanced `perspectives` (see `kagisearch/kite-public`)
+
 ## Voice & Audio Quality
 - [x] Research free CPU-only & free-tier cloud TTS options for GitHub Actions (skip `edge-tts` due to GHA IP 403s; top local: Gradium Phonon 31M `ptts` + tuned `kokoro-onnx`; top card-free cloud: Deepgram Aura-2 & Gemini TTS)
 - [x] Benchmark Gradium Phonon 31M (`ptts`) vs. tuned `kokoro-onnx` (Phonon 31M `Juniper` won on both quality and speed at ~4.6× RT on 2 threads)
