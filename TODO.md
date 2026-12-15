@@ -24,6 +24,7 @@
 - [x] Add more generic / starter sources of quotes for `segments/sayings/`
 - [ ] Add `word-of-the-day` optional segment (e.g. Merriam-Webster RSS, ~80–120 words)
 - [ ] Add `fake-sponsor` optional segment (short NPR-underwriting style fake sponsor — e.g. everyday feelings like walking into a room and forgetting why — zero external APIs)
+- [ ] Optional `show.allow_digits: true` toggle in `core/check.py` + `core/run.py` for cloud TTS models with built-in text normalization (like Google Chirp 3: HD)
 
 ## Agent Skills (`.agents/skills/`)
 - [x] Build `setup` skill (interview user → generate `my/show.yaml`, watchlist, sayings, personalized cover, and adapters)
