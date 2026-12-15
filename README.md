@@ -32,7 +32,7 @@ Fork the repo, point your coding agent at it, and build a daily 8–10 minute po
 
 ## Choosing a Voice & Cost Tier
 
-Compare apples-to-apples samples on the exact same script across every tier:
+**[Listen to all voice samples side-by-side →](https://joshkaspar.github.io/ydm-public/)** (same 27-second script, same `-16 LUFS` broadcast mastering across every tier):
 - **Free local CPU:** [phonon-31m samples](adapters/voice/phonon-31m/README.md) (`Juniper`, `Miles`, `Bryony`, `Edwin`)
 - **Card-free cloud (same Gemini key):** [gemini-tts samples](adapters/voice/gemini-tts/README.md) (`Kore`, `Charon` with `speech_metadata.style`)
 - **Card-free cloud ($200 credit):** [deepgram-aura samples](adapters/voice/deepgram-aura/README.md) (`Thalia`, `Neptune`)

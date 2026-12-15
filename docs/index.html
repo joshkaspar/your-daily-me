@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your Daily Me — Voice Samples</title>
+  <style>
+    :root {
+      --page: #1B1D3A;
+      --card: #23264A;
+      --tile: #2C3058;
+      --edge: #5A5F8C;
+      --text: #F3EAD9;
+      --muted: #B8B3CC;
+      --sun: #FFE6A8;
+      --rose: #F28B82;
+      --sky: #8EC5E8;
+      --lav: #B9A3E3;
+      --apricot: #F6A65B;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--page);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.5;
+    }
+    main {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+    }
+    header {
+      margin-bottom: 2rem;
+    }
+    header img {
+      width: 100%;
+      border-radius: 14px;
+      display: block;
+      margin-bottom: 1.25rem;
+      border: 1px solid rgba(90, 95, 140, 0.35);
+    }
+    h1 {
+      margin: 0 0 0.35rem;
+      font-size: 1.75rem;
+      color: var(--sun);
+    }
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+    .subtitle a {
+      color: var(--sky);
+      text-decoration: none;
+    }
+    .subtitle a:hover { text-decoration: underline; }
+    .script-box {
+      margin: 1.5rem 0 2rem;
+      padding: 0.9rem 1.1rem;
+      background: var(--card);
+      border-left: 3px solid var(--sun);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .script-box strong { color: var(--text); }
+    .tier {
+      background: var(--card);
+      border: 1px solid rgba(90, 95, 140, 0.4);
+      border-radius: 12px;
+      padding: 1.25rem 1.35rem;
+      margin-bottom: 1.25rem;
+    }
+    .tier-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.35rem;
+    }
+    .tier h2 {
+      margin: 0;
+      font-size: 1.15rem;
+      color: var(--text);
+    }
+    .badge {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      background: var(--tile);
+      border: 1px solid var(--edge);
+      color: var(--sun);
+    }
+    .tier-desc {
+      margin: 0 0 1rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .voices {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 0.75rem;
+    }
+    .voice-card {
+      background: var(--tile);
+      border-radius: 9px;
+      padding: 0.75rem 0.9rem;
+      border: 1px solid rgba(90, 95, 140, 0.35);
+    }
+    .voice-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 0.45rem;
+      gap: 0.5rem;
+    }
+    .voice-name {
+      font-weight: 600;
+      color: var(--text);
+    }
+    .voice-note {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    audio {
+      width: 100%;
+      height: 36px;
+      display: block;
+    }
+    footer {
+      margin-top: 2.5rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-align: center;
+    }
+    footer a { color: var(--sky); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <img data-asset="icons/banner/banner-wide.png" alt="Your Daily Me">
+      <h1>Voice Samples</h1>
+      <p class="subtitle">
+        Same 27-second script, same <code>-16 LUFS</code> broadcast mastering, four cost tiers.
+        Click any sample to compare &mdash; playing a new voice automatically pauses the previous one.
+        <a href="https://github.com/joshkaspar/ydm-public">Back to GitHub &rarr;</a>
+      </p>
+    </header>
+
+    <div class="script-box">
+      <strong>Test script:</strong>
+      &ldquo;Good morning. It&rsquo;s Tuesday, December eighth. This is Your Daily Me, made this morning, just for you.
+      In technology news, researchers say compact speech models can now run faster than real time on a plain laptop while keeping natural conversational pacing.
+      And the weather. Expect a bright and cool afternoon with a high near fifty-two and clear skies tonight.
+      That&rsquo;s Your Daily Me. Until next time.&rdquo;
+    </div>
+
+    <section class="tier">
+      <div class="tier-head">
+        <h2>1. Phonon 31M (<code>phonon-31m</code>)</h2>
+        <span class="badge">Free Local CPU &bull; No API Key</span>
+      </div>
+      <p class="tier-desc">
+        Default zero-key voice. Apache 2.0, ~65 MB cached weights, runs CPU-only on GitHub Actions (~1.5&ndash;3 min), Mac, Linux, or Raspberry Pi.
+      </p>
+      <div class="voices">
+        <div class="voice-card">
+          <div class="voice-meta"><span class="voice-name">Juniper (default)</span><span class="voice-note">US Female &bull; warm, personable</span></div>
+          <audio controls preload="none" data-asset="adapters/voice/phonon-31m/samples/juniper.mp3"></audio>
+        </div>
+        <div class="voice-card">
+          <div class="voice-meta"><span class="voice-name">Miles</span><span class="voice-note">US Male &bull; resonant, decisive</span></div>
+          <audio controls preload="none" data-asset="adapters/voice/phonon-31m/samples/miles.mp3"></audio>
+        </div>
+        <div class="voice-card">
+          <div class="voice-meta"><span class="voice-name">Bryony</span><span class="voice-note">UK Female &bull; rich, relaxed</span></div>
+          <audio controls preload="none" data-asset="adapters/voice/phonon-31m/samples/bryony.mp3"></audio>
+        </div>
+        <div class="voice-card">
+          <div class="voice-meta"><span class="voice-name">Edwin</span><span class="voice-note">UK Male &bull; firm, crisp</span></div>
+          <audio controls preload="none" data-asset="adapters/voice/phonon-31m/samples/edwin.mp3"></audio>
+        </div>
+      </div>
+    </section>
+
+    <section class="tier">
+      <div class="tier-head">
+        <h2>2. Gemini TTS (<code>gemini-tts</code>)</h2>
+        <span class="badge">No Credit Card &bull; Same Gemini Key</span>
+      </div>
+      <p class="tier-desc">
+        <code>gemini-3.8-flash-tts</code> via Google AI Studio with structured <code>speech_metadata.style</code> tone control.
+        Pair with <code>fallback_adapter: phonon-31m</code> for free-tier RPM limits.
+      </p>
+      <div class="voices">
+        <div class="voice-card">
+          <div class="voice-meta"><span class="voice-name">Kore (default)</span><span class="voice-note">Female &bull; clear, warm host</span></div>
+          <audio controls preload="none" data-asset="adapters/voice/gemini-tts/samples/kore.mp3"></audio>
+        </div>
+        <div class="voice-card">
+          <div class="voice-meta"><span class="voice-name">Charon</span><span class="voice-note">Male &bull; grounded news host</span></div>
+          <audio controls preload="none" data-asset="adapters/voice/gemini-tts/samples/charon.mp3"></audio>
+        </div>
+      </div>
+    </section>
+
+    <section class="tier">
+      <div class="tier-head">
+        <h2>3. Deepgram Aura-2 (<code>deepgram-aura</code>)</h2>
+        <span class="badge">No Credit Card &bull; $200 Starter Credit</span>
+      </div>
+      <p class="tier-desc">
+        Non-expiring $200 starter credit covers ~15&ndash;31 months of daily episodes and stops cleanly at $0.
+      </p>
+      <div class="voices">
+        <div class="voice-card">
+          <div class="voice-meta"><span class="voice-name">Thalia (default)</span><span class="voice-note">US Female &bull; aura-2-thalia-en</span></div>
+          <audio controls preload="none" data-asset="adapters/voice/deepgram-aura/samples/thalia.mp3"></audio>
+        </div>
+        <div class="voice-card">
+          <div class="voice-meta"><span class="voice-name">Neptune</span><span class="voice-note">US Male &bull; aura-2-neptune-en</span></div>
+          <audio controls preload="none" data-asset="adapters/voice/deepgram-aura/samples/neptune.mp3"></audio>
+        </div>
+      </div>
+    </section>
+
+    <section class="tier">
+      <div class="tier-head">
+        <h2>4. Google Cloud TTS (<code>google-cloud-tts</code>)</h2>
+        <span class="badge">1M Free Chars/Mo &bull; GCP Billing</span>
+      </div>
+      <p class="tier-desc">
+        Permanent 1,000,000 free Chirp 3: HD chars/month (~2&times; a daily 14-min show). Fixed delivery (no style prompt); pair with a GCP API quota cap.
+      </p>
+      <div class="voices">
+        <div class="voice-card">
+          <div class="voice-meta"><span class="voice-name">Chirp 3: HD Kore (default)</span><span class="voice-note">US Female</span></div>
+          <audio controls preload="none" data-asset="adapters/voice/google-cloud-tts/samples/kore.mp3"></audio>
+        </div>
+        <div class="voice-card">
+          <div class="voice-meta"><span class="voice-name">Chirp 3: HD Charon</span><span class="voice-note">US Male &bull; theatrical delivery</span></div>
+          <audio controls preload="none" data-asset="adapters/voice/google-cloud-tts/samples/charon.mp3"></audio>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <a href="https://github.com/joshkaspar/ydm-public">Your Daily Me</a> &bull; Licensed under AGPL-3.0
+    </footer>
+  </main>
+
+  <script>
+    const isLocal = location.protocol === "file:" || location.hostname === "localhost" || location.hostname === "127.0.0.1";
+    const base = isLocal ? "../" : "https://raw.githubusercontent.com/joshkaspar/ydm-public/main/";
+    document.querySelectorAll("[data-asset]").forEach((el) => {
+      el.src = base + el.dataset.asset;
+    });
+    const players = Array.from(document.querySelectorAll("audio"));
+    players.forEach((p) => {
+      p.addEventListener("play", () => {
+        players.forEach((other) => { if (other !== p) other.pause(); });
+      });
+    });
+  </script>
+</body>
+</html>

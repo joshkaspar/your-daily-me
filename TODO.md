@@ -41,4 +41,5 @@
 - [x] Integrate icon generating script into the onboarding process (`setup` skill)
 - [ ] Human review & edit pass on `README.md` (including a "No terminal / Web Agent Quick Start" for Claude Code Web & Codex Web) and all human-facing docs before going public
 - [ ] Upload `icons/banner/banner.png` as GitHub Social Preview (Settings → General → Social preview) when making the repo public
+- [ ] Enable GitHub Pages (`main` / `/docs`) on the upstream repo when going public so the Voice Samples page (`docs/index.html`) is live at `https://joshkaspar.github.io/ydm-public/`
 - [x] Remove test `my/` config, `.github/workflows/daily.yml`, `origin/gh-pages`, and icon scratch files before going public
