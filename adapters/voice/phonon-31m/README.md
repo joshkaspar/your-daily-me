@@ -10,7 +10,7 @@ All samples are 24 kHz mono rendered with the default `broadcast` mastering chai
 |---|---|---|
 | **Juniper** *(default)* | US Female — warm, resonant, personable | [samples/juniper.mp3](samples/juniper.mp3) |
 | **Miles** | US Male — resonant, decisive, dynamic | [samples/miles.mp3](samples/miles.mp3) |
-| **Bryony** | UK Female — rich mid-range, close-mic, relaxed | [samples/bryony.mp3](samples/bryony.mp3) |
+| **Bryony** | UK Female — rich mid-range, close-mic, relaxed | [samples/bryony.mp3](samples/bryony.mp4) |
 | **Edwin** | UK Male — firm, tidy news articulation | [samples/edwin.mp3](samples/edwin.mp3) |
 
 Phonon 31M includes 37 English voices in total (`python3 -c "import ptts; print([v['name'] for v in ptts.catalog_voices() if v['language']=='en'])"`).
