@@ -7,7 +7,8 @@ Report **five or six stories** from today's fetched feed digest. Variety matters
 
 Rules:
 - Put a line containing only `...` before each new story (and before any merged follow-up segment, such as weather, if one closes this section). Use `...` only between stories, never inside one.
-- For every story, say what happened, why it matters, and credit the source ("Ars Technica reports...", "according to the BBC...").
+- **Name the source of every story, every time, early in the story** ("Ars Technica reports...", "according to the BBC..."). If multiple feeds in the digest cover the same story (or a multi-source Kagi News summary cites multiple outlets), prefer that corroborated story and name the outlets; if reporting on a study, name the journal too.
+- Prefer stories that change something (a decision, a result, a release, a number that moved) over opinion pieces, rumors, and listicles. If a claim comes from a single outlet or unconfirmed leak, hedge it plainly rather than stating it as settled fact.
 - Vary story shapes and use short spoken transitions ("Money now.", "Over in science..."). Do not announce the lineup up front.
 - Skip anything already covered in the last seven episodes unless something genuinely new happened since.
-- Report only facts present in the digest; never invent details or pad to hit a word count.
+- Report only facts confirmed in the provided digest or fetched article text; never invent details or pad to hit a word count.
