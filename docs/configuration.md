@@ -1,8 +1,8 @@
 # Configuring your show
 
-Your show is configured in `my/show.yaml` (copied from `my.example/show.yaml` during setup). Relative `--config` paths resolve from the repository root, not the current working directory.
+Configure your show in `my/show.yaml` (copied from `my.example/show.yaml` during setup). Relative `--config` paths resolve from the repository root, not the current working directory.
 
-The folder that holds `show.yaml` is your show folder. On each run, `core/run.py` creates `episodes/` and `state/` inside it, and `core/render.py` looks there for an optional `theme.mp3`. Relative file paths inside segment configs (such as `my/watchlist.md` or `my/sayings.md`) resolve inside your show folder if the file already exists there, and otherwise from the repository root.
+The folder that holds `show.yaml` is your show folder. On each run, `core/run.py` creates `episodes/` and `state/` inside it, and `core/render.py` looks there for an optional `theme.mp3`. The `watchlist` and `sayings` segments look for their file (such as `my/watchlist.md` or `my/sayings.md`) relative to the repository root first. If it isn't there, they look for a file with the same name inside your show folder.
 
 > `core/validate.py` checks segment and adapter folders, not `my/show.yaml`. To check your show config without calling the writer or spending credits, run:
 > ```bash
@@ -21,21 +21,23 @@ Every `show.yaml` has three required top-level keys: `show`, `adapters`, and `se
 | `words` | `[1500, 2400]` (`[1100, 2250]` in `my.example/show.yaml`) | `[min, max]` word budget for the full episode. Under 45% of `min` is fatal (no episode); outside `[min, max]` sends the script back for a rewrite pass. |
 | `open` | `""` (off) | Exact opening line the script must contain. Blank disables the check. |
 | `sign_off` | `""` (off) | Exact closing line the script must end with. Blank disables the check. |
-| `multi_speaker` | `false` | Allows `Speaker 1:` / `Speaker 2:` lines in the script when paired with a comma-separated `adapters.voice.voice` list. This is a holdover from an earlier two-host format and isn't actively used on the daily news show. |
+| `multi_speaker` | `false` | Allows `Speaker 1:` / `Speaker 2:` lines in the script when paired with a comma-separated `adapters.voice.voice` list. Holdover from an earlier two-host format, unused by the daily news show. |
 
 ### Placeholders in `open` and `sign_off`
 
 `open` and `sign_off` accept Python `{placeholder}` substitutions:
 
-- **Safe for spoken lines:** `{weekday}` (e.g. `Tuesday`), `{month}` (`December`), `{day_ordinal}` (`sixteenth`), `{show_name}`
-- **Avoid in spoken lines:** `{day}`, `{year}`, and `{iso}` expand to digits. `core/check.py` flags any digit or symbol (`$ % & # / @ * _` and the like) on spoken lines on every rewrite pass, so use `{day_ordinal}` rather than `{day}` and avoid digits or symbols in both strings. Unknown `{...}` braces raise an error at runtime.
+- **Safe for spoken lines:** `{weekday}` (e.g. `Tuesday`), `{month}` (`December`), `{day_ordinal}` (`sixteenth`), `{show_name}`.
+- **Avoid in spoken lines:** `{day}`, `{year}`, and `{iso}`, which expand to digits. `core/check.py` flags any digit or symbol (`$ % & # / @ * _` and the like) in spoken lines on every rewrite pass, so use `{day_ordinal}` instead of `{day}` and keep digits and symbols out of both strings.
+
+Unknown `{...}` braces raise an error at runtime.
 
 ### Changing episode length
 
 Keep `show.words` aligned with the sum of your segments' `words` ranges whenever you add, remove, or resize segments.
 
-- **Longer shows (e.g. 20 minutes / ~3,100 words):** nothing in `core/` or the adapters breaks. Watch two external limits: a 20-minute daily episode is roughly 20,000 characters per day (~600,000 per month), which can cross cloud TTS monthly free tiers, and larger MP3s (~14 MB each) mean you shouldn't raise `publish.keep_days` too high if you publish to GitHub Pages (1 GB soft limit).
-- **Very short shows (e.g. 2 minutes / ~300 words):** `core/check.py` scales down cleanly once `show.words` is lowered, and short shows without `news` (such as `weather` + `almanac` or `sayings`) work out of the box. The `news` segment, however, is built for a ~1,000-word block: its brief asks for five or six stories (including a ~250-word lead and a 250–300-word economic indicator), and its check expects at least three `...` pauses (four stories), so a tiny news budget will burn through every rewrite pass. For a 2-minute show, `music: none` also makes more sense than `music: intro_outro`, which adds a 7-second intro, 5-second section stings, and a 9-second outro.
+- **Longer shows (e.g. 20 minutes / ~3,100 words):** `core/` and the adapters handle them without changes, so only two external limits matter. First, a 20-minute daily episode runs roughly 20,000 characters per day (~600,000 per month), which can cross cloud TTS monthly free tiers. Second, larger MP3s (~14 MB each) add up against GitHub Pages' 1 GB soft limit, so keep `publish.keep_days` modest.
+- **Very short shows (e.g. 2 minutes / ~300 words):** `core/check.py` scales down cleanly once you lower `show.words`, and short shows without `news` (such as `weather` + `almanac` or `sayings`) work out of the box. The `news` segment, by contrast, targets a ~1,000-word block: its brief asks for five or six stories (including a ~250-word lead and a 250–300-word economic indicator), and its check expects at least three `...` pauses (four stories), so a tiny news budget burns through every rewrite pass. Prefer `music: none` for a 2-minute show; `music: intro_outro` adds a 7-second intro, 5-second section stings, and a 9-second outro.
 
 ## `adapters:` — writer, voice, and publish
 
@@ -68,9 +70,9 @@ Required unless you pass `--skip-render`.
 | `pause` | `1.1` | Seconds of silence at each `...` pause line inside a section. |
 | `section_pause` | `1.6` | Seconds of silence between `===` sections when `music` is not `"intro_outro"`. |
 | `mastering` | `"broadcast"` | `"broadcast"` applies EQ and −16 LUFS loudness normalization. Any other value disables mastering. |
-| `whisper_url` | `WHISPER_URL` env var, else `""` | OpenAI-compatible Whisper transcription URL for optional audio drift checks. Mainly useful for expressive, non-deterministic local TTS models whose takes vary on retry; deterministic/cloud engines (`google-cloud-tts`, `deepgram-aura`, `phonon-31m`, `kokoro-onnx`) generally don't need it (see [how an episode gets made](how-it-works.md#optional-checking-the-audio-against-the-script)). |
+| `whisper_url` | `WHISPER_URL` env var, else `""` | OpenAI-compatible Whisper transcription URL for optional audio drift checks. Mainly useful for expressive, non-deterministic local TTS models whose takes vary on retry; deterministic/cloud engines (`google-cloud-tts`, `deepgram-aura`, `phonon-31m`, `kokoro-onnx`) generally don't need it (see [checking the audio against the script](how-it-works.md#optional-checking-the-audio-against-the-script)). |
 | `retries` | `1` | Extra Whisper drift retries per piece (pieces under 40 words get 2 more). Separate from TTS subprocess crash retries. |
-| `max_drift` | `6` | Maximum consecutive mismatched words allowed by the Whisper check (capped at a third of the piece, minimum 2). |
+| `max_drift` | `6` | A run of this many mismatched words in a row counts as drift in the Whisper check, so 6 allows at most 5 (limit capped at a third of the piece, minimum 2). |
 
 **Adapter-specific keys** (from each voice adapter's `example_config.yaml`):
 
@@ -92,11 +94,11 @@ Optional. Omit `adapters.publish` (or pass `--skip-publish`) to render MP3s loca
 
 ### `adapters.schedule`
 
-Not read by `core/run.py`. Adding a `schedule:` block to `my/show.yaml` has no effect at runtime; GitHub Actions scheduling is controlled by the `cron:` line in `.github/workflows/daily.yml`.
+Not read by `core/run.py`. Adding a `schedule:` block to `my/show.yaml` has no effect at runtime; the `cron:` line in `.github/workflows/daily.yml` controls GitHub Actions scheduling.
 
 ## `segments:` — ordering, sizing, and per-segment options
 
-`segments` is a list run in the order written. Every entry supports these keys:
+`core/run.py` runs the `segments` list in the order written. Every entry supports these keys:
 
 | Key | Default | What it sets |
 |---|---|---|
@@ -118,7 +120,7 @@ Not read by `core/run.py`. Adding a `schedule:` block to `my/show.yaml` has no e
 
 - `my/watchlist.md` and `my/sayings.md`: personal lists read by the `watchlist` and `sayings` segments.
 - `my/theme.mp3` *(optional)*: custom intro/sting/outro music used when `adapters.voice.music` is `"intro_outro"`.
-- `my/cover.png` *(optional)*: your show's cover art, drawn from your segment lineup by the `setup` skill. It is not regenerated when you change segments; see [icons/README.md](../icons/README.md) for how it works and which palettes are available.
+- `my/cover.png` *(optional)*: your show's cover art, which the `setup` skill draws from your segment lineup. Changing segments later does not regenerate it; see [icons/README.md](../icons/README.md) for how the generator works and the available palettes.
 
 ## Environment variables and secrets
 
@@ -133,7 +135,7 @@ Local OpenAI-compatible servers (Ollama, MLX, vLLM, Kokoro-FastAPI) don't need a
 
 ### API keys and tokens
 
-Use the **provider-specific names** by default. They match each provider's docs, won't collide when you keep multiple keys in your shell or GitHub Actions secrets, and a single `GEMINI_API_KEY` covers both Gemini writing and `gemini-tts`.
+Use the **provider-specific names** by default. They match each provider's docs and avoid collisions when you keep multiple keys in your shell or GitHub Actions secrets; a single `GEMINI_API_KEY` also covers both Gemini writing and `gemini-tts`.
 
 | Variable | Used by | Missing behavior |
 |---|---|---|
@@ -142,11 +144,11 @@ Use the **provider-specific names** by default. They match each provider's docs,
 | `ANTHROPIC_API_KEY` | `cloud-api` (`provider: anthropic`) | Fails at HTTP time. |
 | `DEEPGRAM_API_KEY` | `deepgram-aura` | Exits immediately with an error. |
 | `GOOGLE_TTS_API_KEY` | `google-cloud-tts` | Exits immediately with an error. |
-| `GITHUB_TOKEN` | `gh-pages-rss` | Automatic in GitHub Actions. Only injected for `https://github.com/` remotes; locally, `git push` uses your own git credentials. |
+| `GITHUB_TOKEN` | `gh-pages-rss` | Locally (when unset), `git push` uses your own git credentials. GitHub Actions sets this automatically, and `gh-pages-rss` injects it only for `https://github.com/` remotes. |
 
 **Generic keys for custom OpenAI-compatible endpoints:**
 
-- `LLM_API_KEY` (writer) and `TTS_API_KEY` (voice) are useful when pointing `cloud-api` or `openai-tts` at a custom `base_url` (OpenRouter, Groq, LiteLLM, or a self-hosted TTS server) so you don't have to reuse or clash with `OPENAI_API_KEY`.
+- Use `LLM_API_KEY` (writer) and `TTS_API_KEY` (voice) when pointing `cloud-api` or `openai-tts` at a custom `base_url` (OpenRouter, Groq, LiteLLM, or a self-hosted TTS server) to keep them separate from `OPENAI_API_KEY`.
 - Lookup order: `cloud-api` checks `LLM_API_KEY` before the provider key, and `openai-tts` checks `TTS_API_KEY` before `OPENAI_API_KEY`. `gemini-tts`, `deepgram-aura`, and `google-cloud-tts` check their provider-specific key first and fall back to `TTS_API_KEY` (unifying this lookup order is tracked in [issue #3](https://github.com/joshkaspar/ydm-public/issues/3)).
 
 ### Runtime overrides and flags

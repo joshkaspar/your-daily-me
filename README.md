@@ -2,7 +2,7 @@
 
 # Your Daily Me
 
-Set up your own fully automatic daily podcast. It's written from news sources you choose, names the source of each news story, and checks its own script before it's voiced. It can run free in the cloud or on your own hardware.
+Set up your own fully automatic daily podcast. It writes each episode from news sources you choose, names the source of each news story, and checks its own script before voicing it. Run it free in the cloud or on your own hardware.
 
 [![Validate Contracts](https://github.com/joshkaspar/ydm-public/actions/workflows/validate.yml/badge.svg)](https://github.com/joshkaspar/ydm-public/actions/workflows/validate.yml)
 [![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue.svg)](LICENSE)
@@ -18,7 +18,7 @@ You need a GitHub account and one free writer API key, such as a Gemini key. You
 1. **Fork** this repository.
 2. Open your fork in **Claude Code on the web** or **Codex Web** and paste:
    > `Read .agents/skills/setup/SKILL.md and help me set up my daily podcast.`
-3. **Merge the pull request** the agent opens on your fork. Don't open it against this repository: it holds your personal settings.
+3. **Merge the pull request** the agent opens in your own fork. Never send it to the original project: it contains your personal settings.
 4. In **Settings → Secrets and variables → Actions**, add your writer key (for example `GEMINI_API_KEY`).
 5. In **Settings → Pages**, choose **Deploy from a branch** → `gh-pages` / `/ (root)`.
 6. Run **Actions → Daily Podcast → Run workflow** to make your first episode now.
@@ -26,48 +26,48 @@ You need a GitHub account and one free writer API key, such as a Gemini key. You
 
 After that, a new episode arrives every morning.
 
-> **Privacy:** on a free GitHub account, GitHub Pages sites are public, so anyone with the link can find and listen to your feed. Your topics and listener name are public, and in a public fork so are your `my/` files. Keep personal details out of your show. See [who can see your show](adapters/publish/gh-pages-rss/README.md#who-can-see-your-show).
+> **Privacy:** On a free GitHub account, GitHub Pages sites are public, so anyone with the link can find and listen to your feed. The feed exposes your topics and listener name, and a public fork also exposes your `my/` files. Keep personal details out of your show. See [who can see your show](adapters/publish/gh-pages-rss/README.md#who-can-see-your-show).
 
-**Running it on your own machine**, or checking it before you commit, is covered in **[the setup guide](docs/setup.md)**. That guide also lists what each path needs. The quick check uses no API credits:
+To **run it on your own machine**, check it before you commit, or see what cloud and local setups need, read **[the setup guide](docs/setup.md)**. This quick check uses no API credits:
 
 ```bash
 python3 core/validate.py
 python3 core/run.py --config my.example/show.yaml --dry-run
 ```
 
-## Choosing a voice
+## Choosing a voice and writer
 
 **[Listen to every voice side by side →](https://joshkaspar.github.io/ydm-public/)** Every sample reads the same script, mastered to the same loudness.
 
-- **Free, runs locally on the CPU, no key:** [`phonon-31m`](adapters/voice/phonon-31m/README.md) (the default) or [`kokoro-onnx`](adapters/voice/kokoro-onnx/README.md). Both run on GitHub's free runners.
+- **Local CPU, free, no key:** [`phonon-31m`](adapters/voice/phonon-31m/README.md) (the default) or [`kokoro-onnx`](adapters/voice/kokoro-onnx/README.md). Both run on GitHub's free runners.
 - **Cloud, no credit card:** [`gemini-tts`](adapters/voice/gemini-tts/README.md) (reuses your Gemini key; can fall back to a local voice if you set `fallback_adapter`) or [`deepgram-aura`](adapters/voice/deepgram-aura/README.md) (starter credit).
-- **Cloud, needs a billing account:** [`google-cloud-tts`](adapters/voice/google-cloud-tts/README.md) (monthly free allowance) or [`openai-tts`](adapters/voice/openai-tts/README.md) (paid, or any OpenAI-compatible TTS server).
+- **Cloud, billing account required:** [`google-cloud-tts`](adapters/voice/google-cloud-tts/README.md) (monthly free allowance) or [`openai-tts`](adapters/voice/openai-tts/README.md) (paid, or any OpenAI-compatible TTS server).
 
-The writer works the same way. It can use OpenAI, Anthropic or Gemini, or a local server such as Ollama, `mlx_lm.server` or `llama-server` through `base_url`. With a local server and a local voice, writing and voicing cost nothing and stay on your machine. Fetching sources and publishing still use the internet.
+**The writer** can use OpenAI, Anthropic or Gemini, or a local server such as Ollama, `mlx_lm.server` or `llama-server` through `base_url`. With a local server and a local voice, writing and voicing cost nothing and stay on your machine. Fetching sources and publishing still use the internet.
 
 ## How it works
 
-`my/show.yaml` lists your segments and your adapters (writer, voice, publisher). Each morning `core/run.py` runs these steps:
+`my/show.yaml` lists your segments and adapters (writer, voice, publisher). Each morning `core/run.py`:
 
 1. fetches each segment's material
-2. has the writer turn it into one script
-3. checks the script and has the writer rewrite it where the checks flag problems
-4. voices it
+2. sends that material to the writer to draft one script
+3. checks the script and sends it back for a rewrite when checks flag problems
+4. voices the script
 5. masters the audio to −16 LUFS
-6. publishes it to your feed
+6. publishes the episode to your feed
 
 For the details, see [how an episode gets made](docs/how-it-works.md).
 
-Your show gets its own cover art, drawn from its segment lineup when `setup` runs (regenerate it by hand if you change segments). See [icons/README.md](icons/README.md) for how it's drawn and which palettes you can choose.
+The `setup` skill also draws custom cover art from your segment lineup (regenerate it by hand if you change segments). See the [cover-art guide](icons/README.md) for how the generator works and which palettes you can choose.
 
 ## Built-in agent skills
 
-Ask your coding agent to run these (they live in `.agents/skills/`):
+Ask your coding agent to run these skills from `.agents/skills/`:
 
 - **`setup`**: interviews you (hardware and voice first, then length, segments and cover palette), then writes `my/`, your cover and the daily workflow.
 - **`update`**: pulls changes from this repository, previews what's new, and merges without touching `my/`.
-- **`contribute`**: scrubs personal data from a new segment, adapter or palette, checks for duplicate PRs, and opens one upstream.
-- **`audit`**: a read-only code-quality pass over one directory, reported as a numbered list of things to cut.
+- **`contribute`**: scrubs personal data from a new segment, adapter or palette, checks for duplicate PRs, and opens a PR upstream.
+- **`audit`**: runs a read-only code-quality pass over one directory and reports a numbered list of things to cut.
 
 ## Catalog
 
@@ -99,11 +99,11 @@ Ask your coding agent to run these (they live in `.agents/skills/`):
 
 ## Contributing
 
-Built a new segment, or got it running on new hardware? Every segment (`segments/<name>/`) and adapter (`adapters/<role>/<name>/`) is a self-contained folder, so you don't need to edit `core/`.
+Built a new segment, or got the show running on new hardware? Every segment (`segments/<name>/`) and adapter (`adapters/<role>/<name>/`) is a self-contained folder, so you don't need to edit `core/`.
 
 1. Check the open [`help wanted` issues](https://github.com/joshkaspar/ydm-public/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22).
 2. Follow [AGENTS.md](AGENTS.md) and [segments/AGENTS.md](segments/AGENTS.md) or [adapters/AGENTS.md](adapters/AGENTS.md). A segment needs a deterministic `fixture.json` for its `fetch.py`.
-3. Run the `contribute` skill, or check it by hand: `python3 core/validate.py --update-catalog`, then `ruff` and `pyright` (CI runs all three). Then open a PR.
+3. Run the `contribute` skill, or check your changes by hand: `python3 core/validate.py --update-catalog`, then `ruff` and `pyright` (CI runs all three), and open a PR.
 
 A PR that touches `core/`, `my/`, `.env` files or `.github/workflows/` fails CI until a maintainer adds the `core-approved` label.
 

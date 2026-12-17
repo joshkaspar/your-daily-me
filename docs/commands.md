@@ -1,13 +1,13 @@
 # Commands and flags
 
-Four scripts in `core/` run from the repository root. In day-to-day use you will mostly run `run.py`; the others are for checking and for redoing one step. Your coding agent can run any of them for you.
+Run the four scripts in `core/` from the repository root. In day-to-day use you mostly run `run.py`; the others are for checking or redoing one step. Your coding agent can run any of them for you.
 
 | Script | What it does | Typical use |
 |---|---|---|
-| `core/run.py` | The whole pipeline for one day: fetch, write, check, voice, master, publish | Making an episode; `--dry-run` to test your setup |
+| `core/run.py` | Runs the whole pipeline for one day: fetch, write, check, voice, master, publish | Making an episode, or testing your setup with `--dry-run` |
 | `core/check.py` | Checks one script and prints its problems | Tuning a brief or a check |
 | `core/render.py` | Voices one script into an MP3 | Redoing the audio |
-| `core/validate.py` | Checks the segment and adapter folders | Before opening a pull request |
+| `core/validate.py` | Checks the segment and adapter folders | Checking changes before opening a pull request |
 
 Every script that reads your show takes `--config`, which defaults to `my/show.yaml`. Use `--config my.example/show.yaml` to try the project before you have a `my/` folder.
 
@@ -20,30 +20,30 @@ python3 core/run.py [--config my/show.yaml] [--day YYYY-MM-DD]
 
 | Flag | What it does |
 |---|---|
-| `--config PATH` | The show file to use. The folder holding it is your show folder, where `episodes/` and `state/` are created. |
-| `--day YYYY-MM-DD` | The date of the episode. Defaults to today's date on the machine running it (on GitHub Actions that is UTC). It names the files (`episodes/<day>.txt` and `.mp3`) and sets the date the writer is told. |
-| `--dry-run` | Fetches every segment, then prints the start of the composed brief (first 1,500 characters) and of the day's prompt (first 2,500) and stops. Nothing is written, voiced or published, and no writer is called. It needs network access, because the fetches run first. |
+| `--config PATH` | Sets the show file to use. Its folder is your show folder, where `run.py` creates `episodes/` and `state/`. |
+| `--day YYYY-MM-DD` | Sets the episode date; defaults to today's date on the machine running `run.py` (UTC on GitHub Actions). Names `episodes/<day>.txt` and `.mp3`, and gives that date to the writer. |
+| `--dry-run` | Fetches every segment, prints the first 1,500 characters of the composed brief and the first 2,500 of the day's prompt, and stops. Calls no writer and writes, voices or publishes nothing. Needs network access because the fetches run first. |
 | `--skip-write` | Skips the writer, the checks and each segment's after-run step. Use it with a script that already exists for that day. |
-| `--skip-render` | Skips voicing and mastering, so no MP3 is made. |
+| `--skip-render` | Skips voicing and mastering, so `run.py` writes no MP3. |
 | `--skip-publish` | Skips the publish adapter, so nothing reaches your feed. |
 
-The exit code is 0 on success and 1 if no publishable script came out of the writer passes (`core/run.py:346`). Errors in an adapter stop the run with a message; see [troubleshooting](troubleshooting.md).
+`run.py` exits 0 on success and 1 if the writer passes produce no publishable script (`core/run.py:346`). Adapter errors stop the run with a message; see [troubleshooting](troubleshooting.md).
 
 ### Common combinations
 
 - **Check your setup:** `--dry-run`.
-- **Redo the audio from a script you already have** (after a voice glitch, or to try another voice or the mastering): `--day YYYY-MM-DD --skip-write`. Add `--skip-publish` to listen to the MP3 before it reaches your feed.
-- **Try a writer model or a brief change without spending time on audio:** `--skip-render --skip-publish`. You get the checked script in `episodes/<day>.txt`. Nothing is voiced or published.
+- **Redo the audio from a script you already have** (after a voice glitch, or to try another voice or a mastering change): `--day YYYY-MM-DD --skip-write`. Add `--skip-publish` to listen to the MP3 before it reaches your feed.
+- **Try a writer model or brief change without spending time on audio:** `--skip-render --skip-publish`. You get the checked script in `episodes/<day>.txt` without voicing or publishing it.
 - **Try a new voice or mastering change end to end, without touching your feed:** `--skip-publish`.
 
 ### What `--day` is for, and what it isn't
 
-`--day` is for redoing or republishing a script you already have, for running yesterday's or today's show when midnight UTC falls in an awkward place, and for offline test runs. It does **not** recreate an old episode from scratch. Reading the code:
+`--day` is for redoing or republishing a script you already have, for running yesterday's or today's show when midnight UTC falls in an awkward place, and for running offline tests. It does **not** recreate an old episode from scratch. What the code does:
 
 - **A full run overwrites** `episodes/<day>.txt` and `.mp3` if they exist. `run.py` does not skip a day that is already done.
 - **News and watchlist** read the live feeds relative to the current time (`segments/news/fetch.py:118`, `segments/watchlist/fetch.py:106`), so an old `--day` gets today's headlines under an old date.
-- **Weather** asks for the forecast starting on the date you pass (`segments/weather/fetch.py:67`). Whether the weather service answers for an old date isn't something this repo confirms. If the fetch fails, the writer is told the data is unavailable and the segment is left out.
-- **Other segments' side effects still happen**: the writer is shown the previous seven days' scripts from `episodes/` (`core/run.py:41`), and a segment's after-run step such as `sayings` rewrites its queue file in your show folder. `--skip-write` skips those after-run steps.
+- **Weather** asks for the forecast starting on the date you pass (`segments/weather/fetch.py:67`). This repo does not confirm whether the weather service answers for an old date. If the fetch fails, `run.py` marks the data unavailable and the writer leaves the segment out.
+- **Other segments' side effects still happen**: `run.py` shows the writer the previous seven days' scripts from `episodes/` (`core/run.py:41`), and a segment's after-run step such as `sayings` rewrites its queue file in your show folder. `--skip-write` skips those after-run steps.
 
 ## `core/check.py`
 
@@ -59,7 +59,7 @@ Checks one script the way `run.py` does after each writer pass, and prints one p
 | 1 | Fixable problems: worth another pass, still publishable |
 | 2 | Fatal: missing file, empty, or far too short |
 
-`--meta-file` is an optional JSON file of the extra facts each segment's fetch step returned, keyed by segment name. `run.py` passes these along in memory and never writes such a file, so run by hand without `--meta-file`, the checks that depend on them see none. Segments that use this extra data may report problems that wouldn't appear in a real run, or miss some that would.
+`--meta-file` is an optional JSON file of the extra facts each segment's fetch step returned, keyed by segment name. `run.py` passes those facts in memory without writing a file, so when you run `check.py` by hand without `--meta-file`, checks that depend on them get none. Segments that use this extra data may then report problems that wouldn't appear in a real run, or miss some that would.
 
 ## `core/render.py`
 
@@ -75,4 +75,6 @@ Voices one script with the voice adapter in your show file and writes the MP3. I
 python3 core/validate.py [--update-catalog]
 ```
 
-Checks that `core/`, every segment folder and every adapter folder follow the rules in `segments/AGENTS.md` and `adapters/AGENTS.md`. It prints `Validation OK: ...` or a list of what failed, and exits 1 on failure. It does not read `my/show.yaml`; to check your own show config, use `run.py --dry-run`. It runs segment fetches against built-in sample data, so it works offline. `--update-catalog` also rewrites the tables between `<!-- CATALOG:START -->` and `<!-- CATALOG:END -->` in `README.md`; contributors run it before a pull request, and CI runs `validate.py` without it.
+Checks that `core/`, every segment folder and every adapter folder follow the rules in `segments/AGENTS.md` and `adapters/AGENTS.md`. It prints `Validation OK: ...` or a list of what failed, and exits 1 on failure. It does not read `my/show.yaml`; to check your own show config, use `run.py --dry-run`. It runs segment fetches against built-in sample data, so it works offline.
+
+`--update-catalog` also rewrites the tables between `<!-- CATALOG:START -->` and `<!-- CATALOG:END -->` in `README.md`. Contributors run it before a pull request; CI runs `validate.py` without it.

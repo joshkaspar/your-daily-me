@@ -98,6 +98,8 @@ Phase: Complete
 
 ## Drift found
 
+- Review pass 2026-12-17: six sentences checked against the code and corrected: missing/empty script is fatal (`core/check.py:109,113`); voice subprocess retries are a hardcoded 3 (`core/render.py:72`) while `retries:` only adds Whisper takes; `watchlist`/`sayings` look under `repo_root` first, then `my_dir` by filename (`core/config.py:73` `resolve_path` is never called, so it describes nothing); `max_drift` flags runs `>= limit` (`core/render.py:205`); a failed segment fetch warns and continues, but a fetch over 120 s raises uncaught `TimeoutExpired` (`core/run.py:86-91`); a mistyped adapter name fails at the script check (`core/run.py:208`, `core/render.py:76`). `resolve_path` being dead code is logged for the maintainer.
+
 - `icons/README.md` said a show's icon comes from `show.yaml` vs no code reading `ydm_icon.py`: the `setup` skill runs it once (`.agents/skills/setup/reference.md:46-50`) and nothing regenerates the cover when segments change. Fixed 2026-12-17 in `icons/README.md`, `README.md` and `docs/configuration.md` (row 15).
 - `icons/README.md` said `TODO.md` still lists "Make a new cover logo" vs `TODO.md:43` checked off; and said to use `cover-3000.png` as the default feed cover vs `publish.py:177` already doing so: fixed 2026-12-17 (row 15).
 - Pillow is needed for `my/cover.png` but missing from `requirements.txt`; `publish.py:174-177` ignores a `my/cover.svg`: filed as issue #8 (https://github.com/joshkaspar/ydm-public/issues/8); documented in `icons/README.md` (row 15).
