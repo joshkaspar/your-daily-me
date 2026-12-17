@@ -2,7 +2,7 @@
 
 Free, local CPU-only TTS using Kokoro-82M (`kokoro-onnx`). It outputs native 24 kHz WAV audio with no API key and runs on GitHub Actions free runners (~2–4 minutes per episode), macOS, or Linux.
 
-> **Picking a local voice:** If you don't specifically want Kokoro, try the default [`phonon-31m`](../phonon-31m/README.md) adapter first — it needs no `espeak-ng`, caches smaller weights (~65 MB vs. ~310 MB), and is the author's preferred local voice for this project.
+> **Picking a local voice:** Unless you specifically want Kokoro, start with the default [`phonon-31m`](../phonon-31m/README.md) adapter — it needs no `espeak-ng`, caches smaller weights (~65 MB vs. ~310 MB), and produces more natural speech for long-form episodes.
 
 ## Setup
 

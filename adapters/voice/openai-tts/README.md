@@ -53,4 +53,4 @@ Core rendering options (`music`, `pause`, `section_pause`, `mastering`, `whisper
 ## Notes
 
 - Requests `response_format: "wav"` (hardcoded) with a 300-second HTTP timeout per chunk.
-- **Local generative servers (e.g. `breeze-tts-2`):** The `instructions` field works with OpenAI-compatible servers that support it, though in the author's testing `breeze-tts-2` needed its voice-cloning or voice-design features for consistent voice output (not wired up in this adapter).
+- **Local generative servers (e.g. `breeze-tts-2`):** The `instructions` field works with OpenAI-compatible servers that support it. In practice, `breeze-tts-2` needs its voice-cloning or voice-design features for consistent voice output across chunks (not wired up in this adapter).

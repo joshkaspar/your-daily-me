@@ -33,7 +33,7 @@ To run it yourself, use **Actions → Daily Podcast → Run workflow**. The opti
 ## Timing
 
 - **The schedule is in UTC.** The default, `0 10 * * *`, is 5 AM EST or 6 AM EDT in Florida. Daylight saving moves a fixed UTC time by an hour twice a year. For 6 AM Eastern, use `0 11 * * *` in winter and `0 10 * * *` in summer, or accept the one-hour drift.
-- **Runs can start late.** The author has seen scheduled runs on GitHub's free runners start 10 to 30 minutes late, especially on the hour. Pick an odd minute, such as `17 10 * * *`, and schedule about 30 minutes before you want to listen.
+- **Runs can start late.** In practice, scheduled runs on GitHub's free runners often start 10 to 30 minutes late, especially on the hour. Pick an odd minute, such as `17 10 * * *`, and schedule about 30 minutes before you want to listen.
 - **The episode date comes from the runner's clock, which is UTC** (`core/run.py:298`). That's fine in the Americas and Europe. If your schedule crosses midnight UTC, such as 6 AM in Sydney (`0 20 * * *`), the episode gets yesterday's date.
 
 ## Why `daily.yml` is a template
