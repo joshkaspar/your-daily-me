@@ -102,8 +102,9 @@ def main() -> None:
     day = datetime.date.fromisoformat(payload["day"])
     cfg = payload.get("config", {})
 
-    # Mondays default to a 48-hour window to catch weekend stories
-    default_hours = 48 if day.weekday() == 0 else 24
+    # Mondays default to 48h (or 72h when weekdays_only is set) to cover the weekend
+    weekdays_only = bool(cfg.get("weekdays_only", False))
+    default_hours = (72 if weekdays_only else 48) if day.weekday() == 0 else 24
     lookback_hours = int(cfg.get("lookback_hours", default_hours))
     max_per_feed = int(cfg.get("max_items_per_feed", 6))
     feeds: dict[str, list[str]] = cfg.get("feeds", {})

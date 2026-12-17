@@ -16,3 +16,7 @@ config_schema:
   lookback_hours:
     type: integer
     default: 48
+  weekdays_only:
+    type: boolean
+    default: false
+    description: "Set true for Mon-Fri schedules to rotate across 5 weekdays instead of 7 days."
