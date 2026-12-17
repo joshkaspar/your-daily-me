@@ -37,7 +37,7 @@ from typing import Any
 import numpy as np
 import soundfile as sf  # pyright: ignore[reportMissingTypeStubs]
 
-from config import REPO_ROOT, load_show_config
+from config import REPO_ROOT, load_dotenv, load_show_config
 
 SR = 24000
 PAUSE_LINE = re.compile(r"^\s*\.\.\.\s*$", re.M)
@@ -201,8 +201,10 @@ def _just_a_number(script_run: list[str], heard_run: list[str]) -> bool:
     """True when a mismatch is only a number written two ways: the script spells it out
     ("eighteen thirty") and Whisper wrote digits ("1830"). Every script word must be a
     number word, so a long skipped run that happens to end on a year isn't excused."""
-    return bool(script_run) and any(c.isdigit() for w in heard_run for c in w) and all(
-        w in NUMBER_WORDS for w in script_run
+    return (
+        bool(script_run)
+        and any(c.isdigit() for w in heard_run for c in w)
+        and all(w in NUMBER_WORDS for w in script_run)
     )
 
 
@@ -426,6 +428,7 @@ def main() -> int:
     ap.add_argument("--config", default="my/show.yaml")
     args = ap.parse_args()
 
+    load_dotenv()
     cfg = load_show_config(args.config)
     render_episode(args.src, args.out, cfg)
     return 0

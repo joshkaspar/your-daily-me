@@ -233,12 +233,12 @@ def main() -> int:
     pass_num = int(payload["pass_num"])
 
     env_map = {
-        "openai": ("LLM_API_KEY", "OPENAI_API_KEY"),
-        "anthropic": ("LLM_API_KEY", "ANTHROPIC_API_KEY"),
-        "gemini": ("LLM_API_KEY", "GEMINI_API_KEY"),
+        "openai": ("OPENAI_API_KEY", "LLM_API_KEY"),
+        "anthropic": ("ANTHROPIC_API_KEY", "LLM_API_KEY"),
+        "gemini": ("GEMINI_API_KEY", "LLM_API_KEY"),
     }
     api_key = ""
-    for var in env_map.get(provider, ("LLM_API_KEY", "OPENAI_API_KEY")):
+    for var in env_map.get(provider, ("OPENAI_API_KEY", "LLM_API_KEY")):
         if os.environ.get(var):
             api_key = os.environ[var]
             break

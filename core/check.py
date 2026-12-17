@@ -68,6 +68,7 @@ def _run_segment_checks(
         check_script = REPO_ROOT / "segments" / name / "check.py"
         if not check_script.exists():
             continue
+        m = load_segment_manifest(name)
         payload = {
             "day": day,
             "episode_path": str(episode_path),
@@ -76,6 +77,7 @@ def _run_segment_checks(
             "sections": sections,
             "config": entry.get("config", {}),
             "words": entry.get("words"),
+            "merge_with_previous": bool(entry.get("merge_with_previous", m.get("merge_with_previous", False))),
             "meta": fetch_meta.get(name, {}),
             "state_dir": str(state_dir),
             "my_dir": str(my_dir),
@@ -96,6 +98,29 @@ def _run_segment_checks(
         elif proc.returncode not in (0, 1):
             problems.append(f"[{name}] check.py failed (exit {proc.returncode}): {proc.stderr.strip()[:200]}")
     return fatal, problems
+
+
+def _check_section_count(seg_entries: list[dict[str, Any]], sections: list[str]) -> list[str]:
+    min_sections = 0
+    max_sections = 0
+    merged_names: list[str] = []
+    for idx, entry in enumerate(seg_entries):
+        m = load_segment_manifest(entry["use"])
+        if idx > 0 and entry.get("merge_with_previous", m.get("merge_with_previous", False)):
+            merged_names.append(entry["use"])
+            continue
+        is_opt = entry.get("optional", m.get("optional", False))
+        max_sections += 1
+        if not is_opt:
+            min_sections += 1
+
+    if max_sections > 0 and not (min_sections <= len(sections) <= max_sections):
+        expected = f"{min_sections}" if min_sections == max_sections else f"{min_sections} to {max_sections}"
+        msg = f"Found {len(sections)} sections; there must be {expected}, separated by lines containing only ===."
+        if len(sections) > max_sections and merged_names:
+            msg += f" Do not put === before {', '.join(merged_names)}; use ... instead."
+        return [msg]
+    return []
 
 
 def check_episode(
@@ -135,22 +160,7 @@ def check_episode(
         )
 
     seg_entries: list[dict[str, Any]] = cfg.get("segments", [])
-    min_sections = 0
-    max_sections = 0
-    for idx, entry in enumerate(seg_entries):
-        m = load_segment_manifest(entry["use"])
-        if idx > 0 and entry.get("merge_with_previous", m.get("merge_with_previous", False)):
-            continue
-        is_opt = entry.get("optional", m.get("optional", False))
-        max_sections += 1
-        if not is_opt:
-            min_sections += 1
-
-    if max_sections > 0 and not (min_sections <= len(sections) <= max_sections):
-        expected = f"{min_sections}" if min_sections == max_sections else f"{min_sections} to {max_sections}"
-        problems.append(
-            f"Found {len(sections)} sections; there must be {expected}, separated by lines containing only ===."
-        )
+    problems.extend(_check_section_count(seg_entries, sections))
 
     problems.extend(_check_body_lines(body, bool(show.get("multi_speaker", False))))
 

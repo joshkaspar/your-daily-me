@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import datetime
+import os
 from pathlib import Path
 from typing import Any, cast
 
@@ -45,6 +46,31 @@ ORDINAL_WORDS = {
     30: "thirtieth",
     31: "thirty-first",
 }
+
+
+def load_dotenv(path: Path | None = None) -> None:
+    env_path = path if path is not None else REPO_ROOT / ".env"
+    if not env_path.is_file():
+        return
+    for raw_line in env_path.read_text(encoding="utf-8").splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        if line.startswith("export "):
+            line = line[len("export ") :].lstrip()
+        key, _, val = line.partition("=")
+        key = key.strip()
+        val = val.strip()
+        if not key:
+            continue
+        if len(val) >= 2 and val[0] in ("'", '"'):
+            q = val[0]
+            end = val.find(q, 1)
+            if end != -1 and (end == len(val) - 1 or val[end + 1 :].lstrip().startswith("#")):
+                val = val[1:end]
+        elif " #" in val:
+            val = val.split(" #", 1)[0].rstrip()
+        os.environ.setdefault(key, val)
 
 
 def load_yaml(path: Path) -> dict[str, Any]:

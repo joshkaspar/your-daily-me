@@ -122,6 +122,8 @@ def main() -> None:
 
     lines: list[str] = []
     counts: dict[str, int] = {}
+    sources: list[str] = []
+    seen_sources: set[str] = set()
     for beat, urls in feeds.items():
         beat_items: list[dict[str, str]] = []
         for url in urls:
@@ -133,6 +135,10 @@ def main() -> None:
         if beat_items:
             lines.append(f"#### {beat}")
             for it in beat_items:
+                src = it["source"].strip()
+                if src and src not in seen_sources:
+                    seen_sources.add(src)
+                    sources.append(src)
                 line = f"- [{it['source']}] {it['title']} ({it['published']})"
                 if it.get("url"):
                     line += f" | URL: {it['url']}"
@@ -141,7 +147,7 @@ def main() -> None:
                 lines.append(line)
 
     prompt_data = "\n".join(lines) if lines else "No feed stories fetched today."
-    print(json.dumps({"prompt_data": prompt_data, "meta": {"counts": counts}}))
+    print(json.dumps({"prompt_data": prompt_data, "meta": {"counts": counts, "sources": sources}}))
 
 
 if __name__ == "__main__":

@@ -74,7 +74,7 @@ def main() -> int:
     voice = payload["voice"]
     out_wav = Path(payload["out_wav"])
 
-    api_key = os.environ.get("TTS_API_KEY") or os.environ.get("OPENAI_API_KEY") or ""
+    api_key = os.environ.get("OPENAI_API_KEY") or os.environ.get("TTS_API_KEY") or ""
     base_url = (cfg.get("base_url") or os.environ.get("TTS_BASE_URL") or "https://api.openai.com/v1").rstrip("/")
     url = base_url if base_url.endswith("/audio/speech") else f"{base_url}/audio/speech"
     model = cfg.get("model", "gpt-4o-mini-tts")

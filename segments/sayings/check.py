@@ -58,10 +58,9 @@ def main() -> int:
             "all one two".split()
         )
         stem = lambda w: re.sub(r"(ing|ed|es|s)$", "", w) if len(w) > 5 else re.sub(r"s$", "", w)
-        run3 = (
-            {" ".join(lead_w[i : i + 3]) for i in range(len(lead_w) - 2)}
-            & {" ".join(quote_w[i : i + 3]) for i in range(len(quote_w) - 2)}
-        )
+        run3 = {" ".join(lead_w[i : i + 3]) for i in range(len(lead_w) - 2)} & {
+            " ".join(quote_w[i : i + 3]) for i in range(len(quote_w) - 2)
+        }
         run3 = {r for r in run3 if not all(w in src_w or w in stop for w in r.split())}
         src_s = {stem(w) for w in src_w}
         lc = {stem(w) for w in lead_w if len(w) >= 4 and w not in stop} - src_s

@@ -19,3 +19,7 @@ config_schema:
     type: boolean
     default: false
     description: "Set true for Mon-Fri schedules so Mondays default to a 72-hour lookback window."
+  extra_sources:
+    type: list
+    default: []
+    description: "Optional extra outlet names recognized by check.py in addition to feed titles and hostnames."

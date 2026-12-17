@@ -29,6 +29,7 @@ from check import check_episode
 from config import (
     REPO_ROOT,
     format_date_vars,
+    load_dotenv,
     load_segment_manifest,
     load_show_config,
     render_ritual,
@@ -126,6 +127,9 @@ def compose_brief(cfg: dict[str, Any], day: str) -> str:
         "- **No digits.** Spell out every number, date, year, percentage, and dollar amount in words.",
         "- **No symbols or markdown:** no `$`, `%`, `&`, `#`, `/`, `@`, `*`, `_`, URLs, headings, bullets, or emoji.",
         "- No `Speaker` labels and no stage directions like `(pause)` or `[laughs]`.",
+        "- Say acronyms the way people say them; spell out anything unusual on first use.",
+        "- Short sentences. Commas and full stops set the pace.",
+        "- Short quotes only, and say who said them.",
         "- Report only facts from the provided source material. Never invent stories to fill time.",
     ]
     if show.get("open"):
@@ -304,6 +308,7 @@ def main() -> int:
     ap.add_argument("--skip-publish", action="store_true")
     args = ap.parse_args()
 
+    load_dotenv()
     cfg = load_show_config(args.config)
     my_dir = Path(cfg["_my_dir"])
     episodes_dir = my_dir / "episodes"
