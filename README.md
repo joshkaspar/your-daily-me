@@ -56,6 +56,8 @@ The writer works the same way. It can use OpenAI, Anthropic or Gemini, or a loca
 5. masters the audio to −16 LUFS
 6. publishes it to your feed
 
+For the details, see [how an episode gets made](docs/how-it-works.md).
+
 Your show also gets its own cover art, generated from its segment lineup. See [icons/README.md](icons/README.md) for how it's drawn and which palettes you can choose.
 
 ## Built-in agent skills

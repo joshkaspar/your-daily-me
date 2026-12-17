@@ -1,6 +1,6 @@
 # Doc plan
 
-Phase: Surface (row 3 of 15)
+Phase: Surface (row 5 of 15)
 
 ## Decisions
 
@@ -11,7 +11,8 @@ Phase: Surface (row 3 of 15)
 - **Assumed knowledge:** customization is meant to go through a coding agent, including adding new segments and adapters. Starting costs no hardware and no money.
 - **Wrong uses:** it is not a podcast client or player. It does not find existing audio; it writes and voices a new episode from text every day. The README says so in one plain line near the top.
 - **Left out:** `TODO.md` (backlog), `.agents/skills/*` (instructions for agents), `.github/PULL_REQUEST_TEMPLATE.md`. Documented only where another doc links to them.
-- **README choices (2026-12-16):** short cloud quick start plus check commands, local path handed off to `docs/setup.md`; no prices in README (voices grouped as free local, no-card cloud, billing-account cloud); two badges (CI, license); one-paragraph how-it-works with no link until `docs/how-it-works.md` exists; palette list moved to `icons/README.md`; keep the github.io samples link.
+- **README choices (2026-12-16):** README links `docs/how-it-works.md` since row 3 was written.
+- **README choices, first pass (2026-12-16):** short cloud quick start plus check commands, local path handed off to `docs/setup.md`; no prices in README (voices grouped as free local, no-card cloud, billing-account cloud); two badges (CI, license); one-paragraph how-it-works with no link until `docs/how-it-works.md` exists; palette list moved to `icons/README.md`; keep the github.io samples link.
 - **Plan file location:** kept at `docs/doc-plan.md`. If GitHub Pages is served from `main` → `/docs`, this file becomes public; the maintainer will add a `_config.yml` exclude themselves.
 
 ## Coverage table
@@ -20,8 +21,8 @@ Phase: Surface (row 3 of 15)
 |---|---|---|---|---|---|
 | 1 | Setup and installation: the no-terminal cloud path and the local path, with Python 3.12, ffmpeg and optional voice packages | `README.md` Quick Start, `requirements.txt`, `pyproject.toml`, `adapters/schedule/github-actions/daily.yml`, `.agents/skills/setup/` | `README.md` (short) + `docs/setup.md` | covered – verified (local path, 2026-12-16; cloud path unverified); README quick start written 2026-12-16 | setup host-state questions |
 | 2 | What it is, and what it isn't (not a podcast player) | interviewee answers, `core/run.py` | `README.md` | covered – verified (README written 2026-12-16) | one-liner; wrong-use inversion |
-| 3 | How an episode gets made: fetch, write, check, voice, master, publish | `core/run.py`, `core/render.py` | `docs/how-it-works.md` | to be written | none |
-| 4 | Quality control: script checks, rewrite passes, source attribution, optional audio drift check | `core/check.py`, `segments/*/check.py`, `segments/news/brief.md`, `core/render.py:214` | `docs/how-it-works.md` | to be written | none |
+| 3 | How an episode gets made: fetch, write, check, voice, master, publish | `core/run.py`, `core/render.py` | `docs/how-it-works.md` | covered – verified (2026-12-16) | naive-reader playback (`max_passes`) |
+| 4 | Quality control: script checks, rewrite passes, source attribution, optional audio drift check | `core/check.py`, `segments/*/check.py`, `segments/news/brief.md`, `core/render.py:214` | `docs/how-it-works.md` | covered – verified (2026-12-16) | naive-reader playback (news source list) |
 | 5 | Show settings in `my/show.yaml` | `core/config.py`, `my.example/show.yaml`, each `example_config.yaml` | `docs/configuration.md` | to be written | none |
 | 6 | Environment variables and secrets the code reads | `os.environ` reads in `core/`, `segments/`, `adapters/` | `docs/configuration.md` | to be written | none |
 | 7 | Choosing a writer: cloud APIs or a local LLM server | `adapters/writer/cloud-api/` | `adapters/writer/cloud-api/README.md` | to be written | none |
@@ -42,6 +43,13 @@ Phase: Surface (row 3 of 15)
 
 ## Contextual answers
 
+- Hard-coded outlet list in `segments/news/check.py:10–14` flags correctly attributed stories from outlets not on it: author agreed it needs fixing; filed as issue #1 (row 4; role: author and owner).
+- Whisper audio check (`core/render.py:290`): "TTS models hallucinate and make mistakes just like any other AI, this ensures that those mistakes don't make it to the podcast. There is also automated ffmpeg editing that needs to be checked." The author uses it on their own show because Whisper works well and can be co-loaded with their regular local models (row 4; role: author and owner).
+- The author believed the Whisper check also covered the automated ffmpeg editing; shown `core/render.py:226–228` (check runs on the raw take; `_cut` and the trim/fade after it are not re-checked), they confirmed the code is right and they hadn't known. Doc states it as the code does (row 4; role: author and owner). Possible improvement, not filed: re-check the edited take.
+
+- Raising `max_passes` (`core/run.py:331`) trades tokens and time; if episodes keep needing every pass, something needs fixing instead (row 3; role: author and owner).
+- The `(data unavailable today)` path (`core/run.py:91–95`) has never fired in practice; segment fallback data (e.g. almanac's second source) has covered every failure so far (row 3; role: author and owner).
+
 - One-liner and assumed knowledge as recorded under Decisions (Plan step 3; role: author and owner).
 - If someone tried to use this as a traditional podcast client or player they'd be very frustrated: it does not find audio, it generates it from text (Plan step 4; role: author and owner).
 - "Source checking" in the one-liner came from the author's personal version, which has web search and verifies sources. The public version grounds stories in the chosen feeds; on 2026-12-16 the author ported to it the corroboration and attribution rules in `segments/news/brief.md:10–12` and the `SOURCED_RE` attribution check in `segments/news/check.py:10` (commit `6af0898`; role: author and owner).
@@ -56,7 +64,11 @@ Phase: Surface (row 3 of 15)
 
 ## Promotion candidates
 
+- `max_passes` guidance (row 3): written into `docs/how-it-works.md` step 3. Decided 2026-12-16: a code comment for the maintainer to add beside `max_passes` in `my.example/show.yaml` and `adapters/writer/cloud-api/example_config.yaml`, in the author's wording: `# Each pass is another writer call. If episodes regularly need all of them, tweak the check or figure out what is sending them back and fix that, rather than raising this much higher.`
+
 ## Drift found
+
+- `segments/news/check.py:10–14` source detection depends on a hard-coded outlet list: issue #1 (https://github.com/joshkaspar/ydm-public/issues/1); documented as a limit in `docs/how-it-works.md`.
 
 - README links the voice-samples page at https://joshkaspar.github.io/ydm-public/ vs GitHub Pages being off for the repo (`has_pages: false`; the URL returns "Site not found" on 2026-12-16), and the repo is private: logged for the maintainer, who will make the repo public and enable Pages from `main` → `/docs` (decided 2026-12-16; the README's CI badge also needs the repo public).
 - `docs/setup.md` links to `docs/configuration.md`, which does not exist yet: resolved when row 5/6 is written.
