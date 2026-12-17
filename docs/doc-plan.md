@@ -1,6 +1,6 @@
 # Doc plan
 
-Phase: Surface (row 5 of 15)
+Phase: Surface (row 9 of 15)
 
 ## Decisions
 
@@ -23,17 +23,17 @@ Phase: Surface (row 5 of 15)
 | 2 | What it is, and what it isn't (not a podcast player) | interviewee answers, `core/run.py` | `README.md` | covered – verified (README written 2026-12-16) | one-liner; wrong-use inversion |
 | 3 | How an episode gets made: fetch, write, check, voice, master, publish | `core/run.py`, `core/render.py` | `docs/how-it-works.md` | covered – verified (2026-12-16) | naive-reader playback (`max_passes`) |
 | 4 | Quality control: script checks, rewrite passes, source attribution, optional audio drift check | `core/check.py`, `segments/*/check.py`, `segments/news/brief.md`, `core/render.py:214` | `docs/how-it-works.md` | covered – verified (2026-12-16) | naive-reader playback (news source list) |
-| 5 | Show settings in `my/show.yaml` | `core/config.py`, `my.example/show.yaml`, each `example_config.yaml` | `docs/configuration.md` | to be written | none |
-| 6 | Environment variables and secrets the code reads | `os.environ` reads in `core/`, `segments/`, `adapters/` | `docs/configuration.md` | to be written | none |
-| 7 | Choosing a writer: cloud APIs or a local LLM server | `adapters/writer/cloud-api/` | `adapters/writer/cloud-api/README.md` | to be written | none |
-| 8 | Choosing a voice and what it costs | `adapters/voice/*`, `docs/index.html` | `docs/index.html` (main audition page, linked from README) + README section + per-voice READMEs (new for kokoro-onnx, openai-tts) | covered – verified (README section rewritten 2026-12-16 without prices; per-voice READMEs for kokoro-onnx, openai-tts still to write) | none |
+| 5 | Show settings in `my/show.yaml` | `core/config.py`, `my.example/show.yaml`, each `example_config.yaml` | `docs/configuration.md` | covered – verified (2026-12-16) | naive-reader playback (2-min vs 20-min show length) |
+| 6 | Environment variables and secrets the code reads | `os.environ` reads in `core/`, `segments/`, `adapters/` | `docs/configuration.md` | covered – verified (2026-12-16) | naive-reader playback (`.env` auto-loading) |
+| 7 | Choosing a writer: cloud APIs or a local LLM server | `adapters/writer/cloud-api/` | `adapters/writer/cloud-api/README.md` | covered – verified (2026-12-16) | naive-reader playback (local server + `fetch_articles` / thinking models) |
+| 8 | Choosing a voice and what it costs | `adapters/voice/*`, `docs/index.html` | `docs/index.html` (main audition page, linked from README) + README section + per-voice READMEs (new for kokoro-onnx, openai-tts) | covered – verified (2026-12-16; new READMEs for `kokoro-onnx` and `openai-tts` written; drift on existing voice READMEs and `docs/index.html` logged) | naive-reader playback (`kokoro-onnx` vs `phonon-31m`) |
 | 9 | Publishing, the feed, and privacy | `adapters/publish/gh-pages-rss/` | `adapters/publish/gh-pages-rss/README.md` | to be written | none |
 | 10 | Running on a schedule | `adapters/schedule/github-actions/` | `adapters/schedule/github-actions/README.md` | covered – unverified | none |
 | 11 | Commands and flags: `run.py --dry-run`/`--skip-*`, `check.py`, `render.py`, `validate.py` | argparse blocks in `core/run.py:296`, `core/check.py:183`, `core/render.py:404`, `core/validate.py:328` | `docs/commands.md` | to be written | none |
 | 12 | Troubleshooting, built from the errors the code raises | `raise` / `SystemExit` sites in `core/`, `segments/`, `adapters/` | `docs/troubleshooting.md` | to be written | none |
 | 13 | Agent skills: setup, update, contribute, audit | `.agents/skills/` | `README.md` section | covered – verified (README 2026-12-16) | none |
 | 14 | Adding segments and adapters: contracts, validator, CI path protection, `core-approved` label | `segments/AGENTS.md`, `adapters/AGENTS.md`, `core/validate.py`, `.github/workflows/validate.yml` | existing AGENTS.md files + `README.md` section | README section verified 2026-12-16; AGENTS.md drift check still to do | none |
-| 15 | Your show's cover art: procedural icon and palettes | `icons/ydm_icon.py` | `icons/README.md` (full doc), linked from `docs/configuration.md` and `README.md` | README link written 2026-12-16; `icons/README.md` drift check and `docs/configuration.md` link still to do | none |
+| 15 | Your show's cover art: procedural icon and palettes | `icons/ydm_icon.py` | `icons/README.md` (full doc), linked from `docs/configuration.md` and `README.md` | README and `docs/configuration.md` links written 2026-12-16; `icons/README.md` drift check still to do | none |
 
 ## Unknowns
 
@@ -42,6 +42,18 @@ Phase: Surface (row 5 of 15)
 - Voice and writer prices (Deepgram credit, GCP free characters, per-day API costs) are in the generated catalog and adapter READMEs but nothing in the repo confirms them; README dropped them by decision 2026-12-16 (row 8). The catalog's figures come from each `manifest.yaml`.
 
 ## Contextual answers
+
+- `kokoro-onnx` vs. `phonon-31m`: Kokoro sounds okay and is popular, but to the author's ear `phonon-31m` sounds much better with no downside for this project (real-time speed isn't needed for batch podcast generation) (row 8; role: author and owner).
+- `openai-tts` with `breeze-tts-2`: author tried `breeze-tts-2` and liked it, though getting consistent results requires its voice-cloning or voice-design features, which aren't wired up yet (row 8; role: author and owner).
+
+- Local LLM testing (`adapters/writer/cloud-api/write.py`): author's production setup runs `llama-server` + `llama-swap` on a 32 GB V100 with 128K context (`--jinja`, GGUF UD-Q4_K_XL) via `pi`. `Qwen4-35B-A3B` (current daily driver, 10 episodes) and `Qwen3.8-27B` (23 episodes) held up best for spoken radio prose and brief compliance; other local challengers (Gemma 4 26B-A4B, Muse Glimmer 30B, GLM-4.7-Flash, Nanbeige 4.3 33B) failed on snippet skimming, dropping `Title:`/bookends, raw figures, or unbounded `<think>` traces hitting output limits. End-to-end cloud test (`cloud-api` with `gemini-3.5-flash-lite` + `google-cloud-tts`) completed cleanly in 1m32s for a 7.6-min MP3, with stiffer, longer-sentence prose than local Qwen 27B — tracked in issue #4 (row 7; role: author and owner).
+- Whisper audio check framing (`core/render.py:290`): tuned for generative/non-deterministic local TTS (specifically VibeVoice's mid-word cutoffs, trailing babble, and extra retries on <40-word chunks); deterministic/cloud engines (Google Cloud TTS, Deepgram, Phonon, Kokoro) generally don't need it, and thresholds/retries may need tuning per engine (row 4/7 follow-up; role: author and owner).
+
+- `.env` auto-loading: the author's local inference doesn't use keys (runs on the same machine/network, except vibevoice), so `.env` loading was never implemented; author will file an issue to fix it (row 6; role: author and owner).
+- `LLM_API_KEY` / `TTS_API_KEY` vs. provider-specific keys: recommend provider-specific names (`GEMINI_API_KEY`, `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, `DEEPGRAM_API_KEY`, `GOOGLE_TTS_API_KEY`) by default so they match provider docs, avoid collisions, and let a single `GEMINI_API_KEY` cover both writer and `gemini-tts`. Use `LLM_API_KEY` / `TTS_API_KEY` for custom OpenAI-compatible endpoints (OpenRouter, Groq, LiteLLM, self-hosted TTS with `base_url`) or explicit overrides (row 6; role: author and owner).
+
+- `show.multi_speaker` (`core/check.py:44–45`, `core/render.py:80–87`): the project started as a long-form two-host deep-dive written by Claude that never felt quite real enough; the author reused the code and prompts for a daily newscast, which worked well enough that they forgot it was AI-generated and stopped needing frequent tweaks. They may revisit multi-host later (row 5; role: author and owner).
+- Episode length scaling (`my.example/show.yaml:6`, `segments/news/check.py:28–30`, `segments/news/brief.md:1–6`, `core/render.py:330–340`): a 20-minute show (~3,100 words, ~20k chars/day, ~600k chars/mo, ~14.4 MB MP3) doesn't break anything in `core/` or adapters — main watch-outs are cloud TTS monthly char limits (e.g. `gemini-tts` AI Studio free tier already hit 429 on 11 min) and GitHub Pages size if `keep_days` is raised too high. A 2-minute show (~300 words) works cleanly without `news`, but `segments/news/` assumes ~1,000 words (`brief.md` asks for 5–6 stories and `check.py` requires >= 3 `...` pauses) and `music: intro_outro` eats ~25–30s (row 5; role: author and owner).
 
 - Hard-coded outlet list in `segments/news/check.py:10–14` flags correctly attributed stories from outlets not on it: author agreed it needs fixing; filed as issue #1 (row 4; role: author and owner).
 - Whisper audio check (`core/render.py:290`): "TTS models hallucinate and make mistakes just like any other AI, this ensures that those mistakes don't make it to the podcast. There is also automated ffmpeg editing that needs to be checked." The author uses it on their own show because Whisper works well and can be co-loaded with their regular local models (row 4; role: author and owner).
@@ -71,7 +83,18 @@ Phase: Surface (row 5 of 15)
 - `segments/news/check.py:10–14` source detection depends on a hard-coded outlet list: issue #1 (https://github.com/joshkaspar/ydm-public/issues/1); documented as a limit in `docs/how-it-works.md`.
 
 - README links the voice-samples page at https://joshkaspar.github.io/ydm-public/ vs GitHub Pages being off for the repo (`has_pages: false`; the URL returns "Site not found" on 2026-12-16), and the repo is private: logged for the maintainer, who will make the repo public and enable Pages from `main` → `/docs` (decided 2026-12-16; the README's CI badge also needs the repo public).
-- `docs/setup.md` links to `docs/configuration.md`, which does not exist yet: resolved when row 5/6 is written.
+- `docs/setup.md` links to `docs/configuration.md`: resolved (rows 5 and 6 written 2026-12-16).
+- `.gitignore:6–7` and voice READMEs (`adapters/voice/deepgram-aura/README.md:19`, `adapters/voice/google-cloud-tts/README.md:22`) tell users to put keys in `.env` vs. no `.env` loader in `core/`, `segments/`, or `adapters/`: filed as issue #2 (https://github.com/joshkaspar/ydm-public/issues/2); `docs/configuration.md` documents `set -a; source .env; set +a` and links #2 (row 6).
+- `TTS_API_KEY` lookup order inconsistency: `adapters/voice/openai-tts/synthesize.py:77` checks `TTS_API_KEY` before `OPENAI_API_KEY`, while `gemini-tts/synthesize.py:111`, `deepgram-aura/synthesize.py:44`, and `google-cloud-tts/synthesize.py:47` check their provider key first: filed as issue #3 (https://github.com/joshkaspar/ydm-public/issues/3); linked in `docs/configuration.md` (row 6).
+- Brief ear-writing cues & `merge_with_previous` check: cloud test with `gemini-3.5-flash-lite` wrote stiffer, longer-sentence prose than local Qwen 27B; filed as issue #4 (https://github.com/joshkaspar/ydm-public/issues/4); linked in `adapters/writer/cloud-api/README.md` (row 7).
+- `manifest.yaml` `env_vars:` omits `TTS_API_KEY` fallback in `gemini-tts`, `deepgram-aura`, and `google-cloud-tts`, plus optional `LLM_BASE_URL`, `TTS_BASE_URL`, `YDM_KOKORO_CACHE`, `GITHUB_REPOSITORY`: minor drift logged (row 6).
+- `adapters/writer/cloud-api/write.py:148-149,161,165,292-299`: does not strip `<think>...</think>` tags on OpenAI-compatible path or filter `"thought": true` parts on Gemini path; hardcodes `temperature: 0.7` on OpenAI path (may HTTP 400 on reasoning models that reject custom temperature); `fetch_articles`/`max_articles`/`max_chars_per_article` are not shown in `example_config.yaml`: documented in `adapters/writer/cloud-api/README.md` (row 7).
+- `adapters/voice/gemini-tts/synthesize.py:94-97` fallback bug: copies `payload["config"]` and leaves `model: gemini-3.8-flash-tts` intact, forwarding it to `phonon-31m` (`ptts.TTS(model=...)`): filed as issue #5 (https://github.com/joshkaspar/ydm-public/issues/5) (row 8).
+- `adapters/voice/google-cloud-tts/README.md:13` and `docs/index.html:243` say `en-US-Chirp3-HD-Kore` is the default (matching `example_config.yaml:4`) vs. `adapters/voice/google-cloud-tts/synthesize.py:42` defaulting to `en-US-Chirp3-HD-Aoede`: drift logged (row 8).
+- `adapters/voice/gemini-tts/README.md:5` fallback wording: fixed (2026-12-16) to state it catches any HTTP or network error when `fallback_adapter` is set (row 8).
+- Draft banners (`> *Draft — pending maintainer review...*`) still present on `gemini-tts/README.md:3`, `deepgram-aura/README.md:3`, and `google-cloud-tts/README.md:3`. `README.md:42,44` links updated to `kokoro-onnx/README.md` and `openai-tts/README.md`, and `.env` wording fixed in `deepgram-aura/README.md` and `google-cloud-tts/README.md` (2026-12-16, row 8).
+- `adapters/writer/cloud-api/write.py:173,187-190`: `pick_and_fetch_articles` hardcodes news-specific beats in the picker prompt and leaves its `brief` parameter unused; `pass_num > 1` does not re-send non-article segment inputs (`write.py:279-290`): noted (row 7).
+- `my.example/show.yaml` includes Kagi News XML feeds (added in `705f185`) that are not mirrored in `segments/news/example_config.yaml` or `segments/watchlist/example_config.yaml`: minor drift logged (row 5).
 - One-liner's "source checking" vs no automated fact verification in the code (`core/check.py`, `segments/news/check.py`): resolved; docs will describe grounding, attribution and the attribution check.
 - `segments/news/brief.md:10` says to name the source "early in the story" vs `segments/news/check.py:39`, which accepts a source anywhere in the story: logged for the code (the check enforces presence, not position).
 - README voice table says gemini-tts "auto-falls back to `phonon-31m`" vs `adapters/voice/gemini-tts/synthesize.py:117–120`, which falls back only when `fallback_adapter` is set (the example config sets it): fixed in README 2026-12-16.

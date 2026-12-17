@@ -79,7 +79,7 @@ If the voice adapter fails, the piece is tried again (`retries:`, default 1). If
 
 ### Optional: checking the audio against the script
 
-Voice models make mistakes like any other AI model: they skip words, repeat them, invent them, or stop early. Like the script, the audio has no human editor. The optional audio check catches these mistakes before they reach your feed. It's off by default. To turn it on, set `whisper_url:` in the voice settings, or the `WHISPER_URL` environment variable, to a Whisper transcription server that takes OpenAI-style `audio/transcriptions` requests. A local server works well, and it can run alongside a local writer model.
+Voice models make mistakes like any other AI model: they skip words, repeat them, invent them, or stop early. Like the script, the audio has no human editor. The optional audio check catches these mistakes before they reach your feed. It is tuned mainly for expressive, non-deterministic local TTS models whose takes vary on retry; deterministic and cloud engines (`google-cloud-tts`, `deepgram-aura`, `phonon-31m`, `kokoro-onnx`) generally don't need it. It's off by default. To turn it on, set `whisper_url:` in the voice settings, or the `WHISPER_URL` environment variable, to a Whisper transcription server that takes OpenAI-style `audio/transcriptions` requests. A local server works well, and it can run alongside a local writer model.
 
 With it on, each piece of audio is transcribed and compared word by word with the script. A take is redone if:
 

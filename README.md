@@ -39,9 +39,9 @@ python3 core/run.py --config my.example/show.yaml --dry-run
 
 **[Listen to every voice side by side →](https://joshkaspar.github.io/ydm-public/)** Every sample reads the same script, mastered to the same loudness.
 
-- **Free, runs locally on the CPU, no key:** [`phonon-31m`](adapters/voice/phonon-31m/README.md) (the default) or [`kokoro-onnx`](adapters/voice/kokoro-onnx/). Both run on GitHub's free runners.
+- **Free, runs locally on the CPU, no key:** [`phonon-31m`](adapters/voice/phonon-31m/README.md) (the default) or [`kokoro-onnx`](adapters/voice/kokoro-onnx/README.md). Both run on GitHub's free runners.
 - **Cloud, no credit card:** [`gemini-tts`](adapters/voice/gemini-tts/README.md) (reuses your Gemini key; can fall back to a local voice if you set `fallback_adapter`) or [`deepgram-aura`](adapters/voice/deepgram-aura/README.md) (starter credit).
-- **Cloud, needs a billing account:** [`google-cloud-tts`](adapters/voice/google-cloud-tts/README.md) (monthly free allowance) or [`openai-tts`](adapters/voice/openai-tts/) (paid, or any OpenAI-compatible TTS server).
+- **Cloud, needs a billing account:** [`google-cloud-tts`](adapters/voice/google-cloud-tts/README.md) (monthly free allowance) or [`openai-tts`](adapters/voice/openai-tts/README.md) (paid, or any OpenAI-compatible TTS server).
 
 The writer works the same way. It can use OpenAI, Anthropic or Gemini, or a local server such as Ollama, `mlx_lm.server` or `llama-server` through `base_url`. With a local server and a local voice, writing and voicing cost nothing and stay on your machine. Fetching sources and publishing still use the internet.
 
