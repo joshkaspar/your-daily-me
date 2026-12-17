@@ -14,6 +14,7 @@ Phase: Complete
 - **README choices (2026-12-16):** README links `docs/how-it-works.md` since row 3 was written.
 - **README choices, first pass (2026-12-16):** short cloud quick start plus check commands, local path handed off to `docs/setup.md`; no prices in README (voices grouped as free local, no-card cloud, billing-account cloud); two badges (CI, license); one-paragraph how-it-works with no link until `docs/how-it-works.md` exists; palette list moved to `icons/README.md`; keep the github.io samples link.
 - **Plan file location:** kept at `docs/doc-plan.md`. If GitHub Pages is served from `main` → `/docs`, this file becomes public; the maintainer will add a `_config.yml` exclude themselves.
+- **Re-check after code fixes (2026-12-17, branch `bugs-and-features`):** rows 4, 5, 6, 7, 8, 11, 12 and 15 re-verified against the fixes for issues #1–#6 and #8 and the backported Whisper/sayings/`weekdays_only` commit; only the passages those changes touched were edited, then copyedited (`/doc-polish` scope: the docs touched in this pass).
 
 ## Coverage table
 
@@ -90,6 +91,7 @@ Phase: Complete
 - Voice synthesis has its own 1800 s timeout (`core/render.py:107`); the author added it to the timeout list (row 14; role: author and owner).
 
 - `WEIGHT_POWER = 0.4` (`icons/ydm_icon.py:407`; row 15; role: author and owner): wave thickness was first linear in words, and news crowded out the other waves, worse with more than five or six; the exponent squashes it so thickness stays proportional while every colour stays visible at any module count. Written into the Thickness row of `icons/README.md`.
+- Key precedence (2026-12-17; role: author and owner): provider key first everywhere, falling back to `LLM_API_KEY` / `TTS_API_KEY`; but when `cloud-api` or `openai-tts` has a custom `base_url` (or `LLM_BASE_URL` / `TTS_BASE_URL`), the generic key comes first so an `OPENAI_API_KEY` is never sent to a third-party server (`adapters/writer/cloud-api/write.py`, `adapters/voice/openai-tts/synthesize.py`). Written into `docs/configuration.md`, `docs/setup.md`, both adapter READMEs and the schedule README.
 
 ## Promotion candidates
 
@@ -97,6 +99,9 @@ Phase: Complete
 - `max_passes` guidance (row 3): written into `docs/how-it-works.md` step 3. Decided 2026-12-16: a code comment for the maintainer to add beside `max_passes` in `my.example/show.yaml` and `adapters/writer/cloud-api/example_config.yaml`, in the author's wording: `# Each pass is another writer call. If episodes regularly need all of them, tweak the check or figure out what is sending them back and fix that, rather than raising this much higher.`
 
 ## Drift found
+
+- Resolved 2026-12-17 by code fixes on `bugs-and-features` (docs updated in the same pass): issue #1 (news check now also accepts feed titles, feed host names and `extra_sources`), #2 (`core/config.py` `load_dotenv`, called by `core/run.py` and `core/render.py`), #3 (unified key order; custom-`base_url` exception above), #4 (ear-writing cues in `compose_brief`, tone examples in news/almanac/sayings briefs, new `segments/weather/check.py`, section-count hint in `core/check.py`), #5 (`gemini-tts` fallback gets only `name` and `voice`), #6 (`google-cloud-tts` defaults to Kore), #8 (Pillow in `requirements.txt`). Also the private project's digit-excuse fix is now ported (`core/render.py:200-208`), so the "cutoff ending on a number" edge case is fixed; the `last_quiet()` pause fix is still not ported. Issue #7 stays open.
+- New `config:` keys documented in `docs/configuration.md`: news `lookback_hours`, `weekdays_only`, `extra_sources`; watchlist `weekdays_only`.
 
 - Review pass 2026-12-17: six sentences checked against the code and corrected: missing/empty script is fatal (`core/check.py:109,113`); voice subprocess retries are a hardcoded 3 (`core/render.py:72`) while `retries:` only adds Whisper takes; `watchlist`/`sayings` look under `repo_root` first, then `my_dir` by filename (`core/config.py:73` `resolve_path` is never called, so it describes nothing); `max_drift` flags runs `>= limit` (`core/render.py:205`); a failed segment fetch warns and continues, but a fetch over 120 s raises uncaught `TimeoutExpired` (`core/run.py:86-91`); a mistyped adapter name fails at the script check (`core/run.py:208`, `core/render.py:76`). `resolve_path` being dead code is logged for the maintainer.
 

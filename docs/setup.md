@@ -21,7 +21,7 @@ To run and host your show on GitHub, fork this repository; to try it locally fir
 
 ### API keys
 
-The default writer, `cloud-api`, reads its key from the environment. It tries `LLM_API_KEY` first, then the key for its provider:
+The default writer, `cloud-api`, reads its key from the environment. It tries the key for its provider first, then `LLM_API_KEY`:
 
 | `provider:` in `my/show.yaml` | Key it reads |
 |---|---|
@@ -66,7 +66,7 @@ The workflow runs every day at 10:00 UTC, and after each run it commits the epis
 5. Create your show:
    - **With your agent:** ask it to run the setup skill (`.agents/skills/setup/SKILL.md`).
    - **By hand:** run `cp -r my.example my` (keep the folder name `my`, because `show.yaml` points at `my/watchlist.md` and `my/sayings.md`), then edit `my/show.yaml` to make the show yours. The copy alone is enough for the check below.
-6. Export your writer key in the shell, for example `export GEMINI_API_KEY=...`.
+6. Put your writer key in a `.env` file at the repository root, for example `GEMINI_API_KEY=...`, or export it in your shell. A key exported in the shell wins over `.env`.
 
 ## Check that it works
 

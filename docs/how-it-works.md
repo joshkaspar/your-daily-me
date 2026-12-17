@@ -21,7 +21,7 @@ Everything for a day lives in your show folder, the folder that holds `show.yaml
 
 Segments run one at a time, in the order `show.yaml` lists them. If a segment has a `fetch.py`, it runs with that segment's `config:` block and returns the text the writer will see, such as news headlines from your feeds, the forecast, or an almanac story.
 
-If a fetch fails or takes more than 2 minutes, the episode still goes ahead: the writer gets `(data unavailable today)` for that segment (`core/run.py:91`) and can leave out an optional segment. Some segments also define their own fallback source: `almanac`, for example, falls back to The Writer's Almanac when Wikipedia's On This Day is unavailable. In practice, those fallbacks have covered every failure so far, leaving the "unavailable" path unused.
+If a fetch fails or takes more than 2 minutes, the episode still goes ahead: the writer gets `(data unavailable today)` for that segment (`core/run.py:94`) and can leave out an optional segment. Some segments also define their own fallback source: `almanac`, for example, falls back to The Writer's Almanac when Wikipedia's On This Day is unavailable. In practice, those fallbacks have covered every failure so far, leaving the "unavailable" path unused.
 
 `--dry-run` stops after this step and prints what the writer would get (see [check that it works](setup.md#check-that-it-works) in the setup guide).
 
@@ -42,14 +42,15 @@ Nobody edits the script before it airs, so after each draft `core/check.py` read
 
 - The first line is `Title: <weekday>, <Month> <day>: <headline>` (minor).
 - The length is within `show.words`. A missing or empty script, or one under 45% of the minimum, is fatal; any other length miss is minor.
-- The number of sections matches your segments, allowing for omitted optional segments (minor).
+- The number of sections matches your segments, allowing for omitted optional segments (minor). When there are too many and a segment is set to `merge_with_previous`, the problem tells the writer not to put `===` before that segment.
 - No spoken line holds digits, a URL, symbols or markdown (`$ % & # / @ * _` and the like), a list or quote marker, a `Speaker` label (unless `multi_speaker: true`), or a stage direction such as `(pause)` or `[laughs]` (minor).
 - The script includes your show's opening words exactly, and ends with its sign-off exactly (minor).
 
 **Checks of individual segments** (each segment's `check.py`):
 
-- **`news`** looks in the section with the most `...` pause lines and requires at least three, one before each story. Each story of 45 words or more must name its source, which the check recognizes by a reporting phrase ("reports", "according to", "told"…) or the name of a known outlet (BBC, NPR, Ars Technica, Kagi and a few more). A source named anywhere in the story counts, and a closing weather part at the end of the news section is exempt. One limit: the check flags a story attributed only to an outlet missing from that list (such as "The Atlantic has a piece on…") even though it names its source ([issue #1](https://github.com/joshkaspar/ydm-public/issues/1)).
-- **`sayings`** checks that the script quotes exactly one of today's offered sayings word for word, in double quotation marks on its own line, with a `...` line before and after it.
+- **`news`** looks in the section with the most `...` pause lines and requires at least three, one before each story. Each story of 45 words or more must name its source. The check recognizes a reporting phrase ("reports", "according to", "told"…), a built-in list of outlets (BBC, NPR, Ars Technica, Kagi and a few more), and the outlets from your own feeds: each feed's title, and the name in its web address (`wired` from `www.wired.com`). For an outlet it still misses, add the name to `extra_sources` in the news `config:`. A source named anywhere in the story counts, and a closing weather part at the end of the news section is exempt.
+- **`weather`**, when it is set to `merge_with_previous` (the default), flags a short forecast that the writer put in its own `===` section instead of closing the previous one after a `...` line.
+- **`sayings`** checks that the script quotes exactly one of today's offered sayings word for word, in double quotation marks on its own line, with a `...` line before and after it. It also flags a lead-in that gives the saying away, by repeating a three-word phrase from it or two of its key words.
 
 Every segment check today reports minor problems only. A failed news source check sends the script back for a rewrite; it never stops an episode.
 
@@ -63,7 +64,7 @@ Each check produces one of three results:
 | Minor problems | The writer gets another pass, with the list of problems. If it's out of passes, the episode goes ahead with a warning. |
 | Not publishable (for example, far too short, or missing) | The writer gets another pass. If it's out of passes, the run stops without making an episode for that day. |
 
-`max_passes` under your writer settings sets the number of passes (default 3). Each pass is another call to the writer, so it costs time and, with a cloud API, tokens. If episodes regularly need every pass, don't raise it much higher. Find out what keeps sending scripts back and fix that, or adjust the check if it's flagging something that's fine (see [issue #1](https://github.com/joshkaspar/ydm-public/issues/1) for one known case).
+`max_passes` under your writer settings sets the number of passes (default 3). Each pass is another call to the writer, so it costs time and, with a cloud API, tokens. If episodes regularly need every pass, don't raise it much higher. Find out what keeps sending scripts back and fix that, or adjust the check if it's flagging something that's fine.
 
 ## 4. Update state
 
@@ -87,7 +88,7 @@ The check is off by default. To turn it on, set `whisper_url:` in the voice sett
 
 With the check on, `core/render.py` transcribes each piece of audio and compares it word by word with the script. It redoes a take that:
 
-- has a stretch of differing words as long as `max_drift:` (default 6) or a third of the piece, whichever is shorter (at least 2), ignoring differences where the transcript wrote digits.
+- has a stretch of differing words as long as `max_drift:` (default 6) or a third of the piece, whichever is shorter (at least 2). A difference counts as a match when it is only a number written two ways: every script word in it is a number word ("eighteen thirty") and the transcript wrote digits ("1830").
 - ends mid-word.
 
 `core/render.py` also uses the transcript's timing to cut any sound more than a second after the last spoken word. The check runs on each raw take before that cut, trimming and fades, without re-checking the edited audio. Each piece gets up to `retries:` + 1 takes (plus 2 more for pieces under 40 words), and `core/render.py` keeps the cleanest take. If the Whisper server is unreachable, the run prints a warning and keeps the take unchecked.

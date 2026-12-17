@@ -16,4 +16,4 @@ Rendered with the default `broadcast` mastering chain (`core/render.py`):
 ## Setup
 
 1. Sign up at [console.deepgram.com](https://console.deepgram.com/signup) (no credit card required for the $200 starter credit).
-2. Create an API key under **Settings → API Keys** and export it as `DEEPGRAM_API_KEY` in your shell (or add it to GitHub Actions secrets). If you keep keys in a local `.env` file, source it first (`set -a; source .env; set +a`; automatic `.env` loading is tracked in [issue #2](https://github.com/joshkaspar/ydm-public/issues/2)).
+2. Create an API key under **Settings → API Keys** and export it as `DEEPGRAM_API_KEY` in your shell (or add it to GitHub Actions secrets). For local runs, you can put it in `.env` at the repository root instead; `core/run.py` loads that file automatically.
