@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 960" width="860" height="960" role="img" aria-labelledby="title desc">
+  <title id="title">First check terminal output</title>
+  <desc id="desc">Terminal output of python3 core/validate.py and python3 core/run.py --config my.example/show.yaml --dry-run showing Validation OK, segment fetches, and the composed brief and daily prompt previews.</desc>
+  <rect x="1" y="1" width="858" height="958" rx="14" fill="#1B1D3A" stroke="#5A5F8C" stroke-opacity="0.6" stroke-width="1.5"/>
+  <rect x="1" y="1" width="858" height="38" rx="14" fill="#23264A"/>
+  <rect x="1" y="25" width="858" height="14" fill="#23264A"/>
+  <circle cx="22" cy="20" r="5.5" fill="#F28B82"/>
+  <circle cx="40" cy="20" r="5.5" fill="#FFE6A8"/>
+  <circle cx="58" cy="20" r="5.5" fill="#8EC5E8"/>
+  <text x="430" y="24" text-anchor="middle" fill="#B8B3CC" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">ydm-public — setup check</text>
+  <text x="24" y="58" fill="#FFE6A8" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" xml:space="preserve">$ python3 core/validate.py</text>
+  <text x="24" y="78" fill="#8EC5E8" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" xml:space="preserve">Validation OK: 5 segment(s), 9 adapter(s).</text>
+  <text x="24" y="118" fill="#FFE6A8" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" xml:space="preserve">$ python3 core/run.py --config my.example/show.yaml --dry-run</text>
+  <text x="24" y="138" fill="#B8B3CC" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" xml:space="preserve">Fetching segment &#x27;news&#x27;...</text>
+  <text x="24" y="158" fill="#B8B3CC" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" xml:space="preserve">Fetching segment &#x27;weather&#x27;...</text>
+  <text x="24" y="178" fill="#B8B3CC" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" xml:space="preserve">Fetching segment &#x27;watchlist&#x27;...</text>
+  <text x="24" y="198" fill="#B8B3CC" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" xml:space="preserve">Fetching segment &#x27;almanac&#x27;...</text>
+  <text x="24" y="218" fill="#B8B3CC" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" xml:space="preserve">Fetching segment &#x27;sayings&#x27;...</text>
+  <text x="24" y="258" fill="#F6A65B" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" xml:space="preserve">=== DRY RUN: COMPOSED BRIEF ===</text>
+  <text x="24" y="278" fill="#F3EAD9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" xml:space="preserve"># Your Daily Me: writing brief</text>
+  <text x="24" y="318" fill="#F3EAD9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" xml:space="preserve">You write today&#x27;s episode of **Your Daily Me**, a personal morning podcast for you.</text>
+  <text x="24" y="338" fill="#F3EAD9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" xml:space="preserve">A voice model reads your script aloud **word for word**. Nobody edits it before it airs. </text>
+  <text x="24" y="358" fill="#F3EAD9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" xml:space="preserve">Write the way a good radio host talks: warm, clear, concrete, and conversational.</text>
+  <text x="24" y="398" fill="#F3EAD9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" xml:space="preserve">## Universal script format &amp; writing for the ear</text>
+  <text x="24" y="418" fill="#B8B3CC" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" xml:space="preserve">... [truncated]</text>
+  <text x="24" y="458" fill="#F6A65B" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" xml:space="preserve">=== DRY RUN: DAILY PROMPT ===</text>
+  <text x="24" y="478" fill="#F3EAD9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" xml:space="preserve">Today is Thursday, December 17, 2026.</text>
+  <text x="24" y="498" fill="#F3EAD9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" xml:space="preserve">Write today&#x27;s episode of Your Daily Me.</text>
+  <text x="24" y="518" fill="#F3EAD9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" xml:space="preserve">Required opening words (use verbatim): Good morning. It&#x27;s Thursday, December seventeenth. </text>
+  <text x="24" y="538" fill="#F3EAD9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" xml:space="preserve">This is Your Daily Me, made this morning, just for you.</text>
+  <text x="24" y="558" fill="#F3EAD9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" xml:space="preserve">Required sign-off (use verbatim at the very end): That&#x27;s Your Daily Me. Until next time.</text>
+  <text x="24" y="598" fill="#F3EAD9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" xml:space="preserve">## Segment inputs for today</text>
+  <text x="24" y="638" fill="#F3EAD9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" xml:space="preserve">### news</text>
+  <text x="24" y="658" fill="#F3EAD9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" xml:space="preserve">#### Technology</text>
+  <text x="24" y="678" fill="#F3EAD9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" xml:space="preserve">- [Ars Technica] LG TV firmware suggests performance tuned for reviews site, not real-life </text>
+  <text x="24" y="698" fill="#F3EAD9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" xml:space="preserve">content (2026-12-16 19:46 UTC) | URL: https://arstechnica.com/gadgets/2026/12/lg-tv-firmware</text>
+  <text x="24" y="718" fill="#F3EAD9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" xml:space="preserve">-suggests-performance-tuned-for-reviews-site-not-real-life-content/ — LG explains why its TV</text>
+  <text x="24" y="738" fill="#F3EAD9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" xml:space="preserve"> firmware mentions reviews-site &quot;RTINGS.&quot;</text>
+  <text x="24" y="758" fill="#F3EAD9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" xml:space="preserve">- [Ars Technica] Russia lured foreigners to fight in Ukraine using Silicon Valley&#x27;s AI tools</text>
+  <text x="24" y="778" fill="#F3EAD9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" xml:space="preserve"> (2026-12-16 18:47 UTC) | URL: https://arstechnica.com/ai/2026/12/russia-used-anthropic-open</text>
+  <text x="24" y="798" fill="#F3EAD9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" xml:space="preserve">ai-and-meta-tools-to-recruit-foreigners-for-putins-war/ — US tech firms found Russian </text>
+  <text x="24" y="818" fill="#F3EAD9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" xml:space="preserve">recruiters using their AI and social media tools.</text>
+  <text x="24" y="838" fill="#F3EAD9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" xml:space="preserve">- [Ars Technica] Google’s hard stance on AI search in schools just cost it $1 billion </text>
+  <text x="24" y="858" fill="#F3EAD9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" xml:space="preserve">(2026-12-16 17:49 UTC) | URL: https://arstechnica.com/tech-policy/2026/12/google-will-pay-1b</text>
+  <text x="24" y="878" fill="#F3EAD9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" xml:space="preserve">-ftc-settlement-let-kids-opt-out-of-ai-in-schools/ — FTC gets Google to cave to parents’ </text>
+  <text x="24" y="898" fill="#F3EAD9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" xml:space="preserve">demands on AI search in schools.</text>
+  <text x="24" y="918" fill="#B8B3CC" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" xml:space="preserve">... [truncated]</text>
+</svg>

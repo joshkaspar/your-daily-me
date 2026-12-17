@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 376" width="980" height="376" role="img" aria-labelledby="title desc">
+  <title id="title">Your Daily Me episode pipeline</title>
+  <desc id="desc">core/run.py reads my/show.yaml and runs Fetch, Write, Check (with rewrite passes up to max_passes), Update state, Voice and master (with optional Whisper check), and Publish, producing episodes/YYYY-MM-DD.txt, state/, episodes/YYYY-MM-DD.mp3, and feed.xml.</desc>
+  <rect x="1" y="1" width="978" height="374" rx="16" fill="#1B1D3A" stroke="#5A5F8C" stroke-opacity="0.55" stroke-width="1.5"/>
+  <rect x="24" y="20" width="932" height="42" rx="10" fill="#23264A" stroke="#5A5F8C" stroke-opacity="0.45"/>
+  <text x="42" y="46" fill="#FFE6A8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700">core/run.py</text>
+  <text x="148" y="46" fill="#F3EAD9" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">reads</text>
+  <text x="190" y="46" fill="#8EC5E8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="600">my/show.yaml</text>
+  <text x="298" y="46" fill="#B8B3CC" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12.5">(show settings, segment order, writer / voice / publish adapters)</text>
+  <rect x="24" y="86" width="142" height="112" rx="11" fill="#23264A" stroke="#5A5F8C" stroke-opacity="0.6" stroke-width="1.2"/>
+  <rect x="24" y="86" width="142" height="4" rx="2" fill="#8EC5E8"/>
+  <text x="35" y="112" fill="#8EC5E8" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="700">1. Fetch</text>
+  <text x="35" y="135" fill="#F3EAD9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.8">segments/&lt;n&gt;/fetch.py</text>
+  <text x="35" y="154" fill="#B8B3CC" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="11.2">feeds, forecast,</text>
+  <text x="35" y="173" fill="#B8B3CC" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="11.2">almanac, lists</text>
+  <rect x="182" y="86" width="142" height="112" rx="11" fill="#23264A" stroke="#5A5F8C" stroke-opacity="0.6" stroke-width="1.2"/>
+  <rect x="182" y="86" width="142" height="4" rx="2" fill="#FFE6A8"/>
+  <text x="193" y="112" fill="#FFE6A8" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="700">2. Write</text>
+  <text x="193" y="135" fill="#F3EAD9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.8">adapters/writer/&lt;n&gt;</text>
+  <text x="193" y="154" fill="#B8B3CC" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="11.2">brief + daily prompt</text>
+  <text x="193" y="173" fill="#B8B3CC" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="11.2">drafts one script</text>
+  <line x1="168" y1="142" x2="174" y2="142" stroke="#B8B3CC" stroke-width="1.6"/>
+  <polygon points="180,142 174,138.2 174,145.8" fill="#B8B3CC"/>
+  <rect x="340" y="86" width="142" height="112" rx="11" fill="#23264A" stroke="#5A5F8C" stroke-opacity="0.6" stroke-width="1.2"/>
+  <rect x="340" y="86" width="142" height="4" rx="2" fill="#F28B82"/>
+  <text x="351" y="112" fill="#F28B82" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="700">3. Check</text>
+  <text x="351" y="135" fill="#F3EAD9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.8">core/check.py +</text>
+  <text x="351" y="154" fill="#B8B3CC" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.8">segments/&lt;n&gt;/check.py</text>
+  <text x="351" y="173" fill="#B8B3CC" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.8">minor / fatal rules</text>
+  <line x1="326" y1="142" x2="332" y2="142" stroke="#B8B3CC" stroke-width="1.6"/>
+  <polygon points="338,142 332,138.2 332,145.8" fill="#B8B3CC"/>
+  <rect x="498" y="86" width="142" height="112" rx="11" fill="#23264A" stroke="#5A5F8C" stroke-opacity="0.6" stroke-width="1.2"/>
+  <rect x="498" y="86" width="142" height="4" rx="2" fill="#B9A3E3"/>
+  <text x="509" y="112" fill="#B9A3E3" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="700">4. Update state</text>
+  <text x="509" y="135" fill="#F3EAD9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.8">segments/&lt;n&gt;/after.py</text>
+  <text x="509" y="154" fill="#B8B3CC" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="11.2">records used items</text>
+  <text x="509" y="173" fill="#B8B3CC" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.8">in state/</text>
+  <line x1="484" y1="142" x2="490" y2="142" stroke="#B8B3CC" stroke-width="1.6"/>
+  <polygon points="496,142 490,138.2 490,145.8" fill="#B8B3CC"/>
+  <rect x="656" y="86" width="142" height="112" rx="11" fill="#23264A" stroke="#5A5F8C" stroke-opacity="0.6" stroke-width="1.2"/>
+  <rect x="656" y="86" width="142" height="4" rx="2" fill="#F6A65B"/>
+  <text x="667" y="112" fill="#F6A65B" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="700">5. Voice &amp; master</text>
+  <text x="667" y="135" fill="#F3EAD9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.8">adapters/voice/&lt;n&gt;</text>
+  <text x="667" y="154" fill="#B8B3CC" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.8">core/render.py</text>
+  <text x="667" y="173" fill="#B8B3CC" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="11.2">−16 LUFS, 96k MP3</text>
+  <line x1="642" y1="142" x2="648" y2="142" stroke="#B8B3CC" stroke-width="1.6"/>
+  <polygon points="654,142 648,138.2 648,145.8" fill="#B8B3CC"/>
+  <rect x="814" y="86" width="142" height="112" rx="11" fill="#23264A" stroke="#5A5F8C" stroke-opacity="0.6" stroke-width="1.2"/>
+  <rect x="814" y="86" width="142" height="4" rx="2" fill="#8EC5E8"/>
+  <text x="825" y="112" fill="#8EC5E8" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="700">6. Publish</text>
+  <text x="825" y="135" fill="#F3EAD9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.8">adapters/publish/&lt;n&gt;</text>
+  <text x="825" y="154" fill="#B8B3CC" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="11.2">gh-pages-rss</text>
+  <text x="825" y="173" fill="#B8B3CC" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.8">updates feed.xml</text>
+  <line x1="800" y1="142" x2="806" y2="142" stroke="#B8B3CC" stroke-width="1.6"/>
+  <polygon points="812,142 806,138.2 806,145.8" fill="#B8B3CC"/>
+  <path d="M 411 200 L 411 224 L 253 224 L 253 206" fill="none" stroke="#F28B82" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <polygon points="253,201 249.2,207 256.8,207" fill="#F28B82"/>
+  <text x="332" y="242" text-anchor="middle" fill="#F28B82" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="11">rewrite pass on check problems (up to max_passes, default 3)</text>
+  <text x="727" y="226" text-anchor="middle" fill="#F6A65B" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="10.8">optional Whisper audio check</text>
+  <text x="727" y="241" text-anchor="middle" fill="#B8B3CC" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2">(whisper_url)</text>
+  <line x1="332" y1="250" x2="332" y2="281" stroke="#5A5F8C" stroke-width="1.2" stroke-dasharray="3 3"/>
+  <rect x="170" y="284" width="224" height="64" rx="10" fill="#2C3058" stroke="#5A5F8C" stroke-opacity="0.55"/>
+  <text x="184" y="310" fill="#FFE6A8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="600">episodes/YYYY-MM-DD.txt</text>
+  <text x="184" y="330" fill="#B8B3CC" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="11.2">checked episode script</text>
+  <line x1="569" y1="200" x2="569" y2="281" stroke="#5A5F8C" stroke-width="1.2" stroke-dasharray="3 3"/>
+  <rect x="456" y="284" width="162" height="64" rx="10" fill="#2C3058" stroke="#5A5F8C" stroke-opacity="0.55"/>
+  <text x="470" y="310" fill="#B9A3E3" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="600">state/</text>
+  <text x="470" y="330" fill="#B8B3CC" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="11.2">segment memory</text>
+  <line x1="806" y1="200" x2="806" y2="281" stroke="#5A5F8C" stroke-width="1.2" stroke-dasharray="3 3"/>
+  <rect x="640" y="284" width="316" height="64" rx="10" fill="#2C3058" stroke="#5A5F8C" stroke-opacity="0.55"/>
+  <text x="654" y="310" fill="#8EC5E8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="600">episodes/YYYY-MM-DD.mp3  →  feed.xml</text>
+  <text x="654" y="330" fill="#B8B3CC" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="11.2">mastered audio &amp; RSS feed</text>
+</svg>

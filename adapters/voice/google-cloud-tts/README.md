@@ -10,7 +10,7 @@ Rendered with the default `broadcast` mastering chain (`core/render.py`, fixed d
 
 | Voice | Sample |
 |---|---|
-| **en-US-Chirp3-HD-Kore** *(default)* | [samples/kore.mp3](samples/kore.mp3) |
+| **en-US-Chirp3-HD-Kore** *(example config voice; `synthesize.py` defaults to `en-US-Chirp3-HD-Aoede` when unset)* | [samples/kore.mp3](samples/kore.mp3) |
 | **en-US-Chirp3-HD-Charon** | [samples/charon.mp3](samples/charon.mp3) |
 
 *(Compare with [adapters/voice/gemini-tts/README.md](../gemini-tts/README.md) to hear the same voices with `speech_metadata.style` control.)*
@@ -19,7 +19,7 @@ Rendered with the default `broadcast` mastering chain (`core/render.py`, fixed d
 
 1. In Google Cloud Console, create or select a project with billing enabled and enable the **Cloud Text-to-Speech API**.
 2. Go to **APIs & Services → Credentials → + Create Credentials → API key** (no OAuth consent screen needed). Set **Application restrictions** to **None**, and under **API restrictions** restrict the key to **Cloud Text-to-Speech API**.
-3. Add the key as `GOOGLE_TTS_API_KEY` in your `.env` or GitHub Actions secrets.
+3. Export the key as `GOOGLE_TTS_API_KEY` in your shell (or add it to GitHub Actions secrets). If you keep keys in a local `.env` file, source it first (`set -a; source .env; set +a`; automatic `.env` loading is tracked in [issue #2](https://github.com/joshkaspar/ydm-public/issues/2)).
 
 ## Preventing Surprise Charges (Recommended)
 

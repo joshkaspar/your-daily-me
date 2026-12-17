@@ -2,6 +2,10 @@
 
 ## Top Priority (Next Feature)
 - [ ] Build `segments/kagi-news/` (or JSON support in `segments/news/`) reading Kagi News structured JSON (`https://news.kagi.com/<category>.json`) for multi-source `short_summary`, `talking_points`, `quote`, and balanced `perspectives` (see `kagisearch/kite-public`)
+- [ ] Backport private `your-daily-me` improvements into `ydm-public` (and verify parity before launch):
+  - `core/render.py`: strict `just_a_number()` Whisper drift check (Dec 5 — only excuse digit mismatches when every script word in the run is a number word), `last_quiet()` pause-boundary cut (Dec 14 — prevent pauses from stranding a sentence's final word), and one-take gap patching (`0f7abb7`)
+  - `core/check.py` + `segments/sayings/brief.md`: closing lead-in anti-spoiler check and brief rule (Dec 14 — stop the writer from repeating half the quote when introducing it)
+  - `segments/news/` + `segments/watchlist/`: 72-hour Monday lookback option and 5-weekday watchlist rotation for Mon–Fri schedules (`0af19a8`)
 
 ## Voice & Audio Quality
 - [x] Research free CPU-only & free-tier cloud TTS options for GitHub Actions (skip `edge-tts` due to GHA IP 403s; top local: Gradium Phonon 31M `ptts` + tuned `kokoro-onnx`; top card-free cloud: Deepgram Aura-2 & Gemini TTS)

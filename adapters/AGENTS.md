@@ -20,6 +20,18 @@ Adapters plug infrastructure into `core/` without touching `core/`. Valid roles:
    - **`publish/publish.py`**: Reads JSON on stdin (`{show, episode, config, my_dir, repo_root}`) and publishes the MP3.
    - **`schedule/README.md`**: Setup guide + workflow/unit/plist template files.
 
+## What the validator enforces
+
+- `manifest.yaml` has `name`, `role`, `description` and `author`. `name` and `role` match the folder path. (`hardware` and `env_vars` are expected by this contract but not checked.)
+- The role's entrypoint and `example_config.yaml` exist.
+- Python files follow the same rules as segments: they compile, use only the standard library plus `allowed_imports:`, have no bare `# type: ignore`, and contain no personal paths, keys or emails.
+
+CI also runs `ruff` and `pyright`.
+
+## Time limits
+
+Writer 900 s, voice synthesis 1800 s, publish 300 s.
+
 ## Before Opening a PR
 
 Run `python3 core/validate.py` and confirm zero errors.

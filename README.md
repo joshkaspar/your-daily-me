@@ -2,64 +2,72 @@
 
 # Your Daily Me
 
-A modular, agent-customizable morning podcast for an audience of one.
+Set up your own fully automatic daily podcast. It writes each episode from news sources you choose, names the source of each news story, and checks its own script before voicing it. Run it free in the cloud or on your own hardware.
 
-Fork the repo, point your coding agent at it, and build a daily 8–10 minute podcast tailored to your beats, weather, interests, hardware, and hosting — then contribute your new segments or hardware setups back so everyone benefits.
+[![Validate Contracts](https://github.com/joshkaspar/ydm-public/actions/workflows/validate.yml/badge.svg)](https://github.com/joshkaspar/ydm-public/actions/workflows/validate.yml)
+[![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue.svg)](LICENSE)
 
-## Quick Start
+**It's not a podcast player.** It doesn't find existing shows or audio. Each morning it writes and voices a brand-new episode for an audience of one: you.
 
-### Option A: No Terminal Required (Claude Code Web / Codex Web)
-1. **Fork** this repository on GitHub.
+You choose the segments (news, weather, an almanac story, your watchlist, a closing saying), the episode length (about 5 to 15 minutes), the voice and where it runs. You customize it by talking to a coding agent. You don't have to edit code yourself.
+
+## Quick start (no terminal)
+
+You need a GitHub account and one free writer API key, such as a Gemini key. You don't need a credit card or a computer that stays on.
+
+1. **Fork** this repository.
 2. Open your fork in **Claude Code on the web** or **Codex Web** and paste:
    > `Read .agents/skills/setup/SKILL.md and help me set up my daily podcast.`
-3. Merge the PR your agent opens on your fork.
-4. In your fork's **Settings → Secrets and variables → Actions**, add your writer API key (default: `GEMINI_API_KEY`; also supports `OPENAI_API_KEY` or `ANTHROPIC_API_KEY`).
-5. Enable **Settings → Pages** → **Deploy from a branch** → `gh-pages` / `/ (root)`, then trigger **Actions → Daily Podcast → Run workflow**.
-6. Subscribe in any podcast app to `https://<your-username>.github.io/<your-repo>/feed.xml`.
+3. **Merge the pull request** the agent opens in your own fork. Never send it to the original project: it contains your personal settings.
+4. In **Settings → Secrets and variables → Actions**, add your writer key (for example `GEMINI_API_KEY`).
+5. In **Settings → Pages**, choose **Deploy from a branch** → `gh-pages` / `/ (root)`.
+6. Run **Actions → Daily Podcast → Run workflow** to make your first episode now.
+7. Subscribe in any podcast app to `https://<your-username>.github.io/<your-repo>/feed.xml`.
 
-### Option B: Local CLI / Coding Agent
-1. Fork and clone the repo.
-2. Run the **`setup` skill** (`.agents/skills/setup/SKILL.md`) with your coding agent — or manually copy `my.example/` to `my/` and `adapters/schedule/github-actions/daily.yml` to `.github/workflows/daily.yml`.
-3. Test locally without spending API credits:
-   ```bash
-   pip install -r requirements.txt
-   python3 core/validate.py
-   python3 core/run.py --config my.example/show.yaml --dry-run
-   ```
-4. Commit `my/` and `.github/workflows/daily.yml` to your fork, add your API key in GitHub Secrets, and enable GitHub Pages.
+After that, a new episode arrives every morning.
 
-> **Privacy note:** Free GitHub Pages sites are public. Keep personal details in your show config light, or swap in a private publish adapter.
+> **Privacy:** On a free GitHub account, GitHub Pages sites are public, so anyone with the link can find and listen to your feed. The feed exposes your topics and listener name, and a public fork also exposes your `my/` files. Keep personal details out of your show. See [who can see your show](adapters/publish/gh-pages-rss/README.md#who-can-see-your-show).
 
-## Choosing a Voice & Cost Tier
+To **run it on your own machine**, check it before you commit, or see what cloud and local setups need, read **[the setup guide](docs/setup.md)**. This quick check uses no API credits:
 
-**[Listen to all voice samples side-by-side →](https://joshkaspar.github.io/ydm-public/)** (same 27-second script, same `-16 LUFS` broadcast mastering across every tier):
-- **Free local CPU:** [phonon-31m samples](adapters/voice/phonon-31m/README.md) (`Juniper`, `Miles`, `Bryony`, `Edwin`)
-- **Card-free cloud (same Gemini key):** [gemini-tts samples](adapters/voice/gemini-tts/README.md) (`Kore`, `Charon` with `speech_metadata.style`)
-- **Card-free cloud ($200 credit):** [deepgram-aura samples](adapters/voice/deepgram-aura/README.md) (`Thalia`, `Neptune`)
-- **Permanent 1M/mo cloud (GCP billing):** [google-cloud-tts samples](adapters/voice/google-cloud-tts/README.md) (`Chirp 3: HD Kore`, `Charon`)
+```bash
+python3 core/validate.py
+python3 core/run.py --config my.example/show.yaml --dry-run
+```
 
-| Tier | Writer + Voice | Cost & Setup |
-|---|---|---|
-| **Free local default (1 key, no card)** | `cloud-api` (`GEMINI_API_KEY`) + `phonon-31m` (`Juniper`) | Runs CPU-only on GitHub Actions (~1.5–3 min), Mac, Linux, or Raspberry Pi; no voice API key or credit card. |
-| **Card-free cloud voice (1–2 keys, no card)** | `cloud-api` + `gemini-tts` *(same key, auto-falls back to `phonon-31m`)* or `deepgram-aura` *(no-card $200 credit = ~15–31 months)* | Warmer cloud prosody with zero billing risk. |
-| **Permanent cloud free tier (billing card)** | `cloud-api` + `google-cloud-tts` | 1M free Chirp 3: HD / Neural2 chars/month ongoing (~2× a daily 14-min show). Requires a GCP billing account. |
-| **Fully local hardware** | `cloud-api` pointing at Ollama / `mlx_lm.server` / `llama-server` + `phonon-31m` (or local GPU TTS) | Zero ongoing API costs and full privacy. |
+## Choosing a voice and writer
 
-## How It Works
+**[Listen to every voice side by side →](https://joshkaspar.github.io/ydm-public/)** Every sample reads the same script, mastered to the same loudness.
 
-1. **`my/show.yaml`** defines your show: which **segments** to include (any subset, in any order) and which **adapters** (writer LLM, voice TTS, publisher) to use.
-2. **`core/run.py`** fetches deterministic data for each segment, composes a single writing brief, runs your writer adapter with automatic `check.py` ear-writing passes, renders a broadcast-mastered MP3 (`-16 LUFS`) via `core/render.py`, and publishes it via your publish adapter.
-3. **Procedural podcast cover:** Every show gets a unique cover icon generated from its segment lineup and word weights via [icons/ydm_icon.py](icons/ydm_icon.py), with 13 built-in palettes (`dawn`, `dracula`, `nord`, `catppuccin-mocha`, `gruvbox`, `tokyo-night`, `solarized`, `dark-modern`, `risograph`, `tomorrow-night`, `chinese-colors`, `rose-pine-dawn`, `one-dark` — preview in [icons/preview/terminal-palettes.png](icons/preview/terminal-palettes.png)).
-4. **Zero core edits for extensions:** Every segment (`segments/<name>/`) and adapter (`adapters/<role>/<name>/`) is a self-contained folder validated by `core/validate.py` (including offline `fixture.json` tests, AST stdlib import allowlists, `ruff`, and `pyright`).
+- **Local CPU, free, no key:** [`phonon-31m`](adapters/voice/phonon-31m/README.md) (the default) or [`kokoro-onnx`](adapters/voice/kokoro-onnx/README.md). Both run on GitHub's free runners.
+- **Cloud, no credit card:** [`gemini-tts`](adapters/voice/gemini-tts/README.md) (reuses your Gemini key; can fall back to a local voice if you set `fallback_adapter`) or [`deepgram-aura`](adapters/voice/deepgram-aura/README.md) (starter credit).
+- **Cloud, billing account required:** [`google-cloud-tts`](adapters/voice/google-cloud-tts/README.md) (monthly free allowance) or [`openai-tts`](adapters/voice/openai-tts/README.md) (paid, or any OpenAI-compatible TTS server).
 
-## Built-In Agent Skills
+**The writer** can use OpenAI, Anthropic or Gemini, or a local server such as Ollama, `mlx_lm.server` or `llama-server` through `base_url`. With a local server and a local voice, writing and voicing cost nothing and stay on your machine. Fetching sources and publishing still use the internet.
 
-Invoke these with your coding agent (`.agents/skills/`):
+## How it works
 
-- **`setup`** — Interviews you (voice samples first, then target length, segments, watchlist, and icon palette) and generates `my/` + your personalized cover.
-- **`update`** — Pulls upstream changes, previews newly contributed segments/adapters/palettes, and merges safely without touching `my/`.
-- **`contribute`** — Scrubs personal data, checks for duplicate PRs, verifies contracts/catalog, and opens a clean upstream PR.
-- **`audit`** — Runs a read-only, subtraction-focused code quality audit on a single directory against `AGENTS.md`.
+`my/show.yaml` lists your segments and adapters (writer, voice, publisher). Each morning `core/run.py`:
+
+1. fetches each segment's material
+2. sends that material to the writer to draft one script
+3. checks the script and sends it back for a rewrite when checks flag problems
+4. voices the script
+5. masters the audio to −16 LUFS
+6. publishes the episode to your feed
+
+For the details, see [how an episode gets made](docs/how-it-works.md).
+
+The `setup` skill also draws custom cover art from your segment lineup (regenerate it by hand if you change segments). See the [cover-art guide](icons/README.md) for how the generator works and which palettes you can choose.
+
+## Built-in agent skills
+
+Ask your coding agent to run these skills from `.agents/skills/`:
+
+- **`setup`**: interviews you (hardware and voice first, then length, segments and cover palette), then writes `my/`, your cover and the daily workflow.
+- **`update`**: pulls changes from this repository, previews what's new, and merges without touching `my/`.
+- **`contribute`**: scrubs personal data from a new segment, adapter or palette, checks for duplicate PRs, and opens a PR upstream.
+- **`audit`**: runs a read-only code-quality pass over one directory and reports a numbered list of things to cut.
 
 ## Catalog
 
@@ -89,14 +97,16 @@ Invoke these with your coding agent (`.agents/skills/`):
 | `schedule` | [`github-actions`](adapters/schedule/github-actions/) | Runs your daily podcast on a cron schedule in GitHub Actions — zero local hardware required. | GitHub Actions free tier (Ubuntu runner) | @joshkaspar |
 <!-- CATALOG:END -->
 
-## Contributing Segments & Setups
+## Contributing
 
-Built a new segment (sports, gardening, deals, horoscopes) or got Your Daily Me running on new hardware (Mac mini Apple Silicon MLX, Raspberry Pi, 8–12GB GPU, self-hosted TTS, Cloudflare R2)?
+Built a new segment, or got the show running on new hardware? Every segment (`segments/<name>/`) and adapter (`adapters/<role>/<name>/`) is a self-contained folder, so you don't need to edit `core/`.
 
-1. Check open [`help wanted` issues](https://github.com/joshkaspar/ydm-public/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22) for wanted community adapters and segments.
-2. Follow [AGENTS.md](AGENTS.md), [segments/AGENTS.md](segments/AGENTS.md) (including a deterministic `fixture.json` for `fetch.py`), or [adapters/AGENTS.md](adapters/AGENTS.md) — no edits to `core/` required.
-3. Run the `contribute` skill (or `python3 core/validate.py --update-catalog`, `ruff`, and `pyright`) and open a PR with sanitized real output and human sign-off.
+1. Check the open [`help wanted` issues](https://github.com/joshkaspar/ydm-public/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22).
+2. Follow [AGENTS.md](AGENTS.md) and [segments/AGENTS.md](segments/AGENTS.md) or [adapters/AGENTS.md](adapters/AGENTS.md). A segment needs a deterministic `fixture.json` for its `fetch.py`.
+3. Run the `contribute` skill, or check your changes by hand: `python3 core/validate.py --update-catalog`, then `ruff` and `pyright` (CI runs all three), and open a PR.
+
+A PR that touches `core/`, `my/`, `.env` files or `.github/workflows/` fails CI until a maintainer adds the `core-approved` label.
 
 ## License
 
-Licensed under the [GNU Affero General Public License v3.0](LICENSE) (AGPL-3.0). Personal use and forks are completely free; if you modify and run Your Daily Me as a hosted service for others, you must make your modified source code available under the same license.
+[GNU Affero General Public License v3.0](LICENSE) (AGPL-3.0). Personal use and forks are free. If you run a modified version as a hosted service for others, you must share your modified source code under the same license.

@@ -7,11 +7,43 @@ module kinds.
 
 ![banner](banner/banner.png)
 
+## Make your show's cover
+
+Your show's cover is the same design, drawn from your own segment lineup:
+one wave per segment, in the order they play, in the palette you pick. The
+`setup` skill makes it for you once, while it sets up your show, and saves it
+as `my/cover.png`. The feed uses `my/cover.png` first, then `my/cover.jpg`, then
+the stock cover in `icons/your-daily-me/cover/` (`publish.py`).
+
+**Nothing regenerates it when you change your segments.** If you add, remove or
+reorder segments, or want another palette, make it again:
+
+```bash
+python3 icons/ydm_icon.py icon --palette nord \
+  --modules news:1150,weather:125,almanac:250,sayings:50 \
+  --bleed --size 3000 --png my/cover.png
+```
+
+- `--modules` lists your segments in episode order. Add `:words` to give a
+  segment's weight (its words per episode); without it the midpoint of the
+  segment's usual length is used.
+- `--palette` takes a preset name (see [the palettes](#the-dawn-palette)) or
+  your own JSON file. `icons/preview/terminal-palettes.png` shows them side by side.
+- PNG output needs Pillow (`pip install pillow`), which `requirements.txt` does
+  not include ([issue #8](https://github.com/joshkaspar/ydm-public/issues/8)).
+  Without it, `--svg my/cover.svg` still works, but the feed ignores SVG covers,
+  so the show would use the stock cover.
+- `python3 icons/ydm_icon.py report --modules ...` prints the colours and checks
+  the result (contrast, distinct waves, sun brightest). It exits 1 on a problem.
+
+The rest of this page is how the icon is drawn, for choosing between palettes
+and for contributors.
+
 ## The rule for user icons
 
 A show's icon is generated from its **palette** and its **ordered module list**
-(from `show.yaml`), never from a day's episode, so it does not change each
-morning.
+(the segments in your `show.yaml`, as you pass them to `--modules`), never from a
+day's episode, so it does not change each morning.
 
 | Part | Rule |
 |---|---|
@@ -19,7 +51,7 @@ morning.
 | One wave per module | In episode order, **first module nearest the sun**, last at the bottom. Thin gaps in the gap colour separate the waves. |
 | Colour | Each module kind has a fixed palette slot: **news, weather, almanac (story), your interests (watchlist), quote (sayings)**, plus a spare slot for any other kind and for the merged wave. The banner uses the same slots, so it works as a key. |
 | Repeated kind | The first keeps the slot colour; the 2nd is toned darker (toward the background), the 3rd lighter (toward the sun), then smaller steps each way. Up to three of a kind stay distinct (except three quotes); `report` flags anything closer. |
-| Thickness | Scaled sublinearly (`words^0.4`) from each module's runtime share so long segments don't crowd short ones, with a **minimum of 13%** of the wave area. Give a weight as `kind:words` (`news:1150`); without one, the midpoint of the segment's `default_words` is used. |
+| Thickness | Scaled sublinearly (`words^0.4`) from each module's runtime share so long segments don't crowd short ones, with a **minimum of 13%** of the wave area. The first version was linear, and the news segment crowded out the others, worse once a show had five or six waves; the exponent keeps thickness in proportion to length while every colour stays visible at any module count. Give a weight as `kind:words` (`news:1150`); without one, the midpoint of the segment's `default_words` is used. |
 | Maximum | **Five waves.** With more modules, the first four stay and all the rest merge into ONE last wave (their weights add, spare colour). |
 | Sun | The palette's `sun` colour, never varies. It sits low, **rising from behind the top wave**: about its bottom third is hidden by the wave (in the full icon, the small variant and the banner tile alike). It must be the brightest colour in the image. |
 | Checks | Every wave holds **at least 3:1** against the background and the banner tile (lightness moves if needed, hue kept); every pair of wave colours and the sun stay **at least 15 apart (CIE76 ΔE)**, so they stay distinct at 64 px; the sun is the brightest. `report` prints all of it and exits 1 on a problem. |
@@ -67,7 +99,7 @@ palette preset:
 4. **Keep `sun` the brightest colour in the palette** (higher luminance than
    every wave accent). Verify every new preset with `ydm_icon.py report`.
 
-## Use it
+## Other commands (contributors)
 
 ```bash
 python3 icons/ydm_icon.py icon   --modules news:1150,weather:125,almanac:250,sayings:50 --svg icon.svg --png icon.png --size 512
@@ -148,9 +180,9 @@ Wiring for this repo:
 
 - **GitHub:** repo avatar = `your-daily-me/icon-1024.png`; Settings > Social
   preview = `banner/banner.png`; README top = `![](icons/banner/banner-wide.png)`.
-- **Podcast feed:** use `your-daily-me/cover/cover-3000.png` as the default
-  cover (TODO.md still lists "Make a new cover logo"); a show's own cover is
-  `ydm_icon.py icon --bleed --size 3000` with its palette and modules.
+- **Podcast feed:** `your-daily-me/cover/cover-3000.png` is already the stock
+  cover that `publish.py` falls back to; a show's own cover is
+  `ydm_icon.py icon --bleed --size 3000` with its palette and modules (above).
 - **Web page / gh-pages:** paste `web/head.html` into `<head>`, copy `web/` to the site root.
 - **Linux:** copy `linux/hicolor/` to `~/.local/share/icons/` and the `.desktop` to `~/.local/share/applications/`.
 
