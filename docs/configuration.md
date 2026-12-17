@@ -118,7 +118,7 @@ Not read by `core/run.py`. Adding a `schedule:` block to `my/show.yaml` has no e
 
 - `my/watchlist.md` and `my/sayings.md`: personal lists read by the `watchlist` and `sayings` segments.
 - `my/theme.mp3` *(optional)*: custom intro/sting/outro music used when `adapters.voice.music` is `"intro_outro"`.
-- Cover art: procedurally generated from your segment lineup; see [icons/README.md](../icons/README.md) for how it works and which palettes are available.
+- `my/cover.png` *(optional)*: your show's cover art, drawn from your segment lineup by the `setup` skill. It is not regenerated when you change segments; see [icons/README.md](../icons/README.md) for how it works and which palettes are available.
 
 ## Environment variables and secrets
 

@@ -10,6 +10,8 @@ This repository is designed to be customized and extended by AI coding agents on
 - `adapters/` — Self-contained infrastructure plugins grouped by role (`writer/`, `voice/`, `publish/`, `schedule/`). Read `adapters/AGENTS.md` before adding or editing an adapter.
 - `my/` — The user's personal show configuration, watchlist, sayings, and episode scripts.
 - `my.example/` — Generic starter template copied to `my/` during setup.
+- `docs/` — Human-facing guides (setup, how it works, configuration, commands, troubleshooting) and the voice audition page.
+- `icons/` — The procedural cover-art generator and palettes.
 - `.agents/skills/` — User-invoked agent skills (`setup`, `contribute`, `update`, `audit`).
 
 ## Validation Commands
@@ -26,7 +28,7 @@ python3 core/run.py --config my.example/show.yaml --dry-run
 1. **Never modify `core/` when adding a new segment or adapter.** If a new feature genuinely requires a core change, open an issue first rather than bundling core edits into a plugin PR.
 2. **Never commit personal files (`my/`) in an upstream PR.** Keep personal configs, watchlists, locations, and episodes in the user's own fork.
 3. **Never hardcode personal paths (`/home/...`, `/Users/...`), API keys, or personal locations** inside `segments/` or `adapters/`. Always accept configuration via `my/show.yaml` and secrets via environment variables.
-4. **Never add heavy third-party dependencies** unless strictly necessary — prefer Python stdlib and `ffmpeg`.
+4. **Never add heavy third-party dependencies** unless strictly necessary — prefer Python stdlib and `ffmpeg`. `core/validate.py` enforces this: any non-stdlib import must be listed in the manifest's `allowed_imports`.
 5. **Never publish human-facing documentation without maintainer review.** Any documentation intended for humans (`README.md`, adapter setup guides, user-facing docs) must be reviewed by the maintainer before going public.
 
 ## Code Standards (Minimal & High-Signal)

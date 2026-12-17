@@ -46,7 +46,7 @@ The default voice, `phonon-31m`, runs on the CPU and needs no key. Cloud voices 
 
 The workflow runs every day at 10:00 UTC. To change the time, edit the `cron` line in `.github/workflows/daily.yml`. After each run, it commits the episode script and the sayings state back to your fork.
 
-> **Privacy:** on a free GitHub account, GitHub Pages sites are public, so anyone with the link can find your feed. Keep personal details in your show light, or use a private publish adapter.
+> **Privacy:** on a free GitHub account, GitHub Pages sites are public, so anyone with the link can find and listen to your feed. Your topics and listener name are public, and in a public fork so are your `my/` files. Keep personal details out of your show. See [who can see your show](../adapters/publish/gh-pages-rss/README.md#who-can-see-your-show).
 
 ## Local path
 

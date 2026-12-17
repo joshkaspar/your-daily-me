@@ -26,7 +26,7 @@ You need a GitHub account and one free writer API key, such as a Gemini key. You
 
 After that, a new episode arrives every morning.
 
-> **Privacy:** on a free GitHub account, GitHub Pages sites are public, so anyone with the link can find your feed. Keep personal details in your show light, or use a private publish adapter.
+> **Privacy:** on a free GitHub account, GitHub Pages sites are public, so anyone with the link can find and listen to your feed. Your topics and listener name are public, and in a public fork so are your `my/` files. Keep personal details out of your show. See [who can see your show](adapters/publish/gh-pages-rss/README.md#who-can-see-your-show).
 
 **Running it on your own machine**, or checking it before you commit, is covered in **[the setup guide](docs/setup.md)**. That guide also lists what each path needs. The quick check uses no API credits:
 
@@ -58,7 +58,7 @@ The writer works the same way. It can use OpenAI, Anthropic or Gemini, or a loca
 
 For the details, see [how an episode gets made](docs/how-it-works.md).
 
-Your show also gets its own cover art, generated from its segment lineup. See [icons/README.md](icons/README.md) for how it's drawn and which palettes you can choose.
+Your show gets its own cover art, drawn from its segment lineup when `setup` runs (regenerate it by hand if you change segments). See [icons/README.md](icons/README.md) for how it's drawn and which palettes you can choose.
 
 ## Built-in agent skills
 
