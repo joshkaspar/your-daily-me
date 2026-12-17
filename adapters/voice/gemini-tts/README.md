@@ -2,7 +2,7 @@
 
 > *Draft — pending maintainer review before public launch.*
 
-Cloud TTS via Google AI Studio's `gemini-3.8-flash-tts` Interactions API (stdlib-only, zero extra SDKs). Reuses the same `GEMINI_API_KEY` as the default `cloud-api` writer, with optional automatic fallback to `phonon-31m` on HTTP 429 / quota errors.
+Cloud TTS via Google AI Studio's `gemini-3.8-flash-tts` Interactions API (stdlib-only, zero extra SDKs). Reuses the same `GEMINI_API_KEY` as the default `cloud-api` writer, with optional automatic fallback (for example to `phonon-31m`) on any HTTP or network error when `fallback_adapter` is set.
 
 ## Curated Voice Samples
 

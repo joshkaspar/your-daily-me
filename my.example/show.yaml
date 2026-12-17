@@ -12,6 +12,7 @@ adapters:
     name: cloud-api
     provider: gemini
     model: gemini-3.5-flash-lite
+    # Each pass is another writer call. If episodes regularly need all of them, tweak the check or figure out what is sending them back and fix that, rather than raising this much higher.
     max_passes: 3
   voice:
     name: phonon-31m

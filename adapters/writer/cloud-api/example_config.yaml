@@ -3,5 +3,6 @@ writer:
   name: cloud-api
   provider: openai       # openai | anthropic | gemini
   model: gpt-4.1-mini    # or claude-sonnet-4-5, gemini-2.5-flash, etc.
+  # Each pass is another writer call. If episodes regularly need all of them, tweak the check or figure out what is sending them back and fix that, rather than raising this much higher.
   max_passes: 3
   # base_url: http://localhost:11434/v1  # optional: point at Ollama, OpenRouter, vLLM, or MLX
