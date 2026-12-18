@@ -37,7 +37,7 @@ from typing import Any
 import numpy as np
 import soundfile as sf  # pyright: ignore[reportMissingTypeStubs]
 
-from config import REPO_ROOT, load_show_config
+from config import REPO_ROOT, load_dotenv, load_show_config
 
 SR = 24000
 PAUSE_LINE = re.compile(r"^\s*\.\.\.\s*$", re.M)
@@ -187,6 +187,27 @@ def _cut(
     return _fade(a[i:j])
 
 
+NUMBER_WORDS = set(
+    """zero oh one two three four five six seven eight nine ten eleven twelve thirteen
+fourteen fifteen sixteen seventeen eighteen nineteen twenty thirty forty fifty sixty seventy eighty
+ninety hundred thousand million billion trillion point and a percent dollar dollars cent cents
+first second third fourth fifth sixth seventh eighth ninth tenth eleventh twelfth thirteenth
+fourteenth fifteenth sixteenth seventeenth eighteenth nineteenth twentieth thirtieth fortieth
+fiftieth sixtieth seventieth eightieth ninetieth hundredth thousandth millionth""".split()
+)
+
+
+def _just_a_number(script_run: list[str], heard_run: list[str]) -> bool:
+    """True when a mismatch is only a number written two ways: the script spells it out
+    ("eighteen thirty") and Whisper wrote digits ("1830"). Every script word must be a
+    number word, so a long skipped run that happens to end on a year isn't excused."""
+    return (
+        bool(script_run)
+        and any(c.isdigit() for w in heard_run for c in w)
+        and all(w in NUMBER_WORDS for w in script_run)
+    )
+
+
 def _check_drift(
     act: str, a: np.ndarray, whisper_url: str, max_drift: int
 ) -> tuple[list[str], float, tuple[float, float] | None]:
@@ -200,7 +221,7 @@ def _check_drift(
     if len(tail) and np.sqrt(np.mean(tail**2)) > 0.9 * 10 ** (-30 / 20):
         problems.append("take ends mid-word (the voice model stopped early)")
     for op, i1, i2, j1, j2 in sm.get_opcodes():
-        if op == "equal" or any(c.isdigit() for tok in hyp[j1:j2] for c in tok):
+        if op == "equal" or _just_a_number(ref[i1:i2], hyp[j1:j2]):
             continue
         if max(i2 - i1, j2 - j1) >= limit:
             problems.append(f'script "{" ".join(ref[i1:i2])[:80]}" / heard "{" ".join(hyp[j1:j2])[:80]}"')
@@ -407,6 +428,7 @@ def main() -> int:
     ap.add_argument("--config", default="my/show.yaml")
     args = ap.parse_args()
 
+    load_dotenv()
     cfg = load_show_config(args.config)
     render_episode(args.src, args.out, cfg)
     return 0

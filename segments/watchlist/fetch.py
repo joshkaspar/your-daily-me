@@ -92,8 +92,11 @@ def main() -> None:
         print(json.dumps({"prompt_data": "No watchlist configured; omit this section.", "meta": {"has_items": False}}))
         return
 
-    slot = day.toordinal() % 7
-    rotation = [x for i, x in enumerate(items) if i % 7 == slot]
+    if bool(cfg.get("weekdays_only", False)):
+        buckets, slot = 5, day.weekday() % 5
+    else:
+        buckets, slot = 7, day.toordinal() % 7
+    rotation = [x for i, x in enumerate(items) if i % buckets == slot]
     feeds = cfg.get("feeds", [])
     lookback = int(cfg.get("lookback_hours", 48))
     fixture_path = os.environ.get("YDM_FIXTURE")

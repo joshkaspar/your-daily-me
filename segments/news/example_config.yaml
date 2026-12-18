@@ -3,6 +3,7 @@ use: news
 words: [1000, 1300]
 config:
   max_items_per_feed: 5
+  # extra_sources: []  # optional extra outlet names recognized by check.py
   feeds:
     Technology:
       - https://feeds.arstechnica.com/arstechnica/index

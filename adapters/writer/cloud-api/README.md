@@ -12,7 +12,7 @@ Writes your daily episode script over HTTP using Python's standard library — n
 
 - Always set `model:` explicitly when using `gemini`, `anthropic`, or a local server — `write.py` defaults `model` to `gpt-4.1-mini` regardless of `provider`.
 - Any unknown `provider` value falls through to the `openai` (`/chat/completions`) format.
-- Use the provider-specific key name by default (`GEMINI_API_KEY`, `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`). Use `LLM_API_KEY` only for custom OpenAI-compatible endpoints (such as OpenRouter or Groq) where reusing `OPENAI_API_KEY` would clash. When set, `LLM_API_KEY` takes precedence over the provider key. See [docs/configuration.md](../../../docs/configuration.md#environment-variables-and-secrets) for the full env-var rules.
+- Use the provider-specific key name by default (`GEMINI_API_KEY`, `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`). Use `LLM_API_KEY` only for custom OpenAI-compatible endpoints (such as OpenRouter or Groq) where reusing `OPENAI_API_KEY` would clash. The provider key wins when both are set, except when `base_url` (or `LLM_BASE_URL`) is set: then `LLM_API_KEY` comes first, so your OpenAI key isn't sent to another company's server. See [docs/configuration.md](../../../docs/configuration.md#environment-variables-and-secrets) for the full env-var rules.
 
 ## Example configurations
 
@@ -73,7 +73,7 @@ You can also pass `base_url` via the `LLM_BASE_URL` environment variable (`show.
 
 ## Tips and caveats
 
-- **Cloud test note (`gemini-3.5-flash-lite`):** A full end-to-end run with `provider: gemini` (`gemini-3.5-flash-lite`) and `google-cloud-tts` completed in ~1.5 minutes for a 7.6-minute episode. Lighter cloud models can write stiffer, longer-sentence prose than larger models; tightening the ear-writing cues in the built-in brief is tracked in [issue #4](https://github.com/joshkaspar/ydm-public/issues/4).
+- **Cloud test note (`gemini-3.5-flash-lite`):** A full end-to-end run with `provider: gemini` (`gemini-3.5-flash-lite`) and `google-cloud-tts` completed in ~1.5 minutes for a 7.6-minute episode. Lighter cloud models can write stiffer, longer-sentence prose than larger models. The built-in brief asks for short sentences and short, attributed quotes, and the segment briefs include tone examples to steer them.
 - **Give local servers enough context.** With `fetch_articles: true`, fetched articles can add up to `8 × 4,500` characters (~9,000 tokens) on top of the brief and RSS digest. Avoid small default context windows (such as 2K–4K): either raise your server's context length or set `fetch_articles: false` (or lower `max_articles` and `max_chars_per_article`).
 - **Handle thinking/reasoning output on the server side.** `write.py` strips leading/trailing markdown code fences, but it does **not** strip `<think>...</think>` blocks from `content` (nor filter `"thought": true` parts on Gemini). Long reasoning traces can also exhaust output tokens or hit the 300-second HTTP timeout. Configure your local server to separate reasoning out of `content` (for example `llama-server --jinja` with a reasoning parser) or disable thinking.
 - **OpenAI path sends `temperature: 0.7`.** Models that reject custom `temperature` values on `/chat/completions` may return HTTP 400.

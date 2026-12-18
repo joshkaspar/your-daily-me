@@ -36,7 +36,7 @@ Each segment is a self-contained folder under `segments/<name>/`. Adding a segme
     - When `YDM_FIXTURE` is set in the environment, `fetch.py` must read `upstream` from that file instead of making network calls, and anchor any relative date/time cutoffs to `payload["day"]` (instead of `datetime.now()`) so fixtures stay deterministic forever.
     - `core/validate.py` verifies exit code `0`, valid JSON stdout with non-empty `prompt_data: str` and optional `meta: dict`, and all `expect_contains` substrings.
 - **`check.py`**: Segment-specific script validation.
-  - **stdin JSON**: `{"day", "episode_path", "text", "body", "sections", "config", "words", "meta", "state_dir", "my_dir", "repo_root"}`
+  - **stdin JSON**: `{"day", "episode_path", "text", "body", "sections", "config", "words", "merge_with_previous", "meta", "state_dir", "my_dir", "repo_root"}` (`merge_with_previous` is the resolved value: the show entry's setting, else the manifest's)
   - **stdout**: One problem description per line.
   - **exit code**: `0` = clean, `1` = fixable warning, `2` = fatal.
 - **`after.py`**: Post-write state update. Runs once the writer passes end, unless the check is fatal (exit `2`), so it also runs when `check.py` left warnings (exit `1`). If it fails, `core/run.py` prints a warning and carries on.

@@ -2,7 +2,7 @@ Report **five or six stories** from today's fetched feed digest. Variety matters
 
 1. **The lead** (about 250 words): the day's most consequential story from any beat.
 2. **Tech and AI: two stories at most**, and different in kind (not two corporate deals, not two routine product updates, not two stories about the same company).
-3. **The indicator** (about 250 to 300 words): one economic number or event, explained as a chain of cause and effect — what moved, why it moved, what it pushes on next, and who feels it. Pick the number with the most interesting *why*, not just the biggest headline.
+3. **The indicator** (about 250 to 300 words): one economic number or event, explained as a chain of cause and effect, in the spirit of NPR's *The Indicator* and *Planet Money* — what moved, why it moved, what it pushes on next, and who feels it. "Gas fell below four dollars" is the hook, not the story: the story is that winter blends and refinery schedules lower the price every autumn, that crude matters more, and why one diplomatic headline can undo it. Pick the number with the most interesting *why*, not just the biggest headline. Don't convert foreign units or currencies yourself; give the figure as the source does.
 4. **Science: one or two stories**, ideally a discovery where you can explain *how* they know.
 
 Rules:

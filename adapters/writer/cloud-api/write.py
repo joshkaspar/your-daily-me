@@ -232,25 +232,23 @@ def main() -> int:
     episode_path = Path(payload["episode_path"])
     pass_num = int(payload["pass_num"])
 
-    env_map = {
-        "openai": ("LLM_API_KEY", "OPENAI_API_KEY"),
-        "anthropic": ("LLM_API_KEY", "ANTHROPIC_API_KEY"),
-        "gemini": ("LLM_API_KEY", "GEMINI_API_KEY"),
-    }
-    api_key = ""
-    for var in env_map.get(provider, ("LLM_API_KEY", "OPENAI_API_KEY")):
-        if os.environ.get(var):
-            api_key = os.environ[var]
-            break
-
     default_urls = {
         "openai": "https://api.openai.com/v1",
         "anthropic": "https://api.anthropic.com",
         "gemini": "https://generativelanguage.googleapis.com",
     }
-    base_url = (
-        cfg.get("base_url") or os.environ.get("LLM_BASE_URL") or default_urls.get(provider, default_urls["openai"])
-    )
+    custom_url = cfg.get("base_url") or os.environ.get("LLM_BASE_URL")
+    base_url = custom_url or default_urls.get(provider, default_urls["openai"])
+
+    provider_keys = {"openai": "OPENAI_API_KEY", "anthropic": "ANTHROPIC_API_KEY", "gemini": "GEMINI_API_KEY"}
+    provider_key = provider_keys.get(provider, "OPENAI_API_KEY")
+    # A custom base_url may be a third-party server; never send it the provider's own key first.
+    lookup = ("LLM_API_KEY", provider_key) if custom_url else (provider_key, "LLM_API_KEY")
+    api_key = ""
+    for var in lookup:
+        if os.environ.get(var):
+            api_key = os.environ[var]
+            break
 
     system = payload["brief"]
     articles_cache = Path(tempfile.gettempdir()) / f"ydm-articles-{episode_path.stem}.txt"

@@ -7,7 +7,7 @@ Synthesizes speech via OpenAI's `/v1/audio/speech` API or any OpenAI-compatible 
 - **OpenAI cloud:** Export `OPENAI_API_KEY` (or add it to GitHub Actions secrets). Requires a funded OpenAI billing account.
 - **Local or custom OpenAI-compatible server:** Set `base_url` in `my/show.yaml` (or the `TTS_BASE_URL` environment variable) to your server's `/v1` endpoint. When no API key is set, the adapter omits the `Authorization` header so keyless local servers work out of the box. If your custom endpoint requires a key, set `TTS_API_KEY` so it doesn't clash with `OPENAI_API_KEY`.
 
-*(Note: `openai-tts` checks `TTS_API_KEY` before `OPENAI_API_KEY`, unlike the other cloud voice adapters; unifying that lookup order is tracked in [issue #3](https://github.com/joshkaspar/ydm-public/issues/3). See [docs/configuration.md](../../../docs/configuration.md#environment-variables-and-secrets) for details.)*
+*(Key order: with the default OpenAI URL, `OPENAI_API_KEY` comes first and `TTS_API_KEY` is the fallback. With a custom `base_url` or `TTS_BASE_URL`, `TTS_API_KEY` comes first, so your OpenAI key isn't sent to another server. See [docs/configuration.md](../../../docs/configuration.md#environment-variables-and-secrets).)*
 
 ## Example configurations
 

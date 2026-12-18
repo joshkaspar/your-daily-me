@@ -81,7 +81,7 @@ Required unless you pass `--skip-render`.
 | `phonon-31m` *(default)* | `voice` (`Juniper`, `Miles`, `Bryony`, `Edwin`), `lang` (`en`), optional `duration_delta` (`0.0`; negative = faster), `quant` (`f32`, `q8`), `threads` (`2`) |
 | `kokoro-onnx` | `voice` (e.g. `am_michael`, `af_heart`), `speed` (`1.0`), `lang` (`en-us`) |
 | `openai-tts` | `model` (`gpt-4o-mini-tts`, `tts-1`, `tts-1-hd`, or local model), `voice` (`onyx`, `alloy`, etc.), `speed` (`1.0`), optional `instructions`, optional `base_url` |
-| `gemini-tts` | `model` (`gemini-3.8-flash-tts`), `voice` (`Kore`, `Charon`, etc.), `style`, optional `fallback_adapter` (e.g. `phonon-31m`), `fallback_voice` (`Juniper`) |
+| `gemini-tts` | `model` (`gemini-3.8-flash-tts`), `voice` (`Kore`, `Charon`, etc.), `style`, optional `fallback_adapter` (e.g. `phonon-31m`), `fallback_voice` (`Juniper`). The fallback adapter gets only its name and `fallback_voice`, so it runs on its own defaults. |
 | `deepgram-aura` | `voice` (e.g. `aura-2-thalia-en`, `aura-2-neptune-en`) |
 | `google-cloud-tts` | `voice` (e.g. `en-US-Chirp3-HD-Kore`), `language_code` (`en-US`), `speaking_rate` (`1.0`) |
 
@@ -110,9 +110,9 @@ Not read by `core/run.py`. Adding a `schedule:` block to `my/show.yaml` has no e
 
 ### Built-in segment `config:` options
 
-- **`news`** (`segments/news/example_config.yaml`): `max_items_per_feed` (`5`), `feeds` (mapping of topic name → list of RSS/Atom URLs).
+- **`news`** (`segments/news/example_config.yaml`): `max_items_per_feed` (`5`), `feeds` (mapping of topic name → list of RSS/Atom URLs), optional `lookback_hours` (`24`, or `48` on Mondays), `weekdays_only` (`false`; set `true` for a Monday-to-Friday schedule so Mondays look back `72` hours), and `extra_sources` (outlet names the source check should accept besides your feeds' titles and web addresses).
 - **`weather`** (`segments/weather/example_config.yaml`): `location_name`, `lat`, `lon`, `units` (`fahrenheit` or `celsius`), `timezone` (IANA name such as `America/Los_Angeles`). Defaults to `merge_with_previous: true` so the forecast closes the news section.
-- **`watchlist`** (`segments/watchlist/example_config.yaml`): `file` (`my/watchlist.md`), `lookback_hours` (`48`), `feeds` (list of RSS/Atom URLs). Defaults to `optional: true`.
+- **`watchlist`** (`segments/watchlist/example_config.yaml`): `file` (`my/watchlist.md`), `lookback_hours` (`48`), `feeds` (list of RSS/Atom URLs), optional `weekdays_only` (`false`; set `true` for a Monday-to-Friday schedule so every watchlist item still comes round once a week). Defaults to `optional: true`.
 - **`almanac`** (`segments/almanac/example_config.yaml`): `source` (`wikipedia` default, or `writers_almanac`).
 - **`sayings`** (`segments/sayings/example_config.yaml`): `file` (`my/sayings.md`), `packs` (optional starter packs: `general`, `science`, `stoics`, `literature`), `offer` (`12`, how many sayings are offered to the writer each day).
 
@@ -124,11 +124,10 @@ Not read by `core/run.py`. Adding a `schedule:` block to `my/show.yaml` has no e
 
 ## Environment variables and secrets
 
-Nothing in `core/`, `segments/`, or `adapters/` loads a `.env` file automatically yet (tracked in [issue #2](https://github.com/joshkaspar/ydm-public/issues/2)). When running locally, export keys in your shell (or load your `.env` file before running):
+For local runs, put your keys in a `.env` file at the repository root, one `NAME=value` per line. `core/run.py` and `core/render.py` load it when they start. A variable already set in your shell or by GitHub Actions wins over the same name in `.env`. `.gitignore` keeps `.env` out of git.
 
 ```bash
-set -a; source .env; set +a
-python3 core/run.py --config my/show.yaml
+GEMINI_API_KEY=your-key-here
 ```
 
 Local OpenAI-compatible servers (Ollama, MLX, vLLM, Kokoro-FastAPI) don't need a key: when no key is set, `cloud-api` and `openai-tts` omit the `Authorization` header.
@@ -149,7 +148,7 @@ Use the **provider-specific names** by default. They match each provider's docs 
 **Generic keys for custom OpenAI-compatible endpoints:**
 
 - Use `LLM_API_KEY` (writer) and `TTS_API_KEY` (voice) when pointing `cloud-api` or `openai-tts` at a custom `base_url` (OpenRouter, Groq, LiteLLM, or a self-hosted TTS server) to keep them separate from `OPENAI_API_KEY`.
-- Lookup order: `cloud-api` checks `LLM_API_KEY` before the provider key, and `openai-tts` checks `TTS_API_KEY` before `OPENAI_API_KEY`. `gemini-tts`, `deepgram-aura`, and `google-cloud-tts` check their provider-specific key first and fall back to `TTS_API_KEY` (unifying this lookup order is tracked in [issue #3](https://github.com/joshkaspar/ydm-public/issues/3)).
+- Lookup order: every adapter checks its provider key first and falls back to the generic key (`LLM_API_KEY` for `cloud-api`, `TTS_API_KEY` for the voices). One exception: when `cloud-api` or `openai-tts` has a custom `base_url` (in `show.yaml` or through `LLM_BASE_URL` / `TTS_BASE_URL`), the generic key comes first, so your OpenAI key isn't sent to another company's server.
 
 ### Runtime overrides and flags
 

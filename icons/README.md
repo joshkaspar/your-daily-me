@@ -29,10 +29,9 @@ python3 icons/ydm_icon.py icon --palette nord \
   segment's usual length is used.
 - `--palette` takes a preset name (see [the palettes](#the-dawn-palette)) or
   your own JSON file. `icons/preview/terminal-palettes.png` shows them side by side.
-- PNG output needs Pillow (`pip install pillow`), which `requirements.txt` does
-  not include ([issue #8](https://github.com/joshkaspar/ydm-public/issues/8)).
-  Without it, `--svg my/cover.svg` still works, but the feed ignores SVG covers,
-  so the show would use the stock cover.
+- PNG output needs Pillow, which `pip install -r requirements.txt` installs.
+  The feed ignores SVG covers, so a `--svg my/cover.svg` cover alone leaves the
+  show on the stock cover.
 - `python3 icons/ydm_icon.py report --modules ...` prints the colours and checks
   the result (contrast, distinct waves, sun brightest). It exits 1 on a problem.
 

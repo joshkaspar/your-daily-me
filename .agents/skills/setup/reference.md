@@ -51,7 +51,7 @@ python3 icons/ydm_icon.py icon \
 ```
 
 - `adapters/publish/gh-pages-rss/publish.py` publishes `my/cover.png` automatically (falling back to `icons/your-daily-me/cover/cover-3000.png`).
-- If Pillow isn't installed locally, generate `my/cover.svg` (`--svg my/cover.svg`) or let the user install Pillow (`pip install pillow`) to render `my/cover.png`.
+- Pillow is included in `requirements.txt` (`pip install -r requirements.txt`); if it isn't installed locally yet, run `pip install pillow` so `my/cover.png` renders (`publish.py` looks for `my/cover.png` or `my/cover.jpg`, not `my/cover.svg`).
 
 ## Step D: Optional Tweaks (`show.*`)
 

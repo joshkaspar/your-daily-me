@@ -89,12 +89,12 @@ def run_fallback(payload: dict[str, Any], adapter_name: str, fallback_voice: str
     synth_script = Path(__file__).resolve().parents[1] / adapter_name / "synthesize.py"
     if not synth_script.exists():
         raise FileNotFoundError(f"Fallback voice adapter not found: {synth_script}")
-    fb_payload = dict(payload)
-    fb_payload["voice"] = fallback_voice
-    fb_cfg = dict(payload["config"])
-    fb_cfg["name"] = adapter_name
-    fb_cfg["voice"] = fallback_voice
-    fb_payload["config"] = fb_cfg
+    fb_payload = {
+        "text": payload["text"],
+        "voice": fallback_voice,
+        "out_wav": payload["out_wav"],
+        "config": {"name": adapter_name, "voice": fallback_voice},
+    }
     proc = subprocess.run([sys.executable, str(synth_script)], input=json.dumps(fb_payload), text=True)
     return proc.returncode
 

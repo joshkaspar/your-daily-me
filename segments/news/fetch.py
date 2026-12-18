@@ -102,8 +102,9 @@ def main() -> None:
     day = datetime.date.fromisoformat(payload["day"])
     cfg = payload.get("config", {})
 
-    # Mondays default to a 48-hour window to catch weekend stories
-    default_hours = 48 if day.weekday() == 0 else 24
+    # Mondays default to 48h (or 72h when weekdays_only is set) to cover the weekend
+    weekdays_only = bool(cfg.get("weekdays_only", False))
+    default_hours = (72 if weekdays_only else 48) if day.weekday() == 0 else 24
     lookback_hours = int(cfg.get("lookback_hours", default_hours))
     max_per_feed = int(cfg.get("max_items_per_feed", 6))
     feeds: dict[str, list[str]] = cfg.get("feeds", {})
@@ -121,6 +122,8 @@ def main() -> None:
 
     lines: list[str] = []
     counts: dict[str, int] = {}
+    sources: list[str] = []
+    seen_sources: set[str] = set()
     for beat, urls in feeds.items():
         beat_items: list[dict[str, str]] = []
         for url in urls:
@@ -132,6 +135,10 @@ def main() -> None:
         if beat_items:
             lines.append(f"#### {beat}")
             for it in beat_items:
+                src = it["source"].strip()
+                if src and src not in seen_sources:
+                    seen_sources.add(src)
+                    sources.append(src)
                 line = f"- [{it['source']}] {it['title']} ({it['published']})"
                 if it.get("url"):
                     line += f" | URL: {it['url']}"
@@ -140,7 +147,7 @@ def main() -> None:
                 lines.append(line)
 
     prompt_data = "\n".join(lines) if lines else "No feed stories fetched today."
-    print(json.dumps({"prompt_data": prompt_data, "meta": {"counts": counts}}))
+    print(json.dumps({"prompt_data": prompt_data, "meta": {"counts": counts, "sources": sources}}))
 
 
 if __name__ == "__main__":

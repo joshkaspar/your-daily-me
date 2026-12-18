@@ -39,7 +39,7 @@ def main() -> int:
     payload: dict[str, Any] = json.loads(sys.stdin.read())
     cfg = payload["config"]
     text = payload["text"]
-    voice = payload["voice"] or cfg.get("voice", "en-US-Chirp3-HD-Aoede")
+    voice = payload["voice"] or cfg.get("voice", "en-US-Chirp3-HD-Kore")
     lang = cfg.get("language_code", "-".join(voice.split("-")[:2]) if "-" in voice else "en-US")
     rate = float(cfg.get("speaking_rate", 1.0))
     out_wav = Path(payload["out_wav"])

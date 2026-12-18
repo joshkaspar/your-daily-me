@@ -27,7 +27,7 @@ python3 core/run.py [--config my/show.yaml] [--day YYYY-MM-DD]
 | `--skip-render` | Skips voicing and mastering, so `run.py` writes no MP3. |
 | `--skip-publish` | Skips the publish adapter, so nothing reaches your feed. |
 
-`run.py` exits 0 on success and 1 if the writer passes produce no publishable script (`core/run.py:346`). Adapter errors stop the run with a message; see [troubleshooting](troubleshooting.md).
+`run.py` exits 0 on success and 1 if the writer passes produce no publishable script (`core/run.py:351`). Adapter errors stop the run with a message; see [troubleshooting](troubleshooting.md).
 
 ### Common combinations
 
@@ -41,9 +41,9 @@ python3 core/run.py [--config my/show.yaml] [--day YYYY-MM-DD]
 `--day` is for redoing or republishing a script you already have, for running yesterday's or today's show when midnight UTC falls in an awkward place, and for running offline tests. It does **not** recreate an old episode from scratch. What the code does:
 
 - **A full run overwrites** `episodes/<day>.txt` and `.mp3` if they exist. `run.py` does not skip a day that is already done.
-- **News and watchlist** read the live feeds relative to the current time (`segments/news/fetch.py:118`, `segments/watchlist/fetch.py:106`), so an old `--day` gets today's headlines under an old date.
+- **News and watchlist** read the live feeds relative to the current time (`segments/news/fetch.py:119`, `segments/watchlist/fetch.py:109`), so an old `--day` gets today's headlines under an old date.
 - **Weather** asks for the forecast starting on the date you pass (`segments/weather/fetch.py:67`). This repo does not confirm whether the weather service answers for an old date. If the fetch fails, `run.py` marks the data unavailable and the writer leaves the segment out.
-- **Other segments' side effects still happen**: `run.py` shows the writer the previous seven days' scripts from `episodes/` (`core/run.py:41`), and a segment's after-run step such as `sayings` rewrites its queue file in your show folder. `--skip-write` skips those after-run steps.
+- **Other segments' side effects still happen**: `run.py` shows the writer the previous seven days' scripts from `episodes/` (`core/run.py:42`), and a segment's after-run step such as `sayings` rewrites its queue file in your show folder. `--skip-write` skips those after-run steps.
 
 ## `core/check.py`
 
