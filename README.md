@@ -2,14 +2,18 @@
 
 # Your Daily Me
 
-Set up your own fully automatic daily podcast. It writes each episode from news sources you choose, names the source of each news story, and checks its own script before voicing it. Run it free in the cloud or on your own hardware.
+Your Daily Me sets up a personalized daily podcast: every morning it writes and voices a fresh episode from the news feeds and topics you pick. It names the source of each news story and checks its own script before voicing it. Run it free in the cloud or on your own computer.
 
 [![Validate Contracts](https://github.com/joshkaspar/ydm-public/actions/workflows/validate.yml/badge.svg)](https://github.com/joshkaspar/ydm-public/actions/workflows/validate.yml)
 [![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue.svg)](LICENSE)
 
+> **Privacy:** On a free GitHub account, GitHub Pages sites are public, so anyone with the link can find and listen to your feed. The feed exposes your topics and listener name, and a public fork also exposes your show's settings (the `my/` folder). Keep personal details out of your show. See [who can see your show](adapters/publish/gh-pages-rss/README.md#who-can-see-your-show).
+
 **It's not a podcast player.** It doesn't find existing shows or audio. Each morning it writes and voices a brand-new episode for an audience of one: you.
 
 You choose the segments (news, weather, an almanac story, your watchlist, a closing saying), the episode length (about 5 to 15 minutes), the voice and where it runs. You customize it by talking to a coding agent. You don't have to edit code yourself.
+
+**Status:** active. I maintain it alone and run it every day for my own show. It began as an AI-written two-host deep dive that never felt real enough. Reused as a short daily newscast, it worked so well I forgot it was AI-generated, so I made it something anyone can set up.
 
 ## Quick start (no terminal)
 
@@ -20,15 +24,13 @@ You need a GitHub account and one free writer API key, such as a Gemini key. You
    > `Read .agents/skills/setup/SKILL.md and help me set up my daily podcast.`
 3. **Merge the pull request** the agent opens in your own fork. Never send it to the original project: it contains your personal settings.
 4. In **Settings → Secrets and variables → Actions**, add your writer key (for example `GEMINI_API_KEY`).
-5. In **Settings → Pages**, choose **Deploy from a branch** → `gh-pages` / `/ (root)`.
-6. Run **Actions → Daily Podcast → Run workflow** to make your first episode now.
+5. Run **Actions → Daily Podcast → Run workflow** to make your first episode now. Its publish step creates the `gh-pages` branch.
+6. When the run finishes, in **Settings → Pages**, choose **Deploy from a branch** → `gh-pages` / `/ (root)`.
 7. Subscribe in any podcast app to `https://<your-username>.github.io/<your-repo>/feed.xml`.
 
 After that, a new episode arrives every morning.
 
-> **Privacy:** On a free GitHub account, GitHub Pages sites are public, so anyone with the link can find and listen to your feed. The feed exposes your topics and listener name, and a public fork also exposes your `my/` files. Keep personal details out of your show. See [who can see your show](adapters/publish/gh-pages-rss/README.md#who-can-see-your-show).
-
-To **run it on your own machine**, check it before you commit, or see what cloud and local setups need, read **[the setup guide](docs/setup.md)**. This quick check uses no API credits:
+To run it on your own machine or check it before you commit, see **[the setup guide](docs/setup.md)**, which also lists what cloud and local setups need. This quick check uses no API credits:
 
 ```bash
 python3 core/validate.py
@@ -57,6 +59,8 @@ python3 core/run.py --config my.example/show.yaml --dry-run
 6. publishes the episode to your feed
 
 For the details, see [how an episode gets made](docs/how-it-works.md).
+
+**Guides:** [setup](docs/setup.md) · [how it works](docs/how-it-works.md) · [configuration](docs/configuration.md) · [commands and flags](docs/commands.md) · [troubleshooting](docs/troubleshooting.md)
 
 The `setup` skill also draws custom cover art from your segment lineup (regenerate it by hand if you change segments). See the [cover-art guide](icons/README.md) for how the generator works and which palettes you can choose.
 
@@ -106,6 +110,12 @@ Built a new segment, or got the show running on new hardware? Every segment (`se
 3. Run the `contribute` skill, or check your changes by hand: `python3 core/validate.py --update-catalog`, then `ruff` and `pyright` (CI runs all three), and open a PR.
 
 A PR that touches `core/`, `my/`, `.env` files or `.github/workflows/` fails CI until a maintainer adds the `core-approved` label.
+
+## Getting help
+
+- **Virtual environment won't build:** on Ubuntu or Debian, if `python3 -m venv .venv` says `ensurepip is not available`, run `sudo apt install python3.12-venv`, then try again.
+- **Something else went wrong:** see [troubleshooting](docs/troubleshooting.md), which starts with how to read a run's log.
+- **Questions and bug reports:** [open a GitHub issue](https://github.com/joshkaspar/ydm-public/issues). There's no separate place for questions yet.
 
 ## License
 

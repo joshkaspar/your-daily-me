@@ -15,13 +15,21 @@ Everything for a day lives in your show folder, the folder that holds `show.yaml
 - `episodes/YYYY-MM-DD.mp3` is the audio.
 - `state/` holds what segments remember between days.
 
-![Diagram of core/run.py reading my/show.yaml and running Fetch, Write, Check with rewrite passes up to max_passes, Update state, Voice and master with optional Whisper check, and Publish into episodes/YYYY-MM-DD.txt, state/, episodes/YYYY-MM-DD.mp3, and feed.xml](assets/pipeline.svg)
+![Diagram: show.yaml runs through fetch, write, check with rewrite passes, update state, voice and master, and publish, into episode files and feed.xml](assets/pipeline.svg)
 
 ## 1. Fetch
 
 Segments run one at a time, in the order `show.yaml` lists them. If a segment has a `fetch.py`, it runs with that segment's `config:` block and returns the text the writer will see, such as news headlines from your feeds, the forecast, or an almanac story.
 
-If a fetch fails or takes more than 2 minutes, the episode still goes ahead: the writer gets `(data unavailable today)` for that segment (`core/run.py:94`) and can leave out an optional segment. Some segments also define their own fallback source: `almanac`, for example, falls back to The Writer's Almanac when Wikipedia's On This Day is unavailable. In practice, those fallbacks have covered every failure so far, leaving the "unavailable" path unused.
+How the run handles a fetch that goes wrong:
+
+| What happens | Result |
+|---|---|
+| The fetch fails | The run prints a `WARNING:` and goes on. The writer gets `(data unavailable today)` for that segment (`core/run.py:94`) and can leave out an optional segment. |
+| The fetch runs longer than 2 minutes | The whole run stops with an error, and no episode is made that day (`core/run.py:90`). |
+| The fetch prints something that isn't valid JSON | The run prints a `WARNING:` and passes that raw output to the writer as the segment's material (`core/run.py:101`). |
+
+Some segments also define their own fallback source: `almanac`, for example, falls back to The Writer's Almanac when Wikipedia's On This Day is unavailable. In practice, those fallbacks have covered every failure so far, leaving the "unavailable" path unused.
 
 `--dry-run` stops after this step and prints what the writer would get (see [check that it works](setup.md#check-that-it-works) in the setup guide).
 
@@ -30,9 +38,9 @@ If a fetch fails or takes more than 2 minutes, the episode still goes ahead: the
 The writer gets two texts:
 
 - **The brief** stays the same every day. It sets the rules for writing for the ear and the length in words, then appends each segment's `brief.md` in show order with its word range and whether the writer may leave it out on a day with nothing worth saying.
-- **The daily prompt** has today's date, your show's exact opening and sign-off lines, and each segment's fetched material. It ends with a short summary of the last seven days' episodes, so the writer avoids repeating a story unless something new has happened.
+- **The daily prompt** has today's date, your show's exact opening and sign-off lines, and each segment's fetched material. It ends with the last seven days' episodes, so the writer avoids repeating a story unless something new has happened. For each earlier episode it lists the title and the first 30 words of each story in the episode's first section (`core/run.py:57-63`), so it guards against repeats in that section only, usually the news.
 
-The writer adapter (`adapters/writer/<name>/write.py`) saves the script as `episodes/YYYY-MM-DD.txt`. In the script, a line holding only `===` separates sections, and a line holding only `...` marks a short pause.
+The writer adapter (`adapters/writer/<name>/write.py`) saves the script as `episodes/YYYY-MM-DD.txt`. If the writer fails, or takes longer than 15 minutes on one pass, the run stops without making an episode (`core/run.py:229-234`). In the script, a line holding only `===` separates sections, and a line holding only `...` marks a short pause.
 
 ## 3. Check, and rewrite if needed
 
@@ -96,5 +104,7 @@ With the check on, `core/render.py` transcribes each piece of audio and compares
 ## 6. Publish
 
 Your publish adapter (`adapters/publish/<name>/publish.py`) gets the MP3, the script and the episode's title, date and length. The default, `gh-pages-rss`, adds the episode to `feed.xml` on your `gh-pages` branch, which GitHub Pages serves to your podcast app. If `show.yaml` names no publish adapter, `core/run.py` skips this step; `--skip-publish` skips it for one run.
+
+If the publisher fails, or takes longer than 5 minutes, the run stops with an error (`core/run.py:291-296`). By then the script and MP3 are already in `episodes/`, and the segments have already updated `state/`.
 
 When the daily GitHub Actions workflow runs the show, it then commits the day's script and the sayings state back to your fork. The next morning's run sees them there, so it can avoid repeats and keep track of the sayings it has used.
