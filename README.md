@@ -7,6 +7,8 @@ Your Daily Me sets up a personalized daily podcast: every morning it writes and 
 [![Validate Contracts](https://github.com/joshkaspar/ydm-public/actions/workflows/validate.yml/badge.svg)](https://github.com/joshkaspar/ydm-public/actions/workflows/validate.yml)
 [![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue.svg)](LICENSE)
 
+**[Listen to every voice side by side →](https://joshkaspar.github.io/ydm-public/)** Every sample reads the same script, so you can pick a voice before you set anything up.
+
 > **Privacy:** On a free GitHub account, GitHub Pages sites are public, so anyone with the link can find and listen to your feed. The feed exposes your topics and listener name, and a public fork also exposes your show's settings (the `my/` folder). Keep personal details out of your show. See [who can see your show](adapters/publish/gh-pages-rss/README.md#who-can-see-your-show).
 
 **It's not a podcast player.** It doesn't find existing shows or audio. Each morning it writes and voices a brand-new episode for an audience of one: you.
