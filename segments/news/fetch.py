@@ -14,7 +14,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 from typing import Any
 
-USER_AGENT = "YourDailyMe/1.0 (+https://github.com/joshkaspar/ydm-public)"
+USER_AGENT = "YourDailyMe/1.0 (+https://github.com/joshkaspar/your-daily-me)"
 TAG_RE = re.compile(r"<[^>]+>")
 
 

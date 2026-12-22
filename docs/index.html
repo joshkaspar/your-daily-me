@@ -149,7 +149,7 @@
       <p class="subtitle">
         Same 27-second script, same <code>-16 LUFS</code> broadcast mastering, four cost tiers.
         Click any sample to compare &mdash; playing a new voice automatically pauses the previous one.
-        <a href="https://github.com/joshkaspar/ydm-public">Back to GitHub &rarr;</a>
+        <a href="https://github.com/joshkaspar/your-daily-me">Back to GitHub &rarr;</a>
       </p>
     </header>
 
@@ -251,13 +251,13 @@
     </section>
 
     <footer>
-      <a href="https://github.com/joshkaspar/ydm-public">Your Daily Me</a> &bull; Licensed under AGPL-3.0
+      <a href="https://github.com/joshkaspar/your-daily-me">Your Daily Me</a> &bull; Licensed under AGPL-3.0
     </footer>
   </main>
 
   <script>
     const isLocal = location.protocol === "file:" || location.hostname === "localhost" || location.hostname === "127.0.0.1";
-    const base = isLocal ? "../" : "https://raw.githubusercontent.com/joshkaspar/ydm-public/main/";
+    const base = isLocal ? "../" : "https://raw.githubusercontent.com/joshkaspar/your-daily-me/main/";
     document.querySelectorAll("[data-asset]").forEach((el) => {
       el.src = base + el.dataset.asset;
     });

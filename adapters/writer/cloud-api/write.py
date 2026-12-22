@@ -26,7 +26,7 @@ import urllib.request
 from pathlib import Path
 from typing import Any
 
-USER_AGENT = "YourDailyMe/1.0 (+https://github.com/joshkaspar/ydm-public)"
+USER_AGENT = "YourDailyMe/1.0 (+https://github.com/joshkaspar/your-daily-me)"
 URL_IN_PROMPT_RE = re.compile(r"\bURL:\s*(https?://[^\s|]+)")
 
 

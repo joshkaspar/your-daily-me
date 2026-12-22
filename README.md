@@ -4,10 +4,10 @@
 
 Your Daily Me sets up a personalized daily podcast: every morning it writes and voices a fresh episode from the news feeds and topics you pick. It names the source of each news story and checks its own script before voicing it. Run it free in the cloud or on your own computer.
 
-[![Validate Contracts](https://github.com/joshkaspar/ydm-public/actions/workflows/validate.yml/badge.svg)](https://github.com/joshkaspar/ydm-public/actions/workflows/validate.yml)
+[![Validate Contracts](https://github.com/joshkaspar/your-daily-me/actions/workflows/validate.yml/badge.svg)](https://github.com/joshkaspar/your-daily-me/actions/workflows/validate.yml)
 [![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue.svg)](LICENSE)
 
-**[Listen to every voice side by side →](https://joshkaspar.github.io/ydm-public/)** Every sample reads the same script, so you can pick a voice before you set anything up.
+**[Listen to every voice side by side →](https://joshkaspar.github.io/your-daily-me/)** Every sample reads the same script, so you can pick a voice before you set anything up.
 
 > **Privacy:** On a free GitHub account, GitHub Pages sites are public, so anyone with the link can find and listen to your feed. The feed exposes your topics and listener name, and a public fork also exposes your show's settings (the `my/` folder). Keep personal details out of your show. See [who can see your show](adapters/publish/gh-pages-rss/README.md#who-can-see-your-show).
 
@@ -41,7 +41,7 @@ python3 core/run.py --config my.example/show.yaml --dry-run
 
 ## Choosing a voice and writer
 
-**[Listen to every voice side by side →](https://joshkaspar.github.io/ydm-public/)** Every sample reads the same script, mastered to the same loudness.
+**[Listen to every voice side by side →](https://joshkaspar.github.io/your-daily-me/)** Every sample reads the same script, mastered to the same loudness.
 
 - **Local CPU, free, no key:** [`phonon-31m`](adapters/voice/phonon-31m/README.md) (the default) or [`kokoro-onnx`](adapters/voice/kokoro-onnx/README.md). Both run on GitHub's free runners.
 - **Cloud, no credit card:** [`gemini-tts`](adapters/voice/gemini-tts/README.md) (reuses your Gemini key; can fall back to a local voice if you set `fallback_adapter`) or [`deepgram-aura`](adapters/voice/deepgram-aura/README.md) (starter credit).
@@ -107,7 +107,7 @@ Ask your coding agent to run these skills from `.agents/skills/`:
 
 Built a new segment, or got the show running on new hardware? Every segment (`segments/<name>/`) and adapter (`adapters/<role>/<name>/`) is a self-contained folder, so you don't need to edit `core/`.
 
-1. Check the open [`help wanted` issues](https://github.com/joshkaspar/ydm-public/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22).
+1. Check the open [`help wanted` issues](https://github.com/joshkaspar/your-daily-me/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22).
 2. Follow [AGENTS.md](AGENTS.md) and [segments/AGENTS.md](segments/AGENTS.md) or [adapters/AGENTS.md](adapters/AGENTS.md). A segment needs a deterministic `fixture.json` for its `fetch.py`.
 3. Run the `contribute` skill, or check your changes by hand: `python3 core/validate.py --update-catalog`, then `ruff` and `pyright` (CI runs all three), and open a PR.
 
@@ -117,7 +117,7 @@ A PR that touches `core/`, `my/`, `.env` files or `.github/workflows/` fails CI 
 
 - **Virtual environment won't build:** on Ubuntu or Debian, if `python3 -m venv .venv` says `ensurepip is not available`, run `sudo apt install python3.12-venv`, then try again.
 - **Something else went wrong:** see [troubleshooting](docs/troubleshooting.md), which starts with how to read a run's log.
-- **Questions and bug reports:** [open a GitHub issue](https://github.com/joshkaspar/ydm-public/issues). There's no separate place for questions yet.
+- **Questions and bug reports:** [open a GitHub issue](https://github.com/joshkaspar/your-daily-me/issues). There's no separate place for questions yet.
 
 ## License
 

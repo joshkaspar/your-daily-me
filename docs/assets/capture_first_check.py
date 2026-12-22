@@ -133,7 +133,7 @@ def render_svg(rows: list[tuple[str, str]]) -> str:
         '  <circle cx="58" cy="20" r="5.5" fill="#8EC5E8"/>',
         f'  <text x="{w // 2}" y="24" text-anchor="middle" fill="#B8B3CC" '
         'font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">'
-        "ydm-public — setup check</text>",
+        "your-daily-me — setup check</text>",
     ]
 
     for idx, (line, kind) in enumerate(rows):

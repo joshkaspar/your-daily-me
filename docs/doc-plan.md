@@ -16,7 +16,7 @@ Phase: Surface (row 3 of 15)
 - **Code changes:** frozen on this branch (`docs/interview`, created from `bugs-and-features` at `b2c27d4`)
 - **README front door (README phase):** opening uses the one-liner; privacy warning right after the badges; status line with why the project exists; guides line under *How it works*; *Getting help* section before the license. 97 lines outside the catalog.
 - **Help channel:** GitHub Issues for bugs and questions alike; no separate place for questions yet.
-- **Code issues:** drafted here, under *Code issues*; the maintainer moves any they want to `TODO.md`.
+- **Code issues:** tracked in GitHub Issues.
 
 ## Coverage table
 

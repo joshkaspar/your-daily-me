@@ -7,7 +7,7 @@
   <circle cx="22" cy="20" r="5.5" fill="#F28B82"/>
   <circle cx="40" cy="20" r="5.5" fill="#FFE6A8"/>
   <circle cx="58" cy="20" r="5.5" fill="#8EC5E8"/>
-  <text x="430" y="24" text-anchor="middle" fill="#B8B3CC" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">ydm-public — setup check</text>
+  <text x="430" y="24" text-anchor="middle" fill="#B8B3CC" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">your-daily-me — setup check</text>
   <text x="24" y="58" fill="#FFE6A8" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" xml:space="preserve">$ python3 core/validate.py</text>
   <text x="24" y="78" fill="#8EC5E8" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" xml:space="preserve">Validation OK: 5 segment(s), 9 adapter(s).</text>
   <text x="24" y="118" fill="#FFE6A8" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" xml:space="preserve">$ python3 core/run.py --config my.example/show.yaml --dry-run</text>
