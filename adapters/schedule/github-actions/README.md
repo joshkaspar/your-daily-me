@@ -12,6 +12,7 @@ The `setup` skill does steps 1 and 4 for you. To do it by hand:
 2. In your GitHub repo **Settings → Secrets and variables → Actions**, add the key for the provider in your `my/show.yaml`. The example show uses `provider: gemini`, so it needs `GEMINI_API_KEY`. The workflow passes along only these secrets, so a key under any other name never reaches the run:
    - `OPENAI_API_KEY`, `GEMINI_API_KEY`, `ANTHROPIC_API_KEY`
    - `DEEPGRAM_API_KEY`, `GOOGLE_TTS_API_KEY`
+   - `COPILOT_GITHUB_TOKEN`, for the `copilot-cli` writer (see its [README](../../writer/copilot-cli/README.md))
    - `LLM_API_KEY` and `TTS_API_KEY`, for a custom OpenAI-compatible endpoint (see the [key order](../../../docs/configuration.md#api-keys-and-tokens))
 
    `GITHUB_TOKEN` is provided automatically. The [configuration guide](../../../docs/configuration.md) lists which key each adapter reads.

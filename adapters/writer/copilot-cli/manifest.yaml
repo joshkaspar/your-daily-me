@@ -1,0 +1,7 @@
+name: copilot-cli
+role: writer
+description: "Writes episodes with GitHub Copilot CLI, using a Copilot Free account's included AI credits (no separate LLM API key)."
+author: "@joshkaspar"
+hardware: "Copilot Free plan (about 0.3 AI credits per episode pass) + Node.js for the CLI"
+env_vars:
+  - COPILOT_GITHUB_TOKEN

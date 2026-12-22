@@ -92,6 +92,7 @@ Ask your coding agent to run these skills from `.agents/skills/`:
 
 | Role | Adapter | Description | Hardware / Notes | Author |
 |---|---|---|---|---|
+| `writer` | [`copilot-cli`](adapters/writer/copilot-cli/) | Writes episodes with GitHub Copilot CLI, using a Copilot Free account's included AI credits (no separate LLM API key). | Copilot Free plan (about 0.3 AI credits per episode pass) + Node.js for the CLI | @joshkaspar |
 | `writer` | [`cloud-api`](adapters/writer/cloud-api/) | Writes episodes via OpenAI, Anthropic, Gemini, or any OpenAI-compatible HTTP API (zero extra SDKs). | Cloud API (~$0.05–$0.20/day) or any OpenAI-compatible local server | @joshkaspar |
 | `voice` | [`deepgram-aura`](adapters/voice/deepgram-aura/) | Cloud TTS via Deepgram Aura-2 / Aura-1 REST API (zero extra SDKs; $200 no-card starter credit covers ~15–31 months). | Cloud API ($200 non-expiring starter credit, no credit card; stops at $0) | @joshkaspar |
 | `voice` | [`gemini-tts`](adapters/voice/gemini-tts/) | Cloud TTS via Google AI Studio Gemini TTS (reuses GEMINI_API_KEY; optional automatic local fallback on quota/429 errors). | Cloud API (Google AI Studio free tier, no credit card; configure fallback_adapter for cron reliability) | @joshkaspar |

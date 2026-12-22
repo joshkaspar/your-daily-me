@@ -48,6 +48,7 @@ jobs:
           pip install -r requirements.txt
           grep -q "phonon-31m" my/show.yaml && pip install ptts || true
           grep -q "kokoro-onnx" my/show.yaml && pip install kokoro-onnx || true
+          if grep -q "copilot-cli" my/show.yaml; then npm install -g @github/copilot; fi
 
       - name: Generate, render, and publish episode
         env:
@@ -57,6 +58,7 @@ jobs:
           DEEPGRAM_API_KEY: ${{ secrets.DEEPGRAM_API_KEY }}
           GOOGLE_TTS_API_KEY: ${{ secrets.GOOGLE_TTS_API_KEY }}
           LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_GITHUB_TOKEN }}
           TTS_API_KEY: ${{ secrets.TTS_API_KEY }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
