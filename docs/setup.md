@@ -9,15 +9,15 @@ To run and host your show on GitHub, fork this repository; to try it locally fir
 
 ## What you need
 
-| Need | Cloud path | Local path |
-|---|---|---|
-| GitHub account and a fork of this repo | yes | yes, to publish to GitHub Pages |
-| Python 3.12 | provided by GitHub Actions | install it yourself (CI and the daily workflow use 3.12; the check below also passed on 3.14, but rendering audio on other versions is untested) |
-| Python's `venv` module | provided | on Debian and Ubuntu, a separate package: `sudo apt install python3.12-venv` |
-| `ffmpeg` | installed by the workflow | install it yourself; needed to render audio, not for the check |
-| `git` | provided | needed by the `gh-pages-rss` publisher |
-| Internet access | provided | needed even for a dry run: segments fetch feeds, weather and Wikipedia |
-| Writer API key | yes, one of the keys below | yes, unless you point the writer at a local LLM server |
+| Need | Cloud path | Local path | Check it locally |
+|---|---|---|---|
+| GitHub account and a fork of this repo | yes | yes, to publish to GitHub Pages | |
+| Python 3.12 | provided by GitHub Actions | install it yourself. CI and the daily workflow use 3.12. The check below also passed on 3.14.9, but rendering audio has only been tried on 3.12. | `python3 --version` |
+| Python's `venv` module | provided | on Debian and Ubuntu, a separate package: `sudo apt install python3.12-venv` | `python3 -m venv --help` |
+| `ffmpeg` | installed by the workflow | install it yourself; needed to render audio, not for the check | `ffmpeg -version` |
+| `git` | provided | needed by the `gh-pages-rss` publisher | `git --version` |
+| Internet access | provided | needed even for a dry run: segments fetch feeds, weather and Wikipedia | |
+| Writer API key | yes, one of the keys below | yes, unless you point the writer at a local LLM server | |
 
 ### API keys
 
@@ -40,8 +40,8 @@ The default voice, `phonon-31m`, runs on the CPU and needs no key. Each cloud vo
    The agent interviews you about voice, episode length, segments and cover palette. It writes `my/`, copies the daily workflow to `.github/workflows/daily.yml`, and opens a pull request on your fork.
 3. **Merge that pull request** on your fork. Never open it against the upstream repository: `my/` holds your personal settings.
 4. In your fork, open **Settings → Secrets and variables → Actions** and add your writer key, for example `GEMINI_API_KEY`.
-5. Open **Settings → Pages** and choose **Deploy from a branch** → `gh-pages` / `/ (root)`.
-6. Open **Actions → Daily Podcast → Run workflow** to make your first episode now, without waiting for the morning run.
+5. Open **Actions → Daily Podcast → Run workflow** to make your first episode now, without waiting for the morning run. Wait for the run to finish: its publish step creates the `gh-pages` branch.
+6. Open **Settings → Pages** and choose **Deploy from a branch** → `gh-pages` / `/ (root)`.
 7. Subscribe in any podcast app to `https://<your-username>.github.io/<your-repo>/feed.xml`.
 
 The workflow runs every day at 10:00 UTC, and after each run it commits the episode script and the sayings state back to your fork. To change the time, edit the `cron` line in `.github/workflows/daily.yml`.
@@ -79,12 +79,39 @@ python3 core/run.py --config my/show.yaml --dry-run
 
 To check the project before you create your show, pass `--config my.example/show.yaml` instead.
 
-**It worked if:**
+**It worked if** you see output like this, with today's material in place of the `...` lines:
+
+```text
+Validation OK: 5 segment(s), 9 adapter(s).
+Fetching segment 'news'...
+Fetching segment 'weather'...
+Fetching segment 'watchlist'...
+Fetching segment 'almanac'...
+Fetching segment 'sayings'...
+=== DRY RUN: COMPOSED BRIEF ===
+# Your Daily Me: writing brief
+...
+... [truncated]
+
+=== DRY RUN: DAILY PROMPT ===
+...
+... [truncated]
+```
+
+In detail:
 - `validate.py` prints `Validation OK: <n> segment(s), <n> adapter(s).`
 - The dry run prints one `Fetching segment '<name>'...` line per segment, then `=== DRY RUN: COMPOSED BRIEF ===` and `=== DRY RUN: DAILY PROMPT ===`, followed by today's fetched material. It truncates the brief after 1,500 characters and the prompt after 2,500, so you may see only the first segment's news items; that's expected.
 
-![Terminal output of python3 core/validate.py printing Validation OK and python3 core/run.py --config my.example/show.yaml --dry-run fetching the five example segments and previewing the composed brief and daily prompt](assets/first-check.svg)
+![Terminal running validate.py, which prints Validation OK, then a dry run that fetches five segments and previews the brief and prompt](assets/first-check.svg)
 
 The dry run fetches every segment's data, then stops before the writer, the voice and the publisher. It creates empty `episodes/` and `state/` folders next to the `show.yaml` you pass it, ready for real runs. If a feed or the network is down, the run doesn't stop: it prints a `WARNING:` for that segment and its data shows as `(data unavailable today)`. A fetch that hangs past 120 seconds does stop the run with an error.
 
-To make a full episode locally, drop `--dry-run`. A full run calls the writer (spending API credits if you use a cloud API), renders an MP3 into `my/episodes/`, and publishes the episode. Add `--skip-publish` to keep the MP3 on your machine.
+To make a full episode locally and keep it on your machine, drop `--dry-run` and add `--skip-publish`:
+
+```bash
+python3 core/run.py --config my/show.yaml --skip-publish
+```
+
+This calls the writer (spending API credits if you use a cloud API) and renders an MP3 into `my/episodes/`.
+
+> **Warning:** Without `--skip-publish`, a full run also publishes. It force-pushes a one-commit `gh-pages` branch to your `origin` remote, replacing that branch and its history, and the feed it serves is public on a free GitHub account. In a plain clone of this repository, `origin` is the upstream project, not your fork. Publish only from a clone of your own fork.
