@@ -26,8 +26,7 @@ MAX_PROMPT_CHARS = 100_000
 def build_user_prompt(payload: dict[str, Any]) -> str:
     if int(payload["pass_num"]) == 1:
         return (
-            payload["prompt"]
-            + "\n\nOutput ONLY the finished episode script starting with `Title: ...`. "
+            payload["prompt"] + "\n\nOutput ONLY the finished episode script starting with `Title: ...`. "
             "Do not include commentary or markdown code fences."
         )
     problem_list = "\n".join(f"- {p}" for p in payload.get("problems", []))
@@ -53,15 +52,18 @@ def run_copilot(prompt: str, cfg: dict[str, Any]) -> tuple[str, float]:
         usage_file = Path(workdir) / "usage.json"
         cmd = [
             "copilot",
-            "-p", prompt,
+            "-p",
+            prompt,
             "-s",
             "--no-ask-user",
             "--no-custom-instructions",
             "--no-auto-update",
             "--disable-builtin-mcps",
             "--disallow-temp-dir",
-            "--max-ai-credits", str(cfg.get("max_ai_credits", 3)),
-            "--usage-output-file", str(usage_file),
+            "--max-ai-credits",
+            str(cfg.get("max_ai_credits", 3)),
+            "--usage-output-file",
+            str(usage_file),
         ]
         for tool in DENIED_TOOLS:
             cmd += ["--deny-tool", tool]
@@ -87,7 +89,7 @@ def main() -> int:
     match = TITLE_RE.search(raw)
     if not match:
         raise RuntimeError(f"Copilot output has no `Title:` line. Start of output: {raw[:300]!r}")
-    script = raw[match.start():].strip()
+    script = raw[match.start() :].strip()
     if script.endswith("```"):
         script = script[:-3].strip()
 
