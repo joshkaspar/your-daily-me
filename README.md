@@ -49,6 +49,8 @@ python3 core/run.py --config my.example/show.yaml --dry-run
 
 **The writer** can use OpenAI, Anthropic or Gemini, or a local server such as Ollama, `mlx_lm.server` or `llama-server` through `base_url`. With a local server and a local voice, writing and voicing cost nothing and stay on your machine. Fetching sources and publishing still use the internet.
 
+There is also an experimental [`copilot-cli`](adapters/writer/copilot-cli/README.md) writer. It uses the AI credits included with a free GitHub Copilot account, so you need no separate LLM API key. It needs a fine-grained GitHub token with the Copilot Requests permission, saved as the `COPILOT_GITHUB_TOKEN` secret. In one test it used about 0.3 of the 200 free monthly credits per episode pass.
+
 ## How it works
 
 `my/show.yaml` lists your segments and adapters (writer, voice, publisher). Each morning `core/run.py`:
