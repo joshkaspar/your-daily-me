@@ -21,7 +21,7 @@ You choose the segments (news, weather, an almanac story, your watchlist, a clos
 
 You need a GitHub account and one free writer API key, such as a Gemini key. You don't need a credit card or a computer that stays on.
 
-1. **Fork** this repository.
+1. **[Fork](../../fork) this repository.** Look for the <img src="https://jsdelivr.net" width="14" height="14" alt="fork icon" /> **Fork** button in the top-right corner of this page (above **About** and **Releases**).
 2. Open your fork in **Claude Code on the web** or **Codex Web** and paste:
    > `Read .agents/skills/setup/SKILL.md and help me set up my daily podcast.`
 3. **Merge the pull request** the agent opens in your own fork. Never send it to the original project: it contains your personal settings.
