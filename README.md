@@ -24,7 +24,9 @@ You need a GitHub account and one free writer API key, such as a Gemini key. You
 1. **[Fork](../../fork) this repository.** Look for the <img src=".github/fork.svg" width="14" height="14" alt="fork icon" /> **Fork** button in the top-right, above **About**. On the next page, click **Create fork**.
 2. Open your fork in **Claude Code on the web** or **Codex Web** and paste:
    > `Read .agents/skills/setup/SKILL.md and help me set up my daily podcast.`
-3. **Merge the pull request** the agent opens in your own fork. Never send it to the original project: it contains your personal settings.
+
+   Add `Use quick setup.` to answer one short list of questions and take the defaults for the rest.
+3. **Merge the pull request** the agent opens in your own fork: open the **Pull requests** tab, open it, click **Merge pull request**, then **Confirm merge**. Never send it to the original project: it contains your personal settings.
 4. In **Settings → Secrets and variables → Actions**, add your writer key (for example `GEMINI_API_KEY`).
 5. Run **Actions → Daily Podcast → Run workflow** to make your first episode now. Its publish step creates the `gh-pages` branch.
 6. When the run finishes, in **Settings → Pages**, choose **Deploy from a branch** → `gh-pages` / `/ (root)`.
@@ -72,7 +74,7 @@ The `setup` skill also draws custom cover art from your segment lineup (regenera
 
 Ask your coding agent to run these skills from `.agents/skills/`:
 
-- **`setup`**: interviews you (hardware and voice first, then length, segments and cover palette), then writes `my/`, your cover and the daily workflow.
+- **`setup`**: interviews you (hardware and voice first, then length, segments and cover palette), or asks one short list of questions in quick setup, then writes `my/`, your cover and the daily workflow.
 - **`update`**: pulls changes from this repository, previews what's new, and merges without touching `my/`.
 - **`contribute`**: scrubs personal data from a new segment, adapter or palette, checks for duplicate PRs, and opens a PR upstream.
 - **`audit`**: runs a read-only code-quality pass over one directory and reports a numbered list of things to cut.
