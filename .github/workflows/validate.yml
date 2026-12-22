@@ -33,8 +33,9 @@ jobs:
       - name: Run conformance validator
         run: python3 core/validate.py
 
+      # Only upstream needs this: a fork's own setup PR has to change my/ and .github/workflows/.
       - name: Check PR boundaries (protected paths require core-approved label)
-        if: github.event_name == 'pull_request'
+        if: github.event_name == 'pull_request' && !github.event.repository.fork
         env:
           HAS_CORE_APPROVED: ${{ contains(github.event.pull_request.labels.*.name, 'core-approved') }}
         run: |

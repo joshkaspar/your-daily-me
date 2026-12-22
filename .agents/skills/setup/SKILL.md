@@ -6,32 +6,46 @@ disable-model-invocation: true
 
 # Set Up Your Daily Me
 
-Complete the **discovery interview** before creating or editing any files.
+You set up the user's own copy of this show: you write a handful of files in `my/` plus the daily workflow, and you hand off with exact clicks for what only the user can do.
+
+## Ground rules
+
+- **Commit and open pull requests only in the user's fork.** A local clone of `joshkaspar/your-daily-me` is fine for trying the show locally; to run it on GitHub, the user forks first (README, Quick start step 1).
+- **The files you write:** `my/show.yaml`, `my/watchlist.md`, `my/sayings.md`, `my/cover.png` and `.github/workflows/daily.yml`. Everything else (`core/`, `segments/`, `adapters/`, `icons/`, `my.example/`, other workflows and docs) is shared with every user and arrives through the `update` skill, so leave it as it is. When a choice doesn't fit something there, such as the news brief's beats, tell the user instead of editing it.
+- **`daily.yml` is a straight copy** of `adapters/schedule/github-actions/daily.yml`. The only line you change is `cron:`. Its steps install every voice and pass every secret, so keep them all.
+- **Secrets go in GitHub, never in files.** The user adds keys under Settings → Secrets and variables → Actions.
+- **Ask about hardware and preferences in this conversation**, even if you remember something about the user from elsewhere.
 
 ## Steps
 
-1. **Discover available options (dynamic catalog)**
-   - Read `segments/*/manifest.yaml`, `adapters/*/*/manifest.yaml`, `my.example/show.yaml`, and `PALETTES` in `icons/ydm_icon.py`.
-   - Never hardcode lists; present only segments, adapters, and palettes currently in the repo.
+1. **Resume or start.** If `my/show.yaml` already exists in the fork or on an open setup pull request, or the user pastes a setup summary, continue from those choices instead of asking again.
 
-2. **Run the discovery interview (in order)**
-   Follow the batches in [reference.md](reference.md):
-   - **Step A — Target setup, local models & voice first:** Ask what hardware they have (zero-hardware GitHub Actions vs. always-on Mac/Linux/GPU/Pi) and **actively consider local models** (local LLM via Ollama/`mlx_lm`/`llama.cpp` + local voice) if their machine can run them. Nudge them to **listen to the voice samples** for their target setup before choosing (play locally if supported, or link them to the voice samples in the repo/README). Lock in voice, writer, publish, and schedule adapters so any required API keys are clear upfront.
-   - **Step B — Target length, segments & personal content:** Ask for their **target episode length** (brief ~5–6 min, standard ~8–10 min, deep ~12–15 min, or custom minutes), pick which segments to include, and gather `watchlist` items (plus `news` beats/feeds, `weather` city/units, and `sayings` packs/quotes). Check the **free-tier budget** in [reference.md](reference.md) and warn the user if their target length exceeds their chosen API or runner's predicted free limit.
-   - **Step C — Procedural cover & palette:** Explain that their show icon/cover is **procedurally generated** from their chosen segments (one wave per segment, sized by runtime), and ask if they want to keep `dawn` or pick another palette from `PALETTES` (point them to `icons/preview/terminal-palettes.png`).
-   - **Step D — Optional tweaks or dry-run:** Ask if they want to customize show name, listener name, or opening/sign-off, or jump straight to generating files and running a dry-run.
+2. **Pick a path.** Offer **quick setup** (one message of questions, defaults for the rest) or the **full interview**. Use quick setup when the user asks for "easy" or "fast", or when you are a chat assistant working through a GitHub connector without a terminal. Done when the user has picked one.
 
-3. **Generate `my/` files & personalized cover**
-   - Write `my/show.yaml` (adjusting `show.words` to match chosen length and segments).
-   - Write `my/watchlist.md` (if `watchlist` enabled) and `my/sayings.md` (if `sayings` enabled).
-   - Generate `my/cover.png` via `icons/ydm_icon.py` with their chosen palette and segment word midpoints (see [reference.md](reference.md)).
-   - If using `github-actions`, copy `adapters/schedule/github-actions/daily.yml` to `.github/workflows/daily.yml` and set the cron time for their timezone.
+3. **Interview.**
+   - **Quick setup:** ask all of these in one message, each with its default:
+     1. Show name (default `Your Daily Me`).
+     2. News topics, for example politics, world, local, tech, sports (default Technology, AI, Economics, Science).
+     3. City or region, for local news and weather (default: none, and no weather segment).
+     4. Extras: weather, watchlist (5–10 shows, games, books, films or artists to follow), almanac (a story from this day in history), sayings (a closing quote). Default: all four.
+     5. Length: brief ~5 min, standard ~8–10 min, deep ~12–15 min (default standard).
+     6. Voice: listen at https://joshkaspar.github.io/your-daily-me/ (default Juniper, a free local voice).
 
-4. **Dry-run verification & handoff**
-   - Run `python3 core/validate.py` and `python3 core/run.py --config my/show.yaml --dry-run` (in network-isolated web sandboxes like Codex Web, verify offline with `python3 core/validate.py` and `load_show_config('my/show.yaml')` instead).
-   - Share the exact next steps for merging/committing to their fork, adding secrets, enabling GitHub Pages, and subscribing to `feed.xml` (see [reference.md](reference.md)).
+     Fixed defaults: `cloud-api` writer with Gemini (one free `GEMINI_API_KEY`), `phonon-31m` voice, `gh-pages-rss` publisher, `github-actions` schedule, `dawn` palette, the example's opening and sign-off, listener `you`, cron at about 6 am in the user's time zone.
+   - **Full interview:** Steps A–D in [reference.md](reference.md). Present each choice as a question with its options, and let the user choose.
 
-## Reference
+   Done when every choice above has an answer or a default the user has seen. Then post a **setup summary**: one short block listing every choice, so a new chat can resume from it if this one runs out of room.
 
-- Interview details, cover command & handoff checklist: [reference.md](reference.md)
-- Repo contract: [AGENTS.md](../../../AGENTS.md)
+4. **Write the files.**
+   - Start `my/show.yaml` from `my.example/show.yaml` and change only what the user chose. Set `show.words` from the length (table in [reference.md](reference.md), Step B).
+   - News feeds come from [segments/news/feeds.md](../../../segments/news/feeds.md): tested feeds for common topics, and Google News search feeds for a city or anything else.
+   - Weather needs `lat`, `lon`, `timezone` and `units` for the city.
+   - Write `my/watchlist.md` and `my/sayings.md` only for the segments the user picked.
+   - Cover: if you can run Python, generate `my/cover.png` (command in [reference.md](reference.md), Step C). If you can't, skip it: the publisher uses the default cover, and the user can make theirs later with an agent that runs commands. Tell them which happened.
+   - Copy the workflow as the ground rules say.
+
+   Done when every file the choices need exists and `daily.yml` differs from the template only in its `cron:` line.
+
+5. **Check.** If you can run commands, run `python3 core/validate.py` and `python3 core/run.py --config my/show.yaml --dry-run` (in a network-isolated sandbox, run validate plus `python3 -c "import sys; sys.path.insert(0, 'core'); from config import load_show_config; load_show_config('my/show.yaml')"`). If you can't, say so plainly: the first workflow run is then the test.
+
+6. **Hand off.** Commit the files to a branch of the fork and open a pull request whose base is the **fork's** `main`, never the upstream project. Then give the user the [handoff steps](reference.md#handoff-steps) with their fork's names filled in. Done when the user has every click from merging the pull request to subscribing to the feed. For a show that runs on the user's own machine, point them to the local path in [docs/setup.md](../../../docs/setup.md) instead.

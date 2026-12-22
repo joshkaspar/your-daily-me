@@ -1,5 +1,7 @@
 # Setup Skill Reference
 
+The segments, adapters and palettes on offer are listed in the README's **Catalog** tables and in `PALETTES` in `icons/ydm_icon.py`. Present only what is listed there; read a `manifest.yaml` when you configure that segment or adapter.
+
 ## Step A: Target Setup, Local Models & Voice Selection
 
 Check whether the user has an always-on machine capable of running **local models** (Apple Silicon Mac, Linux GPU box, or Raspberry Pi) before defaulting to cloud APIs — local models cut ongoing API costs to zero and keep personal feeds/scripts private:
@@ -30,7 +32,7 @@ Ask for the user's **target episode length** (~155 words/min, ~6.5 chars/word) a
 
 Segment prompts:
 
-- **`news`**: Offer starter beats from `my.example/show.yaml` (Technology, AI, Economics, Science) or swap in user-chosen beats and RSS/Atom URLs.
+- **`news`**: Ask which topics they want. The starter beats in `my.example/show.yaml` are Technology, AI, Economics and Science. For other topics, take feeds from [segments/news/feeds.md](../../../segments/news/feeds.md).
 - **`weather`**: Ask for city/region, look up `lat`/`lon`/`timezone`, and confirm `fahrenheit` or `celsius`.
 - **`watchlist`**: Ask for 5–10 favorite games, books, authors, shows, films, or musicians; write `- Item` lines under `## Watching` in `my/watchlist.md`.
 - **`almanac`**: Default `source: wikipedia` (or `writers_almanac`).
@@ -55,7 +57,7 @@ python3 icons/ydm_icon.py icon \
 
 ## Step D: Optional Tweaks (`show.*`)
 
-Keep the repo's strong default radio-host tone; only customize `show.name`, `show.listener`, `show.open`, or `show.sign_off` if the user asks.
+Keep the repo's strong default radio-host tone; only customize `show.name`, `show.listener`, `show.open`, or `show.sign_off` if the user asks. `show.listener` is who the host talks to ("a morning podcast for Sam"); it also appears as the author in the public RSS feed, so suggest a first name or a handle, or keep `you`.
 
 Default opening & sign-off templates (`{weekday}`, `{month}`, `{day_ordinal}`, `{day}`, `{year}`, `{show_name}`):
 
@@ -64,11 +66,14 @@ open: "Good morning. It's {weekday}, {month} {day_ordinal}. This is {show_name},
 sign_off: "That's {show_name}. Until next time."
 ```
 
-## GitHub Actions Handoff Checklist
+## Handoff steps
 
-After verification passes (`python3 core/run.py --config my/show.yaml --dry-run`, or offline in a web sandbox via `python3 core/validate.py` + `python3 -c "import sys; sys.path.insert(0, 'core'); from config import load_show_config; load_show_config('my/show.yaml')"`):
-1. Commit `my/` and `.github/workflows/daily.yml` to the user's fork (if using a web agent like Claude Code Web or Codex Web, **merge the PR your agent opened on your fork** — never open an upstream PR with `my/`).
-2. Add the required API key(s) (e.g. `GEMINI_API_KEY`, `OPENAI_API_KEY`, or `ANTHROPIC_API_KEY`) in **GitHub → Settings → Secrets and variables → Actions**.
-3. Enable **Settings → Pages → Deploy from a branch → `gh-pages` / `/ (root)`**.
-4. Run **Actions → Daily Podcast → Run workflow** to produce the first episode.
-5. Subscribe in any podcast app to `https://<username>.github.io/<repo>/feed.xml`.
+Give the user these steps in this order, with their GitHub username and repository name filled in.
+
+1. **Merge the setup pull request.** On GitHub, open your fork, click the **Pull requests** tab, open the setup pull request, click **Merge pull request**, then **Confirm merge**. If a check named **Validate Contracts** shows a red ✗ at the step "Check PR boundaries", your fork has the version of that check from before it learned to skip forks: it's safe to merge anyway.
+2. **Add the writer key.** In your fork, go to **Settings → Secrets and variables → Actions → New repository secret**. Name: `GEMINI_API_KEY` (or the key your writer needs); value: the key itself, no quotes. Skip this if you added it already.
+3. **Make the first episode.** Go to **Actions**. If GitHub asks, click **I understand my workflows, go ahead and enable them**. Click **Daily Podcast → Run workflow → Run workflow**. Wait for the green ✓ (a few minutes): this run creates the `gh-pages` branch.
+4. **Turn on GitHub Pages.** Go to **Settings → Pages**. Under **Build and deployment**, choose **Deploy from a branch**, then `gh-pages` and `/ (root)`, and click **Save**.
+5. **Subscribe.** After a minute or two, add `https://<username>.github.io/<repo>/feed.xml` to any podcast app that accepts a feed URL. A new episode arrives every morning at the time in the workflow's `cron:` line.
+
+If a run fails, open it under **Actions** and read the failed step; [docs/troubleshooting.md](../../../docs/troubleshooting.md) explains the common errors.

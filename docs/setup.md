@@ -37,8 +37,8 @@ The default voice, `phonon-31m`, runs on the CPU and needs no key. Each cloud vo
 2. Open your fork in **Claude Code on the web** or **Codex Web** and paste:
    > `Read .agents/skills/setup/SKILL.md and help me set up my daily podcast.`
 
-   The agent interviews you about voice, episode length, segments and cover palette. It writes `my/`, copies the daily workflow to `.github/workflows/daily.yml`, and opens a pull request on your fork.
-3. **Merge that pull request** on your fork. Never open it against the upstream repository: `my/` holds your personal settings.
+   The agent interviews you about voice, episode length, segments and cover palette. Add `Use quick setup.` to the message to answer one short list of questions instead and take the defaults for the rest. The agent writes `my/`, copies the daily workflow to `.github/workflows/daily.yml`, and opens a pull request on your fork.
+3. **Merge that pull request** on your fork: open the **Pull requests** tab, open the pull request, click **Merge pull request**, then **Confirm merge**. Never open it against the upstream repository: `my/` holds your personal settings.
 4. In your fork, open **Settings → Secrets and variables → Actions** and add your writer key, for example `GEMINI_API_KEY`.
 5. Open **Actions → Daily Podcast → Run workflow** to make your first episode now, without waiting for the morning run. Wait for the run to finish: its publish step creates the `gh-pages` branch.
 6. Open **Settings → Pages** and choose **Deploy from a branch** → `gh-pages` / `/ (root)`.
