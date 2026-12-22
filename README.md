@@ -15,8 +15,6 @@ Your Daily Me sets up a personalized daily podcast: every morning it writes and 
 
 You choose the segments (news, weather, an almanac story, your watchlist, a closing saying), the episode length (about 5 to 15 minutes), the voice and where it runs. You customize it by talking to a coding agent. You don't have to edit code yourself.
 
-**Status:** active. I maintain it alone and run it every day for my own show. It began as an AI-written two-host deep dive that never felt real enough. Reused as a short daily newscast, it worked so well I forgot it was AI-generated, so I made it something anyone can set up.
-
 ## Quick start (no terminal)
 
 You need a GitHub account and one free writer API key, such as a Gemini key. You don't need a credit card or a computer that stays on.
