@@ -39,7 +39,7 @@ The default voice, `phonon-31m`, runs on the CPU and needs no key. Each cloud vo
 
    The agent interviews you about voice, episode length, segments and cover palette. Add `Use quick setup.` to the message to answer one short list of questions instead and take the defaults for the rest. The agent writes `my/`, copies the daily workflow to `.github/workflows/daily.yml`, and opens a pull request on your fork.
 3. **Merge that pull request** on your fork: open the **Pull requests** tab, open the pull request, click **Merge pull request**, then **Confirm merge**. Never open it against the upstream repository: `my/` holds your personal settings.
-4. In your fork, open **Settings → Secrets and variables → Actions** and add your writer key, for example `GEMINI_API_KEY`.
+4. Get a writer key. For Gemini, open [Google AI Studio](https://aistudio.google.com), sign in with a Google account, click **Get API key**, then **Create API key**, and copy it. Then, in your fork, open **Settings → Secrets and variables → Actions → New repository secret** and add it with the name `GEMINI_API_KEY`.
 5. Open **Actions → Daily Podcast → Run workflow** to make your first episode now, without waiting for the morning run. Wait for the run to finish: its publish step creates the `gh-pages` branch.
 6. Open **Settings → Pages** and choose **Deploy from a branch** → `gh-pages` / `/ (root)`.
 7. Subscribe in any podcast app to `https://<your-username>.github.io/<your-repo>/feed.xml`.
