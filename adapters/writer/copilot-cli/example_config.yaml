@@ -1,0 +1,6 @@
+# Example config for `adapters.writer` in my/show.yaml
+writer:
+  name: copilot-cli
+  # model: auto        # optional: passed to `copilot --model`; omit to use the CLI default
+  max_ai_credits: 3    # safety cap per pass
+  max_passes: 3

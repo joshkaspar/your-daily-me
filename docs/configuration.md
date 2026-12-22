@@ -47,7 +47,7 @@ Required unless you pass `--skip-write`.
 
 | Key | Default | What it sets |
 |---|---|---|
-| `name` | *(required)* | Writer adapter folder under `adapters/writer/` (built-in: `cloud-api`). |
+| `name` | *(required)* | Writer adapter folder under `adapters/writer/` (built-in: `cloud-api`, `copilot-cli`). |
 | `max_passes` | `3` | Maximum writer + check passes per episode. Each pass is another LLM call; if episodes regularly use every pass, fix what triggers the check rather than raising this much higher. |
 
 **`cloud-api` keys** (see `adapters/writer/cloud-api/example_config.yaml`):
@@ -55,6 +55,11 @@ Required unless you pass `--skip-write`.
 - `provider`: `gemini`, `openai`, or `anthropic` (`my.example/show.yaml` uses `gemini`).
 - `model`: model ID for that provider (e.g. `gemini-3.5-flash-lite`, `gpt-4.1-mini`, `claude-sonnet-4-5`).
 - `base_url` *(optional)*: base URL for any OpenAI-compatible server such as Ollama (`http://localhost:11434/v1`), OpenRouter, vLLM, or MLX.
+
+**`copilot-cli` keys** (see `adapters/writer/copilot-cli/example_config.yaml`):
+
+- `model` *(optional)*: passed to `copilot --model`. Omit it to use the CLI default.
+- `max_ai_credits` *(default `3`)*: safety cap on AI credits per pass.
 
 ### `adapters.voice`
 
@@ -141,6 +146,7 @@ Use the **provider-specific names** by default. They match each provider's docs 
 | `GEMINI_API_KEY` | `cloud-api` (`provider: gemini`) and `gemini-tts` | Writer fails at HTTP time; `gemini-tts` exits immediately (missing key does **not** trigger `fallback_adapter`). |
 | `OPENAI_API_KEY` | `cloud-api` (`provider: openai`) and `openai-tts` | Omits `Authorization` header (works for keyless local servers; cloud calls fail at HTTP time). |
 | `ANTHROPIC_API_KEY` | `cloud-api` (`provider: anthropic`) | Fails at HTTP time. |
+| `COPILOT_GITHUB_TOKEN` | `copilot-cli` | Exits immediately with an error. |
 | `DEEPGRAM_API_KEY` | `deepgram-aura` | Exits immediately with an error. |
 | `GOOGLE_TTS_API_KEY` | `google-cloud-tts` | Exits immediately with an error. |
 | `GITHUB_TOKEN` | `gh-pages-rss` | Locally (when unset), `git push` uses your own git credentials. GitHub Actions sets this automatically, and `gh-pages-rss` injects it only for `https://github.com/` remotes. |
