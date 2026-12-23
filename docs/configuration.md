@@ -21,6 +21,7 @@ Every `show.yaml` has three required top-level keys: `show`, `adapters`, and `se
 | `words` | `[1500, 2400]` (`[1100, 2250]` in `my.example/show.yaml`) | `[min, max]` word budget for the full episode. Under 45% of `min` is fatal (no episode); outside `[min, max]` sends the script back for a rewrite pass. |
 | `open` | `""` (off) | Exact opening line the script must contain. Blank disables the check. |
 | `sign_off` | `""` (off) | Exact closing line the script must end with. Blank disables the check. |
+| `cover_palette` | `dawn` | Palette for the cover art, drawn once from your segments when the show has no `my/cover.png` yet. Changing it later does nothing until you remake the cover (see [icons/README.md](../icons/README.md)). |
 | `multi_speaker` | `false` | Allows `Speaker 1:` / `Speaker 2:` lines in the script when paired with a comma-separated `adapters.voice.voice` list. Holdover from an earlier two-host format, unused by the daily news show. |
 
 ### Placeholders in `open` and `sign_off`
@@ -125,7 +126,7 @@ Not read by `core/run.py`. Adding a `schedule:` block to `my/show.yaml` has no e
 
 - `my/watchlist.md` and `my/sayings.md`: personal lists read by the `watchlist` and `sayings` segments.
 - `my/theme.mp3` *(optional)*: custom intro/sting/outro music used when `adapters.voice.music` is `"intro_outro"`.
-- `my/cover.png` *(optional)*: your show's cover art, which the `setup` skill draws from your segment lineup. Changing segments later does not regenerate it; see [icons/README.md](../icons/README.md) for how the generator works and the available palettes.
+- `my/cover.png` *(optional)*: your show's cover art. If it's missing, the daily workflow draws it once from your segments and `show.cover_palette`, then commits it, so it stays the same when you change your show. To remake it, delete it; see [icons/README.md](../icons/README.md).
 
 ## Environment variables and secrets
 

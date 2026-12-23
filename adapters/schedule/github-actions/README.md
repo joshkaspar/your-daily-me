@@ -26,8 +26,9 @@ Each run, on a fresh Ubuntu runner:
 
 1. Installs `ffmpeg`, Python 3.12 and the packages in `requirements.txt`. It adds `ptts` if your `show.yaml` names `phonon-31m`, and `kokoro-onnx` and `espeak-ng` if it names `kokoro-onnx`.
 2. Restores the cached voice weights.
-3. Runs `python3 core/run.py --config my/show.yaml`: the full pipeline in [how an episode gets made](../../../docs/how-it-works.md), including publishing to your feed.
-4. Commits `my/episodes/*.txt` (the scripts), `my/sayings.md` and `my/state/sayings_packs_used.json` back to your fork's main branch.
+3. If your show has no `my/cover.png` or `my/cover.jpg` yet, draws `my/cover.png` from your segments and `show.cover_palette` (`icons/cover_from_show.py`). This happens once; delete the cover to have the next run draw a new one.
+4. Runs `python3 core/run.py --config my/show.yaml`: the full pipeline in [how an episode gets made](../../../docs/how-it-works.md), including publishing to your feed.
+5. Commits `my/episodes/*.txt` (the scripts), `my/sayings.md`, `my/state/sayings_packs_used.json` and `my/cover.png`, whichever exist, back to your fork's main branch.
 
 To run it yourself, use **Actions → Daily Podcast → Run workflow**. The optional `day` box takes a date (`YYYY-MM-DD`) to make that day's episode.
 
