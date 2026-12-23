@@ -66,7 +66,7 @@ For the details, see [how an episode gets made](docs/how-it-works.md).
 
 **Guides:** [setup](docs/setup.md) · [how it works](docs/how-it-works.md) · [configuration](docs/configuration.md) · [commands and flags](docs/commands.md) · [troubleshooting](docs/troubleshooting.md)
 
-The `setup` skill also draws custom cover art from your segment lineup (regenerate it by hand if you change segments). See the [cover-art guide](icons/README.md) for how the generator works and which palettes you can choose.
+Your show gets its own cover art, drawn once from your segment lineup on the first run. It stays the same when you change your show; delete `my/cover.png` to have the next run draw a new one. See the [cover-art guide](icons/README.md) for how the generator works and which palettes you can choose.
 
 ## Built-in agent skills
 

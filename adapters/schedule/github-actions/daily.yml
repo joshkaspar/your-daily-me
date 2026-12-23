@@ -50,6 +50,14 @@ jobs:
           grep -q "kokoro-onnx" my/show.yaml && pip install kokoro-onnx || true
           if grep -q "copilot-cli" my/show.yaml; then npm install -g @github/copilot; fi
 
+      # First run only: the cover is committed below and then stays the same.
+      # To remake it from your current segments, delete my/cover.png.
+      - name: Draw the show cover (if there is none yet)
+        run: |
+          if [ ! -f my/cover.png ] && [ ! -f my/cover.jpg ]; then
+            python3 icons/cover_from_show.py my/show.yaml
+          fi
+
       - name: Generate, render, and publish episode
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
@@ -72,5 +80,8 @@ jobs:
         run: |
           git config user.name "Your Daily Me Bot"
           git config user.email "ydm-bot@users.noreply.github.com"
-          git add my/episodes/*.txt my/sayings.md my/state/sayings_packs_used.json || true
+          # One missing path makes git add add nothing, so add only what exists.
+          for f in my/episodes/*.txt my/sayings.md my/state/sayings_packs_used.json my/cover.png; do
+            if [ -e "$f" ]; then git add "$f"; fi
+          done
           git diff --cached --quiet || (git commit -m "Episode $(date +%F)" && git push)

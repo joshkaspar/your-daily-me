@@ -41,7 +41,7 @@ You set up the user's own copy of this show: you write a handful of files in `my
    - News feeds come from [segments/news/feeds.md](../../../segments/news/feeds.md): tested feeds for common topics, and Google News search feeds for a city or anything else.
    - Weather needs `lat`, `lon`, `timezone` and `units` for the city.
    - Write `my/watchlist.md` and `my/sayings.md` only for the segments the user picked.
-   - Cover: if you can run Python, generate `my/cover.png` (command in [reference.md](reference.md), Step C). If you can't, skip it: the publisher uses the default cover, and the user can make theirs later with an agent that runs commands. Tell them which happened.
+   - Cover: set `show.cover_palette`. If you can run Python, draw `my/cover.png` now with `python3 icons/cover_from_show.py`; otherwise the first workflow run draws it. Either way it's made once (see [reference.md](reference.md), Step C).
    - Copy the workflow as the ground rules say.
 
    Done when every file the choices need exists and `daily.yml` differs from the template only in its `cron:` line.

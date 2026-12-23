@@ -42,18 +42,10 @@ Segment prompts:
 
 Explain that the podcast cover is generated procedurally from their exact segment lineup (one wave per segment, thickness scaled from word count). Point them to `icons/preview/terminal-palettes.png` to browse the built-in palettes in `icons/ydm_icon.py`.
 
-Build `--modules` from the user's ordered `segments:` in `my/show.yaml`, using the midpoint of each segment's `words` range (e.g. `words: [1000, 1300]` → `news:1150`):
+Write the chosen palette to `show.cover_palette` in `my/show.yaml`. The cover is drawn once and then kept: tell the user it stays the same when they change their show, and that deleting `my/cover.png` makes the next run draw a new one from their current segments.
 
-```bash
-python3 icons/ydm_icon.py icon \
-  --palette <chosen-palette> \
-  --modules <seg1:mid1,seg2:mid2,...> \
-  --bleed --size 3000 \
-  --png my/cover.png
-```
-
-- `adapters/publish/gh-pages-rss/publish.py` publishes `my/cover.png` automatically (falling back to `icons/your-daily-me/cover/cover-3000.png`).
-- Pillow is included in `requirements.txt` (`pip install -r requirements.txt`); if it isn't installed locally yet, run `pip install pillow` so `my/cover.png` renders (`publish.py` looks for `my/cover.png` or `my/cover.jpg`, not `my/cover.svg`).
+- **Cloud:** the daily workflow draws `my/cover.png` on its first run and commits it.
+- **If you can run Python** (and for local shows), draw it now so the user can see it: `python3 icons/cover_from_show.py` (needs Pillow, from `requirements.txt`).
 
 ## Step D: Optional Tweaks (`show.*`)
 
@@ -73,7 +65,7 @@ Give the user these steps in this order, with their GitHub username and reposito
 1. **Merge the setup pull request.** On GitHub, open your fork, click the **Pull requests** tab, open the setup pull request, click **Merge pull request**, then **Confirm merge**. If a check named **Validate Contracts** shows a red ✗ at the step "Check PR boundaries", your fork has the version of that check from before it learned to skip forks: it's safe to merge anyway.
 2. **Get a Gemini key (skip if you have one).** Open [Google AI Studio](https://aistudio.google.com) and sign in with a Google account. Click **Get API key**, then **Create API key**, and copy the key. The free tier needs no credit card, but its limits and country availability are set by Google, so check AI Studio if it refuses the key. For a different writer, get that provider's key instead.
 3. **Add the writer key to GitHub.** In your fork, go to **Settings → Secrets and variables → Actions → New repository secret**. Name: `GEMINI_API_KEY` (or the key your writer needs); value: the key itself, no quotes. Skip this if you added it already. Never paste the key into a file or a chat.
-4. **Make the first episode.** Go to **Actions**. If GitHub asks, click **I understand my workflows, go ahead and enable them**. Click **Daily Podcast → Run workflow → Run workflow**. Wait for the green ✓ (a few minutes): this run creates the `gh-pages` branch.
+4. **Make the first episode.** Go to **Actions**. If GitHub asks, click **I understand my workflows, go ahead and enable them**. Click **Daily Podcast → Run workflow → Run workflow**. Wait for the green ✓ (a few minutes): this run creates the `gh-pages` branch and, if there's no cover yet, draws `my/cover.png` from your segments. The cover then stays the same; to get a new one later, delete `my/cover.png` and the next run draws it again.
 5. **Turn on GitHub Pages.** Go to **Settings → Pages**. Under **Build and deployment**, choose **Deploy from a branch**, then `gh-pages` and `/ (root)`, and click **Save**.
 6. **Subscribe.** After a minute or two, add `https://<username>.github.io/<repo>/feed.xml` to any podcast app that accepts a feed URL. A new episode arrives every morning at the time in the workflow's `cron:` line.
 

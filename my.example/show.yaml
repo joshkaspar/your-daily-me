@@ -4,6 +4,8 @@ show:
   description: "A personal morning podcast for an audience of one."
   listener: "you"
   words: [1100, 2250]
+  # Palette for the cover, drawn once from your segments (see icons/README.md).
+  cover_palette: dawn
   open: "Good morning. It's {weekday}, {month} {day_ordinal}. This is {show_name}, made this morning, just for you."
   sign_off: "That's {show_name}. Until next time."
 
