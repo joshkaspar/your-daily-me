@@ -11,7 +11,7 @@ You set up the user's own copy of this show: you write a handful of files in `my
 ## Ground rules
 
 - **Commit and open pull requests only in the user's fork.** A local clone of `joshkaspar/your-daily-me` is fine for trying the show locally; to run it on GitHub, the user forks first (README, Quick start step 1).
-- **The files you write:** `my/show.yaml`, `my/watchlist.md`, `my/sayings.md`, `my/cover.png` and `.github/workflows/daily.yml`. Everything else (`core/`, `segments/`, `adapters/`, `icons/`, `my.example/`, other workflows and docs) is shared with every user and arrives through the `update` skill, so leave it as it is. When a choice doesn't fit something there, such as the news brief's beats, tell the user instead of editing it.
+- **The files you write:** `my/show.yaml`, `my/watchlist.md`, `my/sayings.md`, `my/cover.png` and `.github/workflows/daily.yml`. Everything else (`core/`, `segments/`, `adapters/`, `icons/`, `my.example/`, other workflows and docs) is shared with every user and arrives through the `update` skill, so leave it as it is. When a choice doesn't fit something there, tell the user instead of editing it.
 - **`daily.yml` is a straight copy** of `adapters/schedule/github-actions/daily.yml`. The only line you change is `cron:`. Its steps install every voice and pass every secret, so keep them all.
 - **Secrets go in GitHub, never in files.** The user adds keys under Settings → Secrets and variables → Actions.
 - **Ask about hardware and preferences in this conversation**, even if you remember something about the user from elsewhere.
