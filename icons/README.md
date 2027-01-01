@@ -10,13 +10,22 @@ module kinds.
 ## Make your show's cover
 
 Your show's cover is the same design, drawn from your own segment lineup:
-one wave per segment, in the order they play, in the palette you pick. The
-`setup` skill makes it for you once, while it sets up your show, and saves it
-as `my/cover.png`. The feed uses `my/cover.png` first, then `my/cover.jpg`, then
-the stock cover in `icons/your-daily-me/cover/` (`publish.py`).
+one wave per segment, in the order they play, in the palette set by
+`show.cover_palette` in `my/show.yaml` (default `dawn`). It's made once: the
+daily workflow draws `my/cover.png` on its first run, when there is no cover
+yet, and commits it. The feed uses `my/cover.png` first, then `my/cover.jpg`,
+then the stock cover in `icons/your-daily-me/cover/` (`publish.py`).
 
-**Nothing regenerates it when you change your segments.** If you add, remove or
-reorder segments, or want another palette, make it again:
+**It stays the same when you change your show**, so podcast apps keep showing
+the cover you know. To get a new one after you add, remove or reorder segments,
+or pick another palette:
+
+- **In the cloud:** delete `my/cover.png` from your fork. The next run draws a
+  new one from your current `my/show.yaml` and commits it.
+- **On your machine:** run `python3 icons/cover_from_show.py`. It reads
+  `my/show.yaml` and overwrites `my/cover.png`.
+
+To control every detail, call the generator directly:
 
 ```bash
 python3 icons/ydm_icon.py icon --palette nord \

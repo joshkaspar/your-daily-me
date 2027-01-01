@@ -44,7 +44,7 @@ The default voice, `phonon-31m`, runs on the CPU and needs no key. Each cloud vo
 6. Open **Settings → Pages** and choose **Deploy from a branch** → `gh-pages` / `/ (root)`.
 7. Subscribe in any podcast app to `https://<your-username>.github.io/<your-repo>/feed.xml`.
 
-The workflow runs every day at 10:00 UTC, and after each run it commits the episode script and the sayings state back to your fork. To change the time, edit the `cron` line in `.github/workflows/daily.yml`.
+The workflow runs every day at 10:00 UTC, and after each run it commits the episode script and the sayings state back to your fork. The first run also draws your cover art from your segments and commits it as `my/cover.png`; it stays the same after that, and deleting it makes the next run draw a new one. To change the time, edit the `cron` line in `.github/workflows/daily.yml`.
 
 > **Privacy:** On a free GitHub account, GitHub Pages sites are public, so anyone with the link can find and listen to your feed. The feed exposes your topics and listener name, and a public fork also exposes your `my/` files. Keep personal details out of your show. See [who can see your show](../adapters/publish/gh-pages-rss/README.md#who-can-see-your-show).
 

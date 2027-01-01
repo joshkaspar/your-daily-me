@@ -42,7 +42,7 @@ adapters:
 
 ## Cover art
 
-The feed's cover is the first of these that exists: `my/cover.png`, `my/cover.jpg`, then the repo's stock cover. The `setup` skill generates `my/cover.png` for you (see [icons/README.md](../../../icons/README.md)). Without one, your show uses the stock cover.
+The feed's cover is the first of these that exists: `my/cover.png`, `my/cover.jpg`, then the repo's stock cover. The daily workflow draws `my/cover.png` from your segments on its first run and commits it (see [icons/README.md](../../../icons/README.md)). Without one, your show uses the stock cover.
 
 ## Running it
 
