@@ -60,6 +60,6 @@ https://news.google.com/rss/search?q=<words>+when:1d&hl=en-US&gl=US&ceid=US:en
 - Each headline ends with the outlet's name (`... - The Florida Times-Union`), so the writer can name the real source.
 - Search results are noisy, with sports scores and nearby towns mixed in. If the place has a local outlet with a working feed (a city paper, public radio station or TV station), add it to the same beat; set `max_items_per_feed` to 5 or 6 so one search doesn't crowd out the rest.
 
-## Matching the brief to your beats
+## Any beats work
 
-The news brief (`segments/news/brief.md`) asks for a lead story, at most two tech and AI stories, an economics "indicator" and one or two science stories. With other beats, parts of the brief won't match your feeds. Don't edit `brief.md` during setup: it's shared with every user, and `update` pulls new versions of it.
+The news brief (`segments/news/brief.md`) doesn't assume any beats: it picks stories by how consequential they are and tells each by its shape (an event, a number, a study, a result and so on). Name beats however you like. Leave `brief.md` as it is during setup: it's shared with every user, and `update` pulls new versions of it.
